@@ -1,0 +1,576 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Page header
+// ---------------------------------------------------------------------------
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.pageMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px 0 7px;
+  border-radius: $radius-full;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.verdictDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+}
+
+.pageMetaText {
+  font-family: $font-mono;
+  font-size: 11.5px;
+}
+
+.pageActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ---------------------------------------------------------------------------
+// KPI strip: one bordered surface split into cells
+// ---------------------------------------------------------------------------
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-xl;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 18px 16px;
+  box-shadow:
+    1px 0 0 var(--border-color),
+    0 1px 0 var(--border-color);
+}
+
+.kpiLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.kpiDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+}
+
+.kpiValue {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.kpiMeter,
+.kpiSpacer {
+  height: 4px;
+}
+
+.kpiSpacer {
+  display: block;
+}
+
+.kpiHint {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  line-height: 1.4;
+  @include text-ellipsis-multiline(2);
+}
+
+.ratioBar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.ratioSegment {
+  height: 100%;
+  min-width: 3px;
+}
+
+.splitSuccess {
+  background: var(--viz-success);
+}
+
+.splitFailure {
+  background: var(--viz-failure);
+}
+
+.splitSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Card grid
+// ---------------------------------------------------------------------------
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.span2 {
+  grid-column: span 2;
+
+  @media (max-width: 1100px) {
+    grid-column: auto;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-xl;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 16px 0 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panelTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.panelHeadNote {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  @include text-ellipsis;
+}
+
+.panelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--dur-hover) ease;
+
+  span {
+    transition: transform var(--dur-hover) var(--ease-out-strong);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+
+      span {
+        transform: translateX(2px);
+      }
+    }
+  }
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 18px;
+}
+
+.chartWrap {
+  padding: 16px 18px 12px;
+}
+
+.emptyNote {
+  padding: 28px 18px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.subLabel {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+// ---------------------------------------------------------------------------
+// Credential health
+// ---------------------------------------------------------------------------
+
+.healthHeadline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  strong {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.healthBar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: $radius-full;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.healthSegment {
+  height: 100%;
+  min-width: 4px;
+}
+
+.healthActive {
+  background: var(--viz-success);
+}
+
+.healthUnavailable {
+  background: var(--amber-color);
+}
+
+.healthDisabled {
+  background: var(--text-quaternary);
+}
+
+.healthLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  b {
+    margin-left: auto;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+}
+
+.healthKey {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.typeBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.typeList {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+
+  b {
+    font-family: $font-mono;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fleet table
+// ---------------------------------------------------------------------------
+
+.fleetTable {
+  display: flex;
+  flex-direction: column;
+}
+
+.fleetRow {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.3fr) minmax(120px, 1.5fr) 90px 150px;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--dur-hover) ease;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:not(.fleetHeadRow):hover {
+      background: var(--bg-quinary);
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr) 70px 110px;
+
+    .fleetSparkCol {
+      display: none;
+    }
+  }
+}
+
+.fleetHeadRow {
+  min-height: 34px;
+  background: var(--bg-quinary);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fleetName {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+  @include text-ellipsis;
+}
+
+.fleetMeta {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.fleetSparkCol {
+  min-width: 0;
+}
+
+.fleetSpark {
+  height: 28px;
+  color: var(--viz-accent);
+}
+
+.fleetTotal {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.fleetRate {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.fleetRateValue {
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.fleetMeter {
+  height: 4px;
+}
+
+// ---------------------------------------------------------------------------
+// Runtime
+// ---------------------------------------------------------------------------
+
+.specList {
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  border-bottom: 1px dashed var(--border-color);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.specLabel {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.specValue {
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+  @include text-ellipsis;
+}
+
+.specMono {
+  font-family: $font-mono;
+  font-size: 11.5px;
+}
+
+.toggleList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.togglePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px 0 8px;
+  border-radius: $radius-full;
+  border: 1px solid var(--border-color);
+  font-size: 11.5px;
+  font-weight: 500;
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+  }
+}
+
+.toggleOn {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+
+  i {
+    background: var(--success-color);
+  }
+}
+
+.toggleOff {
+  color: var(--text-tertiary);
+  background: var(--bg-quinary);
+
+  i {
+    background: var(--text-quaternary);
+  }
+}

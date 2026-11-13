@@ -1,0 +1,220 @@
+/**
+ * Theme tokens.
+ *
+ * Graphite neutrals, one indigo accent, and semantic colours that only mean
+ * one thing each: green is healthy traffic, amber needs attention, red failed.
+ * Primary buttons use ink (near-black on light, near-white on dark); the accent
+ * is reserved for focus, selection, links and live indicators.
+ */
+
+@mixin derived-tokens {
+  --bg-hover: var(--bg-tertiary);
+  --text-muted: var(--text-tertiary);
+  --border-secondary: var(--border-color);
+  --danger-color: var(--error-color);
+  --destructive-color: var(--error-color);
+  --info-color: var(--primary-color);
+  --muted-bg: var(--bg-tertiary);
+  --muted-foreground: var(--text-secondary);
+  --accent-bg: var(--bg-tertiary);
+
+  --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  --primary-10: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  --primary-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --amber-10: color-mix(in srgb, var(--amber-color) 12%, transparent);
+  --amber-30: color-mix(in srgb, var(--amber-color) 32%, transparent);
+  --destructive-10: color-mix(in srgb, var(--destructive-color) 10%, transparent);
+  --destructive-30: color-mix(in srgb, var(--destructive-color) 30%, transparent);
+
+  --warning-text: var(--amber-text);
+  --count-badge-bg: var(--bg-tertiary);
+  --count-badge-text: var(--text-secondary);
+
+  --ring: 0 0 0 1px var(--bg-primary), 0 0 0 3px color-mix(in srgb, var(--primary-color) 55%, transparent);
+  --focus-ring-color: color-mix(in srgb, var(--primary-color) 70%, transparent);
+
+  --glass-blur: 14px;
+  --glass-backdrop-filter: saturate(1.4) blur(var(--glass-blur));
+  --glass-filter: blur(var(--glass-blur));
+  --glass-bg: color-mix(in srgb, var(--bg-primary) 80%, transparent);
+  --glass-bg-secondary: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
+  --glass-border: var(--border-color);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', 'JetBrains Mono',
+    Menlo, Consolas, monospace;
+
+  // Motion vocabulary. Interface motion stays under 250ms and never eases in.
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-hover: 150ms;
+  --dur-pop: 180ms;
+  --dur-modal: 220ms;
+}
+
+// Light (default)
+:root {
+  color-scheme: light;
+
+  --canvas: #ececef; // behind the sidebar and the inset panel
+  --bg-secondary: #fbfbfc; // inset panel (page)
+  --bg-primary: #ffffff; // cards inside the panel
+  --bg-tertiary: #f1f1f3; // subtle fill, hover
+  --bg-quinary: #fbfbfc;
+  --bg-sunken: #f3f3f5;
+  --bg-error-light: rgb(229 72 77 / 0.08);
+  --floating-surface: #ffffff;
+  --floating-shadow:
+    0 0 0 1px rgb(17 17 26 / 0.06), 0 2px 4px -1px rgb(17 17 26 / 0.06),
+    0 12px 28px -8px rgb(17 17 26 / 0.18);
+
+  --text-primary: #17171c;
+  --text-secondary: #55555f;
+  --text-tertiary: #87878f;
+  --text-quaternary: #b3b3ba;
+
+  --border-color: #e7e7eb;
+  --border-primary: #dcdce1;
+  --border-hover: #cdcdd4;
+  --border-strong: #c2c2ca;
+
+  --ink: #17171c;
+  --ink-hover: #2a2a31;
+  --ink-contrast: #ffffff;
+
+  --primary-color: #5b4cf0;
+  --primary-hover: #4c3de0;
+  --primary-active: #4033c4;
+  --primary-contrast: #ffffff;
+  --primary-text: #4a3bd8;
+
+  --success-color: #14a058;
+  --quota-medium-color: #c88a04;
+  --warning-color: #d97706;
+  --error-color: #e5484d;
+
+  --warning-bg: rgb(217 119 6 / 0.09);
+  --warning-border: rgb(217 119 6 / 0.3);
+
+  --success-badge-bg: rgb(20 160 88 / 0.1);
+  --success-badge-text: #0b7a41;
+  --success-badge-border: rgb(20 160 88 / 0.28);
+
+  --failure-badge-bg: rgb(229 72 77 / 0.1);
+  --failure-badge-text: #c4282d;
+  --failure-badge-border: rgb(229 72 77 / 0.3);
+
+  --amber-color: #d97706;
+  --amber-text: #a35a00;
+
+  --shadow: 0 1px 2px 0 rgb(17 17 26 / 0.04);
+  --shadow-lg: 0 1px 2px rgb(17 17 26 / 0.04), 0 8px 24px -6px rgb(17 17 26 / 0.12);
+
+  --viz-success: #14a058;
+  --viz-failure: #e5484d;
+  --viz-accent: #5b4cf0;
+  --viz-grid: #ececf0;
+  --panel-border: rgb(17 17 26 / 0.09);
+
+  @include derived-tokens;
+}
+
+// Pure white: same palette, the page itself goes white and cards rely on borders.
+[data-theme='white'] {
+  --canvas: #f4f4f6;
+  --bg-secondary: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-tertiary: #f3f3f5;
+  --bg-quinary: #ffffff;
+  --bg-sunken: #f6f6f8;
+
+  @include derived-tokens;
+}
+
+// Dark
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #070709; // behind the sidebar and the inset panel
+  --bg-secondary: #0e0e11; // inset panel (page)
+  --bg-primary: #131317; // cards inside the panel
+  --bg-tertiary: #1b1b20; // subtle fill, hover
+  --bg-quinary: #111114;
+  --bg-sunken: #0b0b0e;
+  --bg-error-light: rgb(255 99 105 / 0.12);
+  --floating-surface: #19191e;
+  --floating-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px -1px rgb(0 0 0 / 0.4),
+    0 16px 36px -10px rgb(0 0 0 / 0.7);
+
+  --text-primary: #ededf0;
+  --text-secondary: #a3a3ad;
+  --text-tertiary: #74747e;
+  --text-quaternary: #4f4f58;
+
+  --border-color: #212127;
+  --border-primary: #2a2a31;
+  --border-hover: #37373f;
+  --border-strong: #44444d;
+
+  --ink: #ededf0;
+  --ink-hover: #ffffff;
+  --ink-contrast: #09090b;
+
+  --primary-color: #9384ff;
+  --primary-hover: #a597ff;
+  --primary-active: #b6abff;
+  --primary-contrast: #0c0a1c;
+  --primary-text: #b6abff;
+
+  --success-color: #3dd68c;
+  --quota-medium-color: #f5b83d;
+  --warning-color: #f5a524;
+  --error-color: #ff6369;
+
+  --warning-bg: rgb(245 165 36 / 0.1);
+  --warning-border: rgb(245 165 36 / 0.3);
+
+  --success-badge-bg: rgb(61 214 140 / 0.1);
+  --success-badge-text: #5ee3a1;
+  --success-badge-border: rgb(61 214 140 / 0.28);
+
+  --failure-badge-bg: rgb(255 99 105 / 0.12);
+  --failure-badge-text: #ff8a8f;
+  --failure-badge-border: rgb(255 99 105 / 0.32);
+
+  --amber-color: #f5a524;
+  --amber-text: #ffc561;
+
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+
+  --viz-success: #2fc27c;
+  --viz-failure: #f2555a;
+  --viz-accent: #9384ff;
+  --viz-grid: #1e1e24;
+  --panel-border: rgb(255 255 255 / 0.07);
+
+  @include derived-tokens;
+}
+
+@media (max-width: 768px),
+  (prefers-reduced-motion: reduce),
+  (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme='white'],
+  [data-theme='dark'] {
+    --glass-backdrop-filter: none;
+    --glass-filter: none;
+    --glass-bg: var(--bg-primary);
+    --glass-bg-secondary: var(--bg-secondary);
+  }
+}

@@ -1,7 +1,7 @@
 # CLI Proxy API Operations Runbook
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-09-03
+**Last updated:** 2026-11-13
 
 ## Routine Check
 
@@ -33,7 +33,7 @@ After a restart I test the local listener, the internal HTTPS route, and one aut
 
 ## Provider Authentication
 
-The `auths/` directory holds six credential-state files. The service loads five provider auth files and five clients at startup, which the container log reports as `5 clients (5 auth files ...)`. Adding a provider means repeating the login flow below.
+On 2026-11-13 the `auths/` directory held 11 files and one subdirectory, and the container log reported `6 clients (6 auth entries ...)`. Adding a provider means repeating the login flow below.
 
 I use `https://aiproxy.alphasecunited.com/management.html`, supply the existing management credential without placing it in a command or this repository, and complete the chosen provider's login flow. I then verify that a new file exists under `auths/` without reading its contents and that an authenticated `/v1/models` request returns the expected models.
 
@@ -58,6 +58,35 @@ docker compose ps
 ```
 
 I repeat the routine check and authenticated model check before treating an update as complete. If the new image fails, I temporarily replace `:latest` with the last known-good digest, run `docker compose up -d`, and repeat the checks before deciding whether to leave that rollback pin in place.
+
+## Management Panel
+
+`management.html` is my own build from [Source/management-panel](../Source/management-panel/README.md), mounted read-only, so an image update never changes it. I build it on ubuntu-dev with the commands in that README and note the SHA-256 of `dist/index.html`.
+
+ubuntu-dev's SSH key is not authorized on docker-main, so docker-main pulls the build. On ubuntu-dev, from the panel folder:
+
+```sh
+python3 -m http.server 8765 --bind 192.168.40.179 --directory dist
+```
+
+On docker-main, as root:
+
+```sh
+mkdir -p /root/cpa-panel-stage && cd /root/cpa-panel-stage
+curl -sS -o management.html.new http://192.168.40.179:8765/index.html
+sha256sum management.html.new
+cd /opt/docker/cli-proxy-api
+cp -p management.html /root/cpa-panel-stage/management.html.previous
+stat -c '%i %s' management.html
+cp /root/cpa-panel-stage/management.html.new management.html
+stat -c '%i %s' management.html
+docker exec cli-proxy-api sha256sum /CLIProxyAPI/static/management.html
+curl -s https://aiproxy.alphasecunited.com/management.html | sha256sum
+```
+
+I stop the HTTP server once the hash on docker-main matches. The file must be overwritten with `cp`, never replaced with `mv`. A single-file bind mount follows the inode, so after an `mv` the container keeps serving the old file. The two `stat` lines should show the same inode with the new size. The container's copy and the HTTPS response must both carry the build's hash, and the backend serves the new file without a restart. I then sign in at the management page and check that the dashboard quota panel loads by itself. Once that passes, I delete `/root/cpa-panel-stage`.
+
+To go back to a stock panel, I use the same steps with an upstream release asset instead of my build, for example `https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/v1.27.4/management.html`.
 
 ## Rollback
 

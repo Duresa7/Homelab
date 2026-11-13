@@ -1,0 +1,41 @@
+// Login palette: derived from the global theme tokens so the sign-in screen
+// follows the same light/white/dark theme as the console.
+
+@mixin login-tokens {
+  --login-bg: var(--bg-secondary);
+  --login-dot-color: var(--text-primary);
+  --login-title: var(--text-primary);
+
+  --login-text: var(--text-primary);
+  --login-text-muted: var(--text-secondary);
+  --login-text-faint: var(--text-tertiary);
+
+  --login-field-bg: var(--bg-primary);
+  --login-field-bg-focus: var(--bg-primary);
+  --login-readout-bg: var(--bg-tertiary);
+  --login-border: var(--border-primary);
+  --login-border-hover: var(--border-hover);
+  --login-focus-border: var(--primary-color);
+  --login-focus-ring: color-mix(in srgb, var(--primary-color) 18%, transparent);
+  --login-hover-bg: var(--bg-tertiary);
+  --login-outline: var(--focus-ring-color);
+
+  --login-submit-bg: var(--ink);
+  --login-submit-hover: var(--ink-hover);
+  --login-submit-fg: var(--ink-contrast);
+
+  --login-error: var(--failure-badge-text);
+
+  --login-dropdown-bg: var(--floating-surface);
+  --login-dropdown-hover: var(--bg-tertiary);
+  --login-dropdown-active: var(--bg-tertiary);
+  --login-dropdown-border: var(--border-color);
+  --login-dropdown-shadow: var(--floating-shadow);
+
+  --login-loader-track: var(--border-color);
+  --login-loader-bar: var(--ink);
+}
+
+@mixin login-palette {
+  @include login-tokens;
+}

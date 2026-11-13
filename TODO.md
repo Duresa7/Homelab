@@ -1,7 +1,7 @@
 # Homelab TODO
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-13
 
 This file is my central backlog and index. It holds active priorities plus links to system backlogs; implementation steps stay in the owning system's TODO. I keep closed work in [Completed Work](COMPLETED.md).
 
@@ -33,7 +33,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [x] **Delete the `mcp-ssh-manager:stable` image from my Forgejo registry.** Done 2026-10-31, with the other leftovers of the old setup. [Open items](Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md#open-items).
 
-- [ ] **Finish the remaining Compose update checks and deployment.** CLI Proxy API is on v8.0.46. Minecraft and Playit are excluded from this pass. [Remaining updates and verification gaps](Operations/Maintenance/Compose%20Update%20Check%20-%202026-10-28.md#open-work).
+- [ ] **Finish the remaining Compose update checks and deployment.** CLI Proxy API has been on v8.0.69 since 2026-11-12. Minecraft and Playit are excluded from this pass. [Remaining updates and verification gaps](Operations/Maintenance/Compose%20Update%20Check%20-%202026-10-28.md#open-work).
 
 - [ ] **Check for a leftover challenge record after the next UniFi certificate renewal.** UniFi's certificate manager on Ahsoka Gateway left its `_acme-challenge.unifi.duresakadi.com` TXT record behind after the 2026-10-13 renewal, and I deleted it at 8:58 AM on 2026-10-15. After the next renewal, expected around mid-December 2026, check whether it leaves another one. [Open items](Infrastructure/Network/Cloudflare/Documentation/Change%20Records/UniFi%20DDNS%20Token%20Separation%20-%202026-10-13.md#open).
 
@@ -100,6 +100,6 @@ None.
 | [Splunk Enterprise](Platforms/Splunk/Enterprise/Documentation/TODO.md) | Rocky host OS logs, Proxmox host logs, an `ips_category` breakdown, a machine and severity filter on the Wazuh dashboard, and a verification script for `wazuh_insights`; nine saved searches post to Discord through the alert bot as of 2026-09-03; UniFi flow collection, dashboards, and CIM normalization completed 2026-08-28, the UniFi OS and Protect exports restored with CIM coverage extended to all three products 2026-08-29, and Wazuh added as a data source with its own app and dashboard 2026-08-30 |
 | [Splunk Enterprise Security](Platforms/Splunk/Enterprise%20Security/Documentation/TODO.md) | Risk-based alerting, asset and identity framework, a watched-path alert once FIM phase two lands, and ES role review; Wazuh and UniFi alerting to Discord completed 2026-09-03; CIM mapping and eight correlation searches completed 2026-08-28, Wazuh CIM coverage 2026-08-30 |
 | [Nginx Proxy Manager](Platforms/Nginx%20Proxy%20Manager/Documentation/TODO.md) | No open items; Open WebUI became the 24th proxy host on 2026-09-05 |
-| [CLI Proxy API](Platforms/CLI%20Proxy%20API/Documentation/TODO.md) | No open items; provider state and the authenticated model list are verified, and the deployment moved to `docker-main` on 2026-08-19 |
+| [CLI Proxy API](Platforms/CLI%20Proxy%20API/Documentation/TODO.md) | Clear the `codex` configuration warning left by the v8 migration; merge upstream panel releases into my build by hand |
 | [Prometheus](Platforms/Prometheus/Documentation/TODO.md) | Twenty-three Grafana alert rules deliver to `#bots` through the Discord alert bot; 50 targets across six jobs remain after [WUD retirement](Platforms/Prometheus/Documentation/Change%20Records/WUD%20Retirement%20-%202026-09-27.md) on 2026-09-27. The inert Grafana WAL setting is gone from the host. Two silences mute `app-01` until 2026-10-25 while VM 116 is parked; expire them when it returns. UniFi gateway metrics. Prometheus uses `restart: always` after Docker's manual-stop flag caused `unless-stopped` to skip the 2026-08-10 boot |
 | [Wazuh](Platforms/Wazuh/Documentation/TODO.md) | Alerts forwarded to Splunk, file-integrity monitoring widened, and malware detection added 2026-08-30. Phase two of FIM covers the other 14 agents. Four Wazuh searches alert through Splunk to Discord as of 2026-09-03; no active response, by decision. Central stack upgraded to 4.14.8 on 2026-10-02; all 15 remote agents active afterward. Agent `019` (`db-13-dev`/`debian-dev`) deregistered 2026-08-14 via `manage_agents`; release the twelve agent holds one host at a time, then move `edge-01` off 4.14.5. `docker-main`'s 4.14.0 agent turned out on 2026-09-06 to be pointed at the pre-migration manager address and had never connected; I re-enrolled it as `021` on 4.14.6 the same day, so the fleet is 15 active remote agents plus the manager (`agent_control -l`, 2026-09-24). The clock deviation is fixed. |
