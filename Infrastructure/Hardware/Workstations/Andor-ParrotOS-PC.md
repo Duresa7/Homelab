@@ -1,7 +1,7 @@
 # Andor-ParrotOS-PC
 
 **Created:** 2026-10-11  
-**Last updated:** 2026-10-31
+**Last updated:** 2026-11-15
 
 Andor-ParrotOS-PC is my Parrot Security desktop for security work, on Secure, VLAN 50. It has the same admin access as Jedi PC. It runs on the same physical hardware as [ObiPC](ObiPC.md): an 8-core Ryzen 7 7700X, 32 GB of DDR5, an RTX 3070, a 1 TB and a 500 GB NVMe drive, and a 2.5 Gbps Ethernet adapter. On 2026-10-11 I removed ObiPC's Windows 11 install and installed Parrot Security 7.4. This is temporary. I treat Andor-ParrotOS-PC and ObiPC as two separate machines, and ObiPC's records stay as they are. I read everything below from the machine over SSH that evening.
 
@@ -57,6 +57,8 @@ Both DIMM 0 slots are empty. Under Windows on 2026-09-11 the kit ran at 4800. It
 | Integrated | AMD Radeon Graphics (Raphael, in the 7700X) |
 
 The RTX 3070 runs NVIDIA driver 615.71.09 with the open kernel modules, from NVIDIA's Debian 13 repository, which apt prefers for the driver packages through a pin. Before that it was on `nouveau`. [NVIDIA Driver Installation](../Documentation/Change%20Records/Andor-ParrotOS-PC%20NVIDIA%20Driver%20Installation%20-%202026-10-11.md).
+
+Since 2026-11-15 the PC runs with no monitor attached. LightDM auto-logs `dkadi` into Plasma X11 rather than Wayland, and the seat0 X server reads `/etc/X11/xorg-seat0-virtual.conf`, which makes the RTX 3070 report a 1920x1080 monitor on DFP-0 from `/etc/X11/edid-1920x1080.bin`. RustDesk captures that desktop. A real monitor is ignored until the `xserver-config=` line comes out of `lightdm.conf`: [Headless Plasma X11 for RustDesk](../Documentation/Change%20Records/Andor-ParrotOS-PC%20Headless%20Plasma%20X11%20for%20RustDesk%20-%202026-11-15.md).
 
 ## Motherboard and BIOS
 
