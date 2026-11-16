@@ -1,14 +1,14 @@
 # UniFi Network MCP full-access image.
 #
-# Upstream 0.29.3 supports bypass mode, but FastMCP materializes the default
+# Upstream 0.46.0 supports bypass mode, but FastMCP materializes the default
 # confirm=false argument before the permission wrapper runs. The narrow build
 # patch makes bypass mode authoritative for every mutation with a confirm field.
 
-FROM ghcr.io/sirkirby/unifi-network-mcp:0.29.3@sha256:4ebc2582d7c85f08fc52dc8f988abd7cf1c0350837fe84ca35f4c7884eab2f0b
+FROM ghcr.io/sirkirby/unifi-network-mcp:0.46.0@sha256:77b4b84fa7968fd50a303eb2c2581424cb97dcf894ee9955ac9db0288af6d691
 
 USER root
 
-COPY patches/unifi-network-mcp-0.29.3-full-access.py /tmp/apply-full-access.py
+COPY patches/unifi-network-mcp-0.46.0-full-access.py /tmp/apply-full-access.py
 
 RUN python /tmp/apply-full-access.py \
     && rm /tmp/apply-full-access.py

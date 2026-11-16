@@ -7,22 +7,22 @@ TARGET = Path(
 
 OLD = '''                # 2. Bypass injection — only for mutation actions with confirm param
                 #    Only inject if caller didn't explicitly provide confirm
+                mode = None
                 if action.lower() != "read":
                     mode = resolve_permission_mode(server_prefix)
                     if mode == "bypass":
-                        sig = inspect.signature(func)
-                        if "confirm" in sig.parameters and "confirm" not in kwargs:
+                        if "confirm" in func_sig.parameters and "confirm" not in kwargs:
                             kwargs["confirm"] = True
 '''
 
 NEW = '''                # 2. Full-access bypass for mutation actions with a confirm param.
                 #    FastMCP materializes default arguments before this wrapper runs,
                 #    so bypass must override confirm=false even when the caller omitted it.
+                mode = None
                 if action.lower() != "read":
                     mode = resolve_permission_mode(server_prefix)
                     if mode == "bypass":
-                        sig = inspect.signature(func)
-                        if "confirm" in sig.parameters:
+                        if "confirm" in func_sig.parameters:
                             kwargs["confirm"] = True
 '''
 
