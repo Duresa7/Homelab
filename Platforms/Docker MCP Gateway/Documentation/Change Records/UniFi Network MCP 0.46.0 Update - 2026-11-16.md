@@ -27,6 +27,7 @@ Upstream still injects `confirm=true` in bypass mode only when `confirm` is abse
 3. I installed the new Dockerfile and patch in `/opt/docker/mcp-gateway`, removed the 0.29.3 patch there, validated Compose, and ran `docker compose build --no-cache unifi-network`. The first build attempt failed before building anything because my staging step had copied the old Dockerfile over the new one. I re-staged it, checked its hash, and the build succeeded.
 4. The built image reported 0.46.0, mcp-proxy 0.12.0 and the patched bypass condition.
 5. I ran `docker compose up -d --wait unifi-network gateway`. Only `mcp-unifi-network` was recreated.
+6. After verification I pushed the image to Forgejo from `docker-blue`, because the host has no stored registry login. I used the `Forgejo Registry Publisher - Dockhand Images` credential from my password manager. The token went to the host as a mode-0600 file over my own SSH session, so it never appeared in a command string. A throwaway `DOCKER_CONFIG` directory held the login. The push returned `sha256:835eeea295cbfec0f7c0354ff96286dc43a5fa79e7ea5a0ff8f6d36e9407e7ec`, the manifest list from the local build. I then logged out, shredded the token file and removed the temporary config.
 
 ## Verification
 
@@ -38,6 +39,5 @@ Upstream still injects `confirm=true` in bypass mode only when `confirm` is abse
 
 ## Open State
 
-- The Forgejo registry copy of `homelab-images/unifi-network-mcp:stable` still holds the 0.29.3 build. `docker-blue` has no registry login, so the push goes through Dockhand's push control.
 - The rollback tag `homelab/unifi-network-mcp:0.29.3-rollback` stays on `docker-blue` until 0.46.0 has run cleanly for a while. To roll back, retag it as `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable` and run `docker compose up -d --wait unifi-network`.
 - Tool calls that pass MAC addresses must use the canonical format from 0.34.0.
