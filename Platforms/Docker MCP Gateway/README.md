@@ -1,7 +1,7 @@
 # Docker MCP Gateway
 
 **Created:** 2026-08-30  
-**Last updated:** 2026-10-31
+**Last updated:** 2026-11-16
 
 I run a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network MCP. Until 2026-10-31 a second endpoint served SSH Manager MCP; [ssh-mcp](../SSH%20MCP/README.md) replaced it and I removed SSH Manager and its gateway: [SSH Manager Retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
 
@@ -14,7 +14,7 @@ I run a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network M
 | Pinned manifest digest | `sha256:e3ee13818cb067a506c5e9acdb2bb4fe0e601caef7d116fc329755782f1a3cfa` |
 | Host | `docker-blue` (CT 108, `192.168.40.39`) |
 | UniFi endpoint | `http://192.168.40.39:8811/mcp` (container `docker-mcp-gateway`), 5 gateway tools; health at `/health` |
-| UniFi server | `mcp-unifi-network`, UniFi Network MCP 0.29.3 with a full-access overlay, image `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable`, private `http://unifi-network:8080/mcp` |
+| UniFi server | `mcp-unifi-network`, UniFi Network MCP 0.46.0 with a full-access overlay (since 2026-11-16), image `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable`, private `http://unifi-network:8080/mcp` |
 | UniFi controller | `192.168.1.1:443`, site `default` |
 | Live Compose path | `/opt/docker/mcp-gateway/docker-compose.yml`; Dockhand's imported copy at `/opt/docker/dockhand/stacks/imported/docker_blue/docker-mcp-gateway/compose.yaml` on `docker-main` |
 | Secret files | `/opt/docker/mcp-gateway/.env` (the bearer token) and `unifi-network.env`, both root-owned mode `0600` |
@@ -46,7 +46,7 @@ Routine checks and image updates are in the [Runbook](Documentation/Runbook.md).
 - [UniFi service secret template](Configuration/unifi-network.env.example)
 - [UniFi catalog](Configuration/catalogs/unifi-network.yaml)
 - [UniFi full-access Dockerfile](Configuration/Dockerfile.unifi-network)
-- [UniFi full-access build patch](Configuration/patches/unifi-network-mcp-0.29.3-full-access.py)
+- [UniFi full-access build patch](Configuration/patches/unifi-network-mcp-0.46.0-full-access.py)
 - [Initial deployment](Documentation/Change%20Records/Initial%20Deployment%20-%202026-08-30.md)
 - [UniFi Network MCP integration](Documentation/Change%20Records/UniFi%20Network%20MCP%20Integration%20-%202026-08-31.md)
 - [UniFi Network MCP release tracking](Documentation/Change%20Records/UniFi%20Network%20MCP%20Release%20Tracking%20-%202026-08-31.md)
@@ -57,6 +57,7 @@ Routine checks and image updates are in the [Runbook](Documentation/Runbook.md).
 - [Docker MCP Gateway v2 compatibility rollback](Documentation/Change%20Records/v2%20Compatibility%20Rollback%20-%202026-09-03.md)
 - [SSH Manager shared server cutover](Documentation/Change%20Records/SSH%20Manager%20Shared%20Server%20Cutover%20-%202026-09-03.md)
 - [UniFi shared server cutover](Documentation/Change%20Records/UniFi%20Shared%20Server%20Cutover%20-%202026-09-07.md)
+- [UniFi Network MCP 0.46.0 update](Documentation/Change%20Records/UniFi%20Network%20MCP%200.46.0%20Update%20-%202026-11-16.md)
 - [Andor-ParrotOS-PC SSH Manager enrollment](Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Manager%20Enrollment%20-%202026-10-11.md)
 - [SSH Manager retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md)
 - [Archived SSH Manager configuration](../../Archive/Platforms/Docker%20MCP%20Gateway/)
