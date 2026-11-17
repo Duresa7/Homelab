@@ -1,10 +1,19 @@
 # Network and SSH Access Audit
 
 **Created:** 2026-11-13  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-17
 
 **Assessment date:** 2026-11-13  
 **Type:** Read-only. Nothing was changed.
+**Follow-up:** Pass 3 of the trust zone redesign acted on the SSH findings on 2026-11-17:
+
+- ssh-mcp has its own key.
+- Every human key is restricted to the admin network and the VPN.
+- `ansible`'s file on `ansible-01`, the root keys on `docker-blue` and `edge-01`, and the leftover sshd backup on `ubuntu-dev` are cleaned up.
+- Forwarding is off on the baseline guests.
+- `ubuntu-dev`'s `dkadi` account was kept, because it is in use.
+
+This assessment still describes the state on 2026-11-13. See [Pass 3](../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md).
 
 ## Scope and result
 

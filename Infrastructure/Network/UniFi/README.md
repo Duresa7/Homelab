@@ -78,6 +78,7 @@ UniFi shows no obvious error when Cloudflare refuses an update, and a record tha
 
 | Date | Record |
 | --- | --- |
+| 2026-11-17 | [Trust Zone Redesign Pass 3](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) |
 | 2026-11-17 | [Trust Zone Redesign Pass 2](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md) |
 | 2026-11-17 | [Trust Zone Redesign Pass 1 Completion](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md) |
 | 2026-11-16 | [Trust Zone Redesign Pass 0 and Pass 1 Preparation](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md) |
