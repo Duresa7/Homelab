@@ -36,7 +36,7 @@ The full chain, the firewall hop and the Access gap are in [External Service Ing
 - Nginx Proxy Manager 2.15.1 runs on CT 107 `docker-network`, VLAN 85. It holds 28 live proxy hosts, all applications (2026-11-12, after I deleted NetBird's host 1 when I [retired NetBird](../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)).
 - UniFi holds 24 local A records pointing at `192.168.85.2`, one per live host. None of these names exists in public DNS.
 - One Let's Encrypt certificate covers `*.alphasecunited.com` and `alphasecunited.com`. It renews through Cloudflare DNS-01, so no inbound port is needed; on 2026-09-24 it expired 2026-12-08.
-- 13 UniFi policies name NPM. Ten let `192.168.85.2` reach one backend each on its listed web ports. Three admit clients to NPM on 443: the Hawser agents on alpha-prod-01 and security-01, and HQ-WS001.
+- Since pass 2 of the trust zone redesign on 2026-11-17, NPM sits in the `AlphaSec-Core` zone with the Personal-A and MONITOR-A hosts, and the LAN reaches those hosts' web apps through it. The exceptions are RustDesk and the MeshCentral agents on `docker-blue` ([Remote control](#remote-control)) and the Galaxy PXE service on `ansible-01`, which Server-Provision reaches on TCP 8080 and UDP 69. `Allow Core to Core` carries NPM to those backends and `Allow Core to AlphaSec-Servers` to the ones on SERVERS-A; two policies let it reach Security-A, Wazuh on 443 and Splunk on 8000. Four admit clients to NPM: `Allow Internal to NPM` on TCP 80 and 443 for every `Internal` network, and on 443 the Hawser agent on security-01, alpha-prod-01 and hermes-01, and HQ-WS001. The eleven older per-backend `Allow NPM to …` policies are disabled and get deleted on 2026-11-24 ([pass 2 record](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md)).
 
 The host list is the [proxy-host inventory](../Platforms/Nginx%20Proxy%20Manager/Configuration/internal-proxy-hosts.md).
 
@@ -44,13 +44,13 @@ The host list is the [proxy-host inventory](../Platforms/Nginx%20Proxy%20Manager
 
 One VPN exists. NetBird, the second, came out on 2026-11-12 ([retirement record](../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)).
 
-- **UniFi `Management Access`**: a WireGuard server on the gateway, `10.6.0.1/24`, UDP 51822, enabled. It sits in the `Vpn` zone. Policies admit it to the `Internal` zone, the `AlphaSec-Admin` zone (Secure, VLAN 50, where the admin devices sit), the DMZ, RDP on the identity hosts and PeaNUT; the [firewall inventory](../Infrastructure/Network/UniFi/Configuration/firewall.md) lists them. The three other remote-user VPN servers (FamilyVPN, Game-Access, Temp) are disabled.
+- **UniFi `Management Access`**: a WireGuard server on the gateway, `10.6.0.1/24`, UDP 51822, enabled. It sits in the `Vpn` zone, whose default lets it reach the `Internal` zone and the DMZ. Since 2026-11-17 policies sourced from this network admit it to the `AlphaSec-Admin` zone (Secure, VLAN 50, where the admin devices sit), to `AlphaSec-Core` (Personal-A, MONITOR-A and Access-A) through `Allow Management Access to Core`, to `AlphaSec-Mgmt`, `AlphaSec-Servers` and `AlphaSec-Security`, and to the identity hosts on TCP and UDP 22 and 3389; the [firewall inventory](../Infrastructure/Network/UniFi/Configuration/firewall.md) lists them. The two other remote-user VPN servers, FamilyVPN and Game-Access, are disabled; `Temp` was deleted on 2026-11-17.
 
 ## Remote control
 
-Both servers run on CT 108 `docker-blue`, `192.168.40.39`, VLAN 40.
+Both servers run on CT 108 `docker-blue`, `192.168.40.39`, VLAN 40, in `AlphaSec-Core`. Since 2026-11-17 `Allow Internal to docker-blue RustDesk` lets every `Internal` network reach it on TCP and UDP 21115 to 21119 and 443, so RustDesk clients and MeshCentral agents on the LAN reach `docker-blue` directly, not through NPM.
 
-- **MeshCentral** 1.2.6 is a pilot. Browser and agents share TCP 443, published through NPM proxy host 29. Six devices were enrolled on 2026-09-18. `Allow Identity to MeshCentral` admits HQ-MGT01 and HQ-WS001 from VLAN 65; the domain controllers are deliberately left out.
+- **MeshCentral** 1.2.6 is a pilot. Browser and agents share TCP 443, published through NPM proxy host 29. Six devices were enrolled on 2026-09-18. `Allow Identity to MeshCentral (Core)` admits HQ-MGT01 and HQ-WS001 from VLAN 65 on TCP 443; the domain controllers are deliberately left out.
 - **RustDesk** `hbbs` and `hbbr` 1.1.16 are the incumbent. They stay until MeshCentral passes its four console tests.
 
 ## Agent access

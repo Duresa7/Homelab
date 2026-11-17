@@ -5,7 +5,7 @@
 
 This file holds the reusable policy objects: 22 Network Lists (ten IPv4 address groups and 12 port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
-**Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102, for everything in this file: Network Lists and their members, OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
+**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for the 22 Network Lists and their members, after pass 2 of the trust zone redesign took `192.168.73.2` out of `AG-Observability-Hosts` ([Trust Zone Redesign Pass 2](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md)). 2026-11-16 for everything else in this file: Network Lists and their members, OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
 ## How I Build UniFi Policies
 
@@ -15,7 +15,9 @@ A firewall policy that references a Network List follows its membership. When an
 
 Three separate features carry the word "object" in this interface and they are not interchangeable. The Objects entry in the Policy Engine navigation opens the OON policy list, not the address and port groups. The `AG-` and `PG-` groups appear as Network Lists, which define IP addresses, subnets, domains, and ports for use in policies, and I reach them from inside the firewall policy editor when a rule selects IP or List rather than from that navigation entry. Client groups are a third feature again, keyed on MAC. I use Network List, OON Policy, and Client Group to distinguish these features.
 
-`AG-Proxmox-Nodes` is the source of `Allow Proxmox Nodes to Galaxy PXE`, so a new Galaxy node gains the TCP 8080 callback path when I add its management address to that list. The VLAN 5 phase is covered by the `Server-Provision` network.
+`AG-Proxmox-Nodes` was the source of `Allow Proxmox Nodes to Galaxy PXE`, which pass 2 disabled on 2026-11-17. Its replacement, `Allow Proxmox Nodes to Galaxy PXE (Core)`, names the five node addresses directly, so a new Galaxy node gains the TCP 8080 callback path only when I add its management address to that policy. The VLAN 5 phase is covered by the `Server-Provision` network.
+
+The 41 policies pass 2 created name addresses directly, not address groups, and reuse port groups where the policy they replace did. Since then the address groups `AG-Monitor-Collector`, `AG-Reverse-Proxy`, `AG-Security-Stack`, `AG-Proxmox-Nodes`, `AG-Galaxy-PXE-Service`, `AG-Identity-Servers`, `AG-PAW` and `AG-Automation-Hosts`, and the port groups `Proxmox-Admin-Ports` and `PG-Windows-Admin`, are referenced only by disabled policies. `AG-Observability-Hosts` and `AG-Domain-Controllers` are the address groups still in enabled policies.
 
 ## OON Policies
 
@@ -24,7 +26,7 @@ Three separate features carry the word "object" in this interface and they are n
 | QoS for D | Enabled | Group | D_devices (5 clients) | QoS: prioritize all traffic (always) |
 | `IK-user Family` | Disabled | Clients | 2 MACs, `IK-user`'s devices | Internet off 22:00 to 08:00 every day, from 2026-10-11 to 2026-11-29 |
 
-Two policies exist, and only `QoS for D` is enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs are also two of the three in `Allow Device --> media-01`, which has been disabled since 2026-11-17.
+Two policies exist, and only `QoS for D` is enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs were also two of the three in `Allow Device --> media-01`, which was disabled and then deleted on 2026-11-17.
 
 ## Traffic Routes
 
@@ -34,7 +36,7 @@ Traffic routes are separate from the OON policies above. None remain. On 2026-11
 
 These are the Network Lists in the interface. The API calls them `address-group` and `port-group`, and a policy references one through `ip_group_id` or `port_group_id`.
 
-The table covers all 22 Network Lists the controller returned on 2026-09-16. The six identity groups and their IDs are in the 2026-09-07 [group readback](../Evidence/Identity%20Plane%20Network%20Preparation%20-%202026-09-07/Exports/Initial%20Controller%20Readback.json).
+The table covers all 22 Network Lists the controller returned on 2026-11-17. The six identity groups and their IDs are in the 2026-09-07 [group readback](../Evidence/Identity%20Plane%20Network%20Preparation%20-%202026-09-07/Exports/Initial%20Controller%20Readback.json).
 
 | Group | Type | Members |
 |---|---|---|
@@ -42,7 +44,7 @@ The table covers all 22 Network Lists the controller returned on 2026-09-16. The
 | AG-Reverse-Proxy | IPv4 | 192.168.85.2 |
 | AG-Security-Stack | IPv4 | 192.168.72.2, 192.168.72.3 |
 | AG-Proxmox-Nodes | IPv4 | 192.168.70.10 through 192.168.70.14 |
-| AG-Observability-Hosts | IPv4 | 192.168.72.2, 192.168.72.3, 192.168.73.2 |
+| AG-Observability-Hosts | IPv4 | 192.168.72.2, 192.168.72.3; 192.168.73.2 (`monitor-01`) removed on 2026-11-17 |
 | AG-Galaxy-PXE-Service | IPv4 | 192.168.40.36 |
 | Wazuh Ports | Port | 1514, 1515 |
 | App Access | Port | 80, 8000 |
@@ -65,11 +67,11 @@ The table covers all 22 Network Lists the controller returned on 2026-09-16. The
 
 I removed TCP 9102 from `PG-Node-Exporter` on 2026-09-27 after retiring WUD. The 9100 and 9101 members remain.
 
-`PG-Printing` carries IPP on 631 and raw printing on 9100 for `Allow Internal to Printer`.
+`PG-Printing` carries IPP on 631 and raw printing on 9100 for `Allow ubuntu-dev to Printer`. `Allow Internal to Printer` used it until pass 2 turned it into `Allow Internal to Untrusted`, which opens all of Untrusted on every port.
 
 The 2026-07-27 consolidation moved 35 exact selectors across 24 policies onto these lists and kept 11 partial or mixed selectors inline, because a broader group would have changed behavior.
 
-`AG-Galaxy-PXE-Service` and `PG-Galaxy-PXE-Callback` are single-member groups, which I normally avoid. Both Galaxy PXE policies use them as their destination, so if the PXE service moves off `ansible-01` or gains a second listener I edit one list instead of two rules. The sources are `AG-Proxmox-Nodes` and the `Server-Provision` network.
+`AG-Galaxy-PXE-Service` and `PG-Galaxy-PXE-Callback` are single-member groups, which I normally avoid. The two original Galaxy PXE policies, disabled in pass 2, used both as their destination, so a move of the PXE service meant editing one list instead of two rules. Their pass 2 replacements, `Allow Proxmox Nodes to Galaxy PXE (Core)` and `Allow Server-Provision to Galaxy PXE callback`, keep `PG-Galaxy-PXE-Callback` but name `192.168.40.36` directly, as does `Allow Server-Provision to Galaxy TFTP` on UDP 69; if the service moves off `ansible-01`, all three policies change.
 
 ## Client Groups
 

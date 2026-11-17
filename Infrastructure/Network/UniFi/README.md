@@ -3,7 +3,7 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-My network runs on UniFi Network 11.0.102: one gateway, three switches and one access point, with 15 routed VLANs in 13 firewall zones. This folder owns the VLANs, zones, firewall policies, local DNS, VPNs, policy objects and port profiles. Proxmox host firewalls stay with the [Galaxy records](../../Compute/Galaxy/README.md).
+My network runs on UniFi Network 11.0.102: one gateway, three switches and one access point, with 15 routed VLANs in 14 firewall zones. This folder owns the VLANs, zones, firewall policies, local DNS, VPNs, policy objects and port profiles. Proxmox host firewalls stay with the [Galaxy records](../../Compute/Galaxy/README.md).
 
 ![UniFi network: gateway, switches, access point, VLANs and zones](../../../Assets/Diagrams/unifi-network.svg)
 
@@ -25,11 +25,11 @@ Since the 2026-09-24 readback the application has moved from 10.6.106 to 11.0.10
 
 | Object | Count | Verified |
 | --- | ---: | --- |
-| Networks | 21 (15 corporate LANs, 2 WANs, 4 remote-user VPN servers) | 2026-11-16 |
-| Firewall zones | 13 (7 built-in, 6 custom) | 2026-11-16 |
+| Networks | 20 (15 corporate LANs, 2 WANs, 3 remote-user VPN servers) | 2026-11-17 |
+| Firewall zones | 14 (7 built-in, 7 custom; `AlphaSec-Access` empty) | 2026-11-17 |
 | Static DNS records | 34 | 2026-11-16 |
-| User-defined firewall policies | 100 (92 allow, 8 block; 11 disabled) | 2026-11-17 |
-| Network Lists | 22 | 2026-11-16 |
+| User-defined firewall policies | 136 (127 allow, 9 block; 74 enabled, 62 disabled) | 2026-11-17 |
+| Network Lists | 22 | 2026-11-17 |
 | Client groups | 15 | 2026-11-16 |
 | OON policies | 2, 1 enabled | 2026-11-16 |
 | Content filters | 2, both disabled | 2026-11-16 |
@@ -78,6 +78,7 @@ UniFi shows no obvious error when Cloudflare refuses an update, and a record tha
 
 | Date | Record |
 | --- | --- |
+| 2026-11-17 | [Trust Zone Redesign Pass 2](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md) |
 | 2026-11-17 | [Trust Zone Redesign Pass 1 Completion](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md) |
 | 2026-11-16 | [Trust Zone Redesign Pass 0 and Pass 1 Preparation](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md) |
 | 2026-10-13 | [UniFi DDNS Token Separation](../Cloudflare/Documentation/Change%20Records/UniFi%20DDNS%20Token%20Separation%20-%202026-10-13.md) |
