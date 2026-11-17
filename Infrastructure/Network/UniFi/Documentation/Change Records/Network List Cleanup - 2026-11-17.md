@@ -23,7 +23,7 @@ From those I chose:
 3. **The Management Access VPN gets the Admin zone's reach**, through its own policies.
 4. **Renames** to the `AG-` and `PG-` pattern.
 5. **Intrusion prevention stays as it is**, with no exemption for the automation hosts. I space my own SSH checks about a second apart instead.
-6. **E2B leftovers on `ubuntu-dev` go**; the `e2b-sandbox` skill in my `ai-configs` repository is left for me to edit.
+6. **E2B leftovers on `ubuntu-dev` go**; the `e2b-sandbox` skill stays in my `ai-configs` repository as it is.
 
 ## Backup
 
@@ -127,7 +127,6 @@ Two results looked like failures but are not caused by this change:
 
 - ~~The Vpn zone default also lets FamilyVPN and Game-Access reach Internal and Dmz.~~ Closed the same day: I deleted both VPN servers, which were disabled and named by no policy. Management Access is now the only network in the Vpn zone.
 - Decide whether `Allow monitor-01 to Windows Exporter` and `PG-Windows-Exporter` should go, or windows_exporter be installed and scraped.
-- Fix or retire the `e2b-sandbox` skill.
 
 ## Rollback
 
