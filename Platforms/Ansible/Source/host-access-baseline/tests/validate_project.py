@@ -5,7 +5,7 @@ Checks that the inventory parses, the three target groups hold exactly the
 approved host sets, every host connects as `ansible`, only ansible-01 uses a
 local connection, the referenced playbooks exist, the sudoers playbooks write
 through visudo validation, the rootpw play proves root's password before it
-writes anything, the ai-agent key line is bare and its from= restriction comes from ai_agent_key_options, the
+writes anything, the ai-agent key line is bare and any options come from ai_agent_key_options, the
 account-password play carries no credential and converges rather than skipping,
 and the Semaphore manifest points only at playbooks that are present.
 """
@@ -142,12 +142,8 @@ def main() -> int:
         errors.append("the account task must suppress the console password from logs")
     if "update_password: on_create" not in account_text:
         errors.append("the password must only ever be set at account creation")
-    if 'key_options: "{{ ai_agent_key_options }}"' not in account_text:
+    if 'key_options: "{{ ai_agent_key_options | default(omit, true) }}"' not in account_text:
         errors.append("the ai-agent key must be installed with ai_agent_key_options")
-    account_vars = (yaml.safe_load(account_text)[0].get("vars") or {})
-    key_options = str(account_vars.get("ai_agent_key_options", ""))
-    if not key_options.startswith('from="') or not key_options.endswith('"'):
-        errors.append("ai_agent_key_options must be a single from=\"...\" restriction")
     # This repository is public and publishes no key material. The playbook
     # must load the key from the gitignored vars file, never carry a literal.
     account_play = yaml.safe_load(account_text)[0]
@@ -181,7 +177,7 @@ def main() -> int:
         if len(example_fields) != 3 or example_fields[0] not in {"ssh-ed25519", "ssh-rsa"}:
             errors.append(
                 "the example key must be a bare `type data comment` line; "
-                "the from= restriction belongs in ai_agent_key_options"
+                "any key options belong in ai_agent_key_options"
             )
 
     # Only the gitignored Linux Host Baseline Standard is allowed to name the

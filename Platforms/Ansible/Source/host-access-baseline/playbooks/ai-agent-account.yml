@@ -23,11 +23,10 @@
     # it is absent the account is created with a locked password and is
     # reachable by key only.
     ai_agent_password: ""
-    # The source restriction written in front of the key. Since 2026-11-17 the
-    # key only works from ubuntu-dev itself; ssh-mcp on docker-blue has its own
-    # key. Kept apart from the key line so the key file stays `type data
-    # comment`. Trust Zone and SSH Access Redesign, pass 3.
-    ai_agent_key_options: 'from="192.168.50.179"'
+    # Options written in front of the key. Empty since 2026-11-17: keys are
+    # not locked to source addresses. Kept apart from the key line so the key
+    # file stays `type data comment`.
+    ai_agent_key_options: ""
   tasks:
     - name: Check that the deployed key file exists
       ansible.builtin.stat:
@@ -88,16 +87,7 @@
           - "'REPLACE_WITH_PUBLIC_KEY_DATA' not in ai_agent_public_key_line"
         fail_msg: >-
           ai_agent_public_key must be a bare `type data comment` line. The
-          restriction goes in ai_agent_key_options, never on the key line.
-        quiet: true
-
-    - name: Require a single source restriction for the key
-      ansible.builtin.assert:
-        that:
-          - ai_agent_key_options is match('^from="[0-9a-fA-F.:/,]+"$')
-        fail_msg: >-
-          ai_agent_key_options must be exactly one from="..." list of
-          addresses. Without it the key works from any host that holds it.
+          options go in ai_agent_key_options, never on the key line.
         quiet: true
 
     # Creating the account is skipped on game-01, where it already exists.
@@ -169,7 +159,7 @@
       ansible.posix.authorized_key:
         user: "{{ ai_agent_user }}"
         key: "{{ ai_agent_public_key_line }}"
-        key_options: "{{ ai_agent_key_options }}"
+        key_options: "{{ ai_agent_key_options | default(omit, true) }}"
         path: "{{ ai_agent_home }}/.ssh/authorized_keys"
         # exclusive makes the file exactly this one key, which is what turns
         # game-01's 0-byte file into a working one and keeps every other host
