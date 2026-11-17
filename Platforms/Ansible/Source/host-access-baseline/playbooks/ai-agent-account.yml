@@ -27,7 +27,7 @@
     # key only works from ubuntu-dev itself; ssh-mcp on docker-blue has its own
     # key. Kept apart from the key line so the key file stays `type data
     # comment`. Trust Zone and SSH Access Redesign, pass 3.
-    ai_agent_key_options: 'from="192.168.40.179"'
+    ai_agent_key_options: 'from="192.168.50.179"'
   tasks:
     - name: Check that the deployed key file exists
       ansible.builtin.stat:

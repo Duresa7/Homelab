@@ -304,7 +304,7 @@ group = "homelab"
 # Development workstation (VM 105 on grey-server)
 [[profiles]]
 name = "ubuntu_dev"
-host = "192.168.40.179"
+host = "192.168.50.179"
 port = 22
 user = "ai-agent"
 auth = "key"

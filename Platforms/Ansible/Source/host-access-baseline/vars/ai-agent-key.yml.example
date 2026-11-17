@@ -4,6 +4,6 @@
 # paste a private key.
 #
 # One line, three fields: `type data comment`. The source restriction is not
-# written here: the playbook adds `from="192.168.40.179"` from
+# written here: the playbook adds `from="192.168.50.179"` from
 # ai_agent_key_options, and rejects a key line that carries its own prefix.
 ai_agent_public_key: ssh-ed25519 REPLACE_WITH_PUBLIC_KEY_DATA ai-agent@ubuntu-dev
