@@ -1,9 +1,9 @@
 # Galaxy Data Center Firewall
 
 **Created:** 2026-07-04  
-**Last updated:** 2026-11-05
+**Last updated:** 2026-11-17
 
-**Last verified:** 2026-11-05. The file has 53 lines (`29bac090…`), Grey and Red report `enabled/running`, and the live `pve_svc_clients` set on both holds two members. On 2026-10-11, after adding `192.168.50.102` to `pve_admins`, all five nodes read the 53-line file (`f9e894e5…`), reported `enabled/running`, and held six members in the live `pve_admins` set. On 2026-09-27, after adding `192.168.10.176`, they read the 52-line file with five members. The earlier check, on 2026-09-06 after removing `192.168.40.39` from `pve_admins`, found this: All five nodes read the 51-line file, `pve-firewall status` is enabled and running on each, the live `pve_admins` set holds four members without `192.168.40.39`, the live `pve_ssh_manager` set holds it, and from `docker-blue` TCP 22 opens to all five nodes while TCP 8006 does not. Earlier the same day the audit readback of the 52-line file had found the `pve_ssh_manager` IPSet and its rule, which this record had never listed.
+**Last verified:** 2026-11-17. The file has 49 lines (`b597aebc…`), all five nodes read that digest and report `enabled/running`, and the live `PVEFW-0-pve_admins-v4` set on each holds exactly two entries, `192.168.40.179` and `192.168.50.0/24`. On 2026-11-05 the file had 53 lines (`29bac090…`), Grey and Red reported `enabled/running`, and the live `pve_svc_clients` set on both held two members. On 2026-10-11, after adding `192.168.50.102` to `pve_admins`, all five nodes read the 53-line file (`f9e894e5…`), reported `enabled/running`, and held six members in the live `pve_admins` set. On 2026-09-27, after adding `192.168.10.176`, they read the 52-line file with five members. The earlier check, on 2026-09-06 after removing `192.168.40.39` from `pve_admins`, found this: All five nodes read the 51-line file, `pve-firewall status` is enabled and running on each, the live `pve_admins` set holds four members without `192.168.40.39`, the live `pve_ssh_manager` set holds it, and from `docker-blue` TCP 22 opens to all five nodes while TCP 8006 does not. Earlier the same day the audit readback of the 52-line file had found the `pve_ssh_manager` IPSet and its rule, which this record had never listed.
 
 `/etc/pve/firewall/cluster.fw` enables the Datacenter firewall and applies `pve_mgmt` through `[RULES]`. The `GROUP` enters all five `PVEFW-HOST-IN` chains, so one ordered rule set governs every node. No node has a separate `host.fw`.
 
@@ -21,14 +21,12 @@
 
 ### `pve_admins`: approved admin sources (GUI + SSH)
 
+**Comment:** Approved admin sources (GUI + SSH)
+
 | Address | Host |
 |---|---|
-| 192.168.10.27 | `dkadi` Mac Air |
-| 192.168.10.87 | Pixel |
-| 192.168.10.176 | Parrot OS-Mac |
-| 192.168.50.241 | Jedi PC |
-| 192.168.50.102 | Andor-ParrotOS-PC |
 | 192.168.40.179 | `ubuntu-dev` |
+| 192.168.50.0/24 | Secure (VLAN 50), the admin devices' network, in the UniFi zone `AlphaSec-Admin` |
 
 ### `pve_automation`: automation control node (GUI + SSH)
 
@@ -77,6 +75,8 @@ Proxmox also maintains an auto-generated `management` IPSet for VNC `5900:5999`,
 That generated set holds exactly one member, `192.168.70.0/24`, so its accepts only ever admit a node. Anything a client off MGMT-A needs, `pve_mgmt` has to grant by name. This is not obvious from the rule list, because the generated 3128 and `5900:5999` accepts read as though the ports are open. They are open between nodes and closed to everything else. That is what cost me the SPICE console on 2026-08-07.
 
 ## History
+
+- On 2026-11-17, in pass 1 of the trust zone redesign, I replaced the six device addresses in `pve_admins` with two entries: `192.168.40.179` `ubuntu-dev` and `192.168.50.0/24`, the Secure network, which had moved into the UniFi zone `AlphaSec-Admin` that morning. The set comment went from "Approved admin devices (GUI + SSH)" to "Approved admin sources (GUI + SSH)", and the file went from 53 lines (`29bac090…`) to 49 (`b597aebc…`). `pve-firewall compile` exited 0. All five nodes read `b597aebc…`, report `enabled/running`, and hold exactly the two entries in the live `PVEFW-0-pve_admins-v4` set. From `ubuntu-dev`, TCP 22, 8006 and 3128 open on all five nodes; from Jedi PC, 8006 and 3128 do. From `docker-blue`, which is outside the set, 22 opens through `pve_ssh_manager` and 8006 times out, so the drop rules still apply to addresses outside the set. No Trusted device was available to test from; the Trusted addresses are gone from the live set on every node. The UniFi half is `Allow Admin to AlphaSec-Mgmt`, and `Device Access --> Proxmox` is disabled. The pre-change copy is [grey-server-pve-cluster.fw-2026-11-17](../../../../Backups/grey-server-pve-cluster.fw-2026-11-17), and `/root/cluster.fw.bak-2026-11-17` on `grey-server`. The complete record is [Trust Zone Redesign Pass 1 Completion - 2026-11-17](../../../Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).
 
 - On 2026-10-11 I added `192.168.50.102` Andor-ParrotOS-PC to `pve_admins`, directly after Jedi PC. The candidate differed by that one line, and the file went from 52 lines to 53. `pve-firewall compile` exited 0. All five nodes read one digest, report `enabled/running`, and `ipset test` finds the address in the live set on each. From the desktop, TCP 22, 8006 and 3128 all open on all five nodes. The UniFi half is the desktop's MAC added to `Device Access --> Proxmox`. I kept no copy of the file. The complete record is [Andor-ParrotOS-PC Admin Access - 2026-10-11](../../../Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
 
