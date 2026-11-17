@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-17, 05:44 to 06:00 EST  
-**Status:** Pass 1 applied. Step 12 (ssh-mcp profiles) waits for the MacBook Pro to join `Alphasecunited`; step 13 (Fire TVs) and the device rows of the test matrix wait for the devices.  
+**Status:** Pass 1 closed. Step 12 (ssh-mcp profiles), step 13 (Fire TVs) and the device rows of the test matrix were dropped by decision; see below.
 **Plan:** [Trust Zone and SSH Access Redesign](../Change%20Plans/Trust%20Zone%20and%20SSH%20Access%20Redesign.md)  
 **Previous record:** [Pass 0 and Pass 1 Preparation](Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)  
 **Affected systems:** UniFi Network 11.0.102 on Ahsoka Gateway; the Proxmox Datacenter firewall (`cluster.fw`)
@@ -13,6 +13,8 @@ The rollback point is still the pass 1 backup, `unifi-11.0.102-pass1-2026-11-16.
 
 ## Decisions changed since the plan
 
+- **New `Alphasecunited` passphrase.** I replaced the generated passphrase with one of my own after the devices joined. The generated one was never seen and is no longer in use.
+- **Dropped from pass 1:** the MacBook Pro and the MacBook Air M1 do not join `Alphasecunited`; the Fire TVs are not repointed at `https://jellyfin.alphasecunited.com`; the phone, household PC and `Kadi-IoT` rows of the test matrix are not run.
 - **mDNS stays on all networks.** The plan narrowed reflection to Trusted and IoT in pass 0. I decided to leave it on `auto`. Readback: mode `all`, enabled for all networks. The extra `ubuntu-dev` print queue from pass 0 stays, since it costs nothing.
 - **`The-Box` WLAN deleted.** I removed it by hand. Three WLANs remain: `Alphasecunited`, `Kadi-Home` and `Kadi-IoT`.
 
@@ -69,7 +71,7 @@ The flow log since the move holds no blocked flow from Secure. Jedi PC, the MacB
 | MacBook Air M3 | `XX:XX:XX:XX:XX:XX` | `192.168.50.22` | `dkadi-mb-air3-secure` |
 | Pixel 10 Pro XL | `XX:XX:XX:XX:XX:XX` | `192.168.50.69` | `dkadi-pixel-secure` |
 
-I matched the MacBook by timing and behaviour: it appeared as `dkadi-mb-air3` left Trusted, and it opened T3 Code and RustDesk the way that MacBook does. The MacBook Pro (`parrot`, `192.168.10.176`) was last seen on 2026-10-07; the MacBook Air M1 on 2026-08-09. Each joins `Alphasecunited` the next time it is used.
+I matched the MacBook by timing and behaviour: it appeared as `dkadi-mb-air3` left Trusted, and it opened T3 Code and RustDesk the way that MacBook does. The MacBook Pro (`parrot`, `192.168.10.176`) was last seen on 2026-10-07; the MacBook Air M1 on 2026-08-09. Neither joins `Alphasecunited`; see the decisions above.
 
 ## Step 11: `pve_admins`
 
@@ -80,9 +82,13 @@ I matched the MacBook by timing and behaviour: it appeared as `dkadi-mb-air3` le
 - From Jedi PC: 8006 and 3128 open on all five nodes.
 - From `docker-blue`, which is outside the set: 22 opens through `pve_ssh_manager`, and 8006 times out. The drop rules still apply to addresses outside the set. No Trusted device was available to test from; the Trusted addresses are gone from the live set on every node.
 
-## Step 12: held
+## Step 12: dropped
 
-The ssh-mcp profile `macbook_pro` points at `192.168.10.176`, which is the MacBook Pro's old Trusted address. It gets its Secure address once the laptop joins. Removing `surface_pro` means restarting ssh-mcp, the path these changes ran through, so both profile edits wait for one restart.
+The MacBook Pro does not join `Alphasecunited`, so the ssh-mcp profile `macbook_pro` stays at `192.168.10.176`, its old Trusted address, and `surface_pro` stays too. Proxmox no longer admits that address and the old MAC policies are disabled, so the profile reaches only what Trusted reaches. Both profiles can go whenever ssh-mcp is next restarted.
+
+## Step 13: dropped
+
+The Fire TVs keep their current Jellyfin settings. The Trusted Fire TV opened nothing but the gateway in the seven days before the change, so `Allow Device --> media-01` being disabled did not cut a stream in use.
 
 ## Step 14: disabled
 
@@ -112,7 +118,7 @@ The controller holds 100 policies, 89 of them enabled.
 | `monitor-01` | Prometheus targets | 47 of 49 up; the two down are on `app-01` |
 | Wazuh | Agent list | All active except `app-01` and `e2b-01`, both stopped VMs |
 
-Andor-ParrotOS-PC is off, so the admin target for these runs was Jedi PC's TCP 3773 (T3 Code), which listens. The rows that need a phone, a household PC, a Fire TV or a device on `Kadi-IoT` are still open.
+Andor-ParrotOS-PC is off, so the admin target for these runs was Jedi PC's TCP 3773 (T3 Code), which listens. The rows that need a phone, a household PC, a Fire TV or a device on `Kadi-IoT` were dropped by decision and not run. SSH from Jedi PC was not tested.
 
 ## Rollback
 

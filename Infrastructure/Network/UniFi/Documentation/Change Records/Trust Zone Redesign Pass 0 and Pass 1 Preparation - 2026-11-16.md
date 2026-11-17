@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-16, 23:28 to 23:50 EST  
-**Status:** Pass 0 applied, with three device tests still open. Pass 1 prepared up to the zone move of Secure, which ran on 2026-11-17: see [Pass 1 Completion](Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).  
+**Status:** Pass 0 applied; its three device tests were dropped by decision on 2026-11-17. Pass 1 prepared up to the zone move of Secure, which ran on 2026-11-17: see [Pass 1 Completion](Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).
 **Plan:** [Trust Zone and SSH Access Redesign](../Change%20Plans/Trust%20Zone%20and%20SSH%20Access%20Redesign.md)  
 **Affected systems:** UniFi Network 11.0.102 on Ahsoka Gateway; the CUPS queues on `ubuntu-dev`
 
@@ -38,8 +38,8 @@ Both backups were generated on the controller and copied off it to `docker-blue`
 | No `Isolated Networks` policies | None listed |
 | IoT flows since the change | 109 local flows, all to the Gateway, all allowed. No IoT device opened anything toward the LAN. |
 | `ubuntu-dev` printing | Its only queue was `implicitclass://Brother_MFC_J5855DW/`, found by mDNS. I added `Brother_MFC_J5855DW_IP` at `ipp://192.168.20.212/ipp/print` with the IPP Everywhere driver; `ipptool get-printer-attributes` passes. No page was printed. |
-| Printing from a Trusted phone, Jedi PC and the household laptop | Open; needs the devices |
-| A `Kadi-IoT` device to the admin target and `192.168.40.35:22` | Open; needs a device on `Kadi-IoT` |
+| Printing from a Trusted phone, Jedi PC and the household laptop | Not run; dropped on 2026-11-17 |
+| A `Kadi-IoT` device to the admin target and `192.168.40.35:22` | Not run; dropped on 2026-11-17 |
 
 ## Pass 1: what changed
 

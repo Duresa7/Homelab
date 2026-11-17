@@ -105,7 +105,7 @@ Three WLANs on 2026-11-17, all WPA2 personal and broadcast by Anakin AP.
 | `Kadi-IoT` | Yes | IoT (20) | 2.4 GHz | Off | On |
 | `Alphasecunited` | Yes | Secure (50) | 2.4, 5 and 6 GHz | WPA3 support with transition | Off |
 
-The 2026-09-06 readback listed five WLANs. `Alpha-Sec-IoT` has since gone. On 2026-11-16 I deleted the disabled `Proton-WiFi` WLAN and created `Alphasecunited` for the admin devices, with settings copied from `The-Box`. The `Alphasecunited` passphrase went straight to the controller, so the UniFi interface is the only place to read it until I copy it into my password manager. I deleted `The-Box` on 2026-11-17.
+The 2026-09-06 readback listed five WLANs. `Alpha-Sec-IoT` has since gone. On 2026-11-16 I deleted the disabled `Proton-WiFi` WLAN and created `Alphasecunited` for the admin devices, with settings copied from `The-Box`. Its generated passphrase went straight to the controller unseen; on 2026-11-17 I replaced it with one of my own. I deleted `The-Box` on 2026-11-17.
 
 ## Retired Networks
 
