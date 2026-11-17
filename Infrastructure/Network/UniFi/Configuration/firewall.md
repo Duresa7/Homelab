@@ -3,15 +3,16 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-Ahsoka Gateway runs UniFi's zone-based firewall. The controller holds 73 user-defined policies, all enabled: 67 allows and six blocks. On 2026-11-17, after checking every zone from both sides, I deleted the 64 disabled ones left by the trust zone redesign, the `ubuntu-dev` move and the E2B retirement, and renamed the ten `… (Core)` policies to their plain names, which the deleted originals had held ([Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md)). On 2026-11-16 a full list returned exactly 90 user-defined names, and with generated policies included it returned 383: my 90, 143 zone-pair defaults, 70 response companions and 80 other predefined policies. I have not recounted the generated policies since. Generated policies are not listed here; the zone defaults are summarised in [zone defaults](zone.md#zone-defaults).
+Ahsoka Gateway runs UniFi's zone-based firewall. The controller holds 67 user-defined policies, all enabled: 61 allows and six blocks. Later on 2026-11-17 I merged seven pairs of policies into one each, gave the Management Access VPN the rest of the Admin zone's reach, and put the shared address sets onto Network Lists ([Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md)). Earlier that day, after checking every zone from both sides, I deleted the 64 disabled ones left by the trust zone redesign, the `ubuntu-dev` move and the E2B retirement, and renamed the ten `… (Core)` policies to their plain names, which the deleted originals had held ([Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md)). On 2026-11-16 a full list returned exactly 90 user-defined names, and with generated policies included it returned 383: my 90, 143 zone-pair defaults, 70 response companions and 80 other predefined policies. I have not recounted the generated policies since. Generated policies are not listed here; the zone defaults are summarised in [zone defaults](zone.md#zone-defaults).
 
-**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, after the cleanup: 73 policies, all enabled, none named `… (Core)`. Before that, after pass 2: the policy count, every policy's name, action, enabled state, index, zones and MAC count, and the full selectors and ports of the 41 policies pass 2 created and the five it edited. Ports and address selectors were last read policy by policy on 2026-09-24 for the 13 policies that name Nginx Proxy Manager (`Allow NPM to media-01 web UIs` carries 5055, 7878, 8080, 8096, 8989 and 9696, with no 18080), and on each policy's own change date since. Network 11 re-keyed policies created before the upgrade to UUIDs, so the 24-character IDs in older records no longer match; `Allow hermes-01 to NPM HTTPS` is now `36ed70d1-571d-4f8c-baa1-626c409cd3de`.
+**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, after the Network List cleanup: every policy's name, action, enabled state, index, protocol, IP version, zones, selectors and ports, as the inventory below shows them. Before that, after pass 2: the policy count, every policy's name, action, enabled state, index, zones and MAC count, and the full selectors and ports of the 41 policies pass 2 created and the five it edited. Ports and address selectors were last read policy by policy on 2026-09-24 for the 13 policies that name Nginx Proxy Manager (`Allow NPM to media-01 web UIs` carries 5055, 7878, 8080, 8096, 8989 and 9696, with no 18080), and on each policy's own change date since. Network 11 re-keyed policies created before the upgrade to UUIDs, so the 24-character IDs in older records no longer match; `Allow hermes-01 to NPM HTTPS` is now `36ed70d1-571d-4f8c-baa1-626c409cd3de`.
 
 - 2026-09-27: I removed WUD TCP 9102 from the exporter port group and both inline NPM/monitoring policies after retiring all six instances. [Retirement](../../../../Platforms/Prometheus/Documentation/Change%20Records/WUD%20Retirement%20-%202026-09-27.md).
 
 ## Recent changes
 
-- 2026-11-17: Cleanup. I deleted the 64 disabled policies, among them `Allow VPN Management Access to DMZ`, so the VPN still cannot reach DMZ, and renamed the ten `(Core)` policies, for example `Allow splunk-siem to alert bot (Core)` to `Allow splunk-siem to alert bot`. [Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md).
+- 2026-11-17: Network List cleanup. Seven merges, each an edit of one policy and a delete of the other: the web and NTP egress allows in `AlphaSec-Security`, `AlphaSec-Core` and `AlphaSec-Identity` became `Allow Security Hosts Egress`, `Allow NPM and monitor-01 Egress` and `Allow Identity Egress`, TCP and UDP 80, 443 and 123; `Allow monitor-01 to Proxmox NUT` went into `Allow monitor-01 to Proxmox monitoring`; `Allow docker-blue to Identity SSH` into `Allow docker-blue to Identity SSH and RDP`; `Allow NPM to splunk-siem web UI` into `Allow NPM to Security web UIs`; and `Allow Server-Provision to Galaxy TFTP` into `Allow Server-Provision to Galaxy PXE`. `Allow VPN to Identity RDP` became `Allow VPN to AlphaSec-Identity`, all traffic, and `Allow VPN to Untrusted` is new, so the Management Access VPN reaches what `AlphaSec-Admin` reaches. UniFi keeps VPN networks in the built-in Vpn zone, so it could not join `AlphaSec-Admin`. `AG-Automation-Hosts`, `AG-Proxmox-Nodes`, `AG-Domain-Controllers` and `AG-Security-Hosts` replaced the typed-in addresses in eleven policies. Three `AlphSec` names are now spelled `AlphaSec`, and `Allow docker-blue and ansible-01 SSH to Admin` is `Allow Automation SSH to Admin`. 73 policies became 67. [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md).
+- 2026-11-17: Cleanup. I deleted the 64 disabled policies, among them `Allow VPN Management Access to DMZ`, and renamed the ten `(Core)` policies, for example `Allow splunk-siem to alert bot (Core)` to `Allow splunk-siem to alert bot`. [Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md).
 - 2026-11-17: `ubuntu-dev` moved to Secure (`AlphaSec-Admin`) at `192.168.50.179`. I took `192.168.40.179` out of the four Automation SSH policies and out of `AG-Automation-Hosts`, renamed the two Identity policies that had named it after `docker-blue` alone, disabled `Allow ubuntu-dev to Proxmox GUI and SPICE` and `Allow ubuntu-dev to Printer`, which the Admin allow-alls now cover, and created `Allow monitor-01 to ubuntu-dev node exporter` (`592aa2d0-e75e-4622-bd77-00d7ec40b549`), TCP 9100 from `192.168.73.2` in `AlphaSec-Core` to `192.168.50.179` in `AlphaSec-Admin`, logging on. [ubuntu-dev Move to Secure](../Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md).
 - 2026-11-17: Trust zone redesign, pass 2. I created 41 policies, each with flow logging on: the 40 that name the new `AlphaSec-Core` zone as source or destination, and `Block Internal to Dmz`. Inside Core to `AlphaSec-Servers` the order reads `Allow Automation SSH to AlphaSec-Servers` 10000, `Block Core SSH to AlphaSec-Servers` 10001, `Allow Core to AlphaSec-Servers` 10002, and Core to Dmz the same with the Dmz three; the Core egress trio reads 10000, 10001, 10002. I deleted five: `VPN: Temp Ban` and `VPN: Temp #2` with the disabled `Temp` VPN server, `Allow Devices to Personal-A` and `Allow Device --> media-01`, and `Block Trusted to Personal-A`. Personal-A (40), Access-A (85) and MONITOR-A (73) moved into `AlphaSec-Core`, and `AlphaSec-Observability` was renamed `AlphaSec-Security`. `Allow VPN to AlphSec-Mgmt`, `Allow VPN to AlphSec-Servers` and `Allow VPN to AlphaSec-Security` now take the `Management Access` network as source instead of the whole Vpn zone, and `Allow VPN to Identity RDP` carries TCP and UDP 22 and 3389. `Allow Internal to Printer` became `Allow Internal to Untrusted`: destination all of Untrusted, all ports, flow logging on. I disabled 53 policies that pass 2 replaces, including the three pass 1 interim policies and `Allow Admin to AlphaSec-Access (temporary)`. The controller holds 136 policies: 127 allow and nine block; 74 enabled (68 allow, six block) and 62 disabled. [Trust Zone Redesign Pass 2](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md).
 - 2026-11-17: Trust zone redesign, pass 1. Secure (VLAN 50) moved from `Internal` to `AlphaSec-Admin`, so the twelve pass 1 policies from 2026-11-16 now match traffic. The controller took Secure out of every policy that named it: `Allow Workstations to AD` now has Secure Client alone as its source, and `VPN: Temp Ban` no longer names Secure as a destination. I renamed `Allow Secure and Secure Client to WAC HTTPS` to `Allow Secure Client to WAC HTTPS` and `Allow Admin Networks to Identity RDP` to `Allow Trusted to Identity RDP`, to match their new sources. I deleted `Allow Secure to HQ-WS001 SSH` and `Docker -> Jedi PC`, which the controller had emptied and disabled. I disabled ten policies that pass 1 replaces: `Allow Devices to Personal-A`, `Device Access --> Proxmox`, `DMZ Allow List`, `Jedi PC --> Unifi Console SSH`, `Allow MacBook Air and Pixel to WAC HTTPS`, `Allow Secure to monitor-01 break-glass`, `Allow dkadi MacBook Air M3 to PeaNUT`, `Allow Trusted SSH replies to Admin Hosts`, `Allow PAW to Windows Admin` and `Allow Device --> media-01`. They stay disabled until 2026-11-24, then get deleted. The controller holds 100 policies, 89 of them enabled. [Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).
@@ -42,35 +43,33 @@ Ahsoka Gateway runs UniFi's zone-based firewall. The controller holds 73 user-de
 
 ## Policy Inventory
 
-Every custom policy uses the `Always` schedule. The Source and Destination columns name the live zone and selector. Policy names keep their original wording after a zone rename, so seven still read `AlphSec` or `A-Servers` while the zones they point at read `AlphaSec`, and the three `Observability` egress policies point at `AlphaSec-Security`. Names ending `(Core)` repeat the name of a disabled policy they replace; they lose the suffix when the old one is deleted. Disabled policies keep the zones and addresses they had: those that name a Personal-A, Access-A or MONITOR-A address still show the zone that network was in before pass 2.
+Every custom policy uses the `Always` schedule. The Source and Destination columns read zone / selector / ports. Custom zones and Network Lists both appear in backticks; every list name starts `AG-` or `PG-` apart from UniFi's own `Allow Identity Sync Service Connection-9543` ([Network Lists](objects.md#network-lists)). The `Observability` egress policies took `Security Hosts` names on 2026-11-17; the `Wazuh - Security-A` policies keep their older names.
 
 | Policy | Enabled | Action | Index | Protocol | Source | Destination |
 |---|---|---|---:|---|---|---|
-| `Allow VPN to AlphSec-Mgmt` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Mgmt` / Any |
-| `Allow VPN to AlphSec-Servers` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Servers` / Any |
-| `Allow edge-01 to app-01 Web` | Yes | ALLOW | 10000 | TCP | Dmz / 192.168.30.10 | `AlphaSec-Servers` / 192.168.80.10 / `App Access` |
-| `Allow Secure Client to WAC HTTPS` | Yes | ALLOW | 10003 | TCP | Internal / Secure Client network | `AlphaSec-Identity` / 192.168.65.12 / 443 |
-| `Allow WAC to Secure Client WinRM` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Identity` / 192.168.65.12 | Internal / Secure Client network / 5985,5986 |
-| `Allow Action1 Deployer to Secure Client` | Yes | ALLOW | 10001 | TCP (IPv4) | `AlphaSec-Identity` / 192.168.65.12 | Internal / Secure Client network / 135,139,445,49152-65535 |
-| `Allow Trusted to Identity RDP` | Yes | ALLOW | 10005 | TCP+UDP (IPv4) | Internal / Trusted network | `AlphaSec-Identity` / 192.168.65.10, .11, .12, .20 / 3389 |
-| `Allow VPN to Identity RDP` | Yes | ALLOW | 10000 | TCP+UDP (IPv4) | Vpn / Management Access network | `AlphaSec-Identity` / 192.168.65.10, .11, .12, .20 / 22, 3389 |
-| `Allow Identity Sync Service Connection` | Yes | ALLOW | 10000 | All | External / Any | Gateway / TCP 9543 group |
-| `Allow Internal to Untrusted` | Yes | ALLOW | 10000 | All | Internal / Any | Untrusted / Any |
+| `Allow VPN to AlphaSec-Mgmt` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Mgmt` / Any |
+| `Allow VPN to AlphaSec-Servers` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Servers` / Any |
+| `Allow edge-01 to app-01 Web` | Yes | ALLOW | 10000 | TCP | Dmz / 192.168.30.10 | `AlphaSec-Servers` / 192.168.80.10 / `PG-App-Web` |
 | `Allow VPN to AlphaSec-Security` | Yes | ALLOW | 10001 | All | Vpn / Management Access network | `AlphaSec-Security` / Any |
-| `Block Observability Other External Egress` | Yes | BLOCK | 10002 | All | `AlphaSec-Security` / `AG-Observability-Hosts` | External / Any |
-| `Allow AlphSec-Servers to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Servers` / Any | `AlphaSec-Security` / 192.168.72.2 / `Wazuh Ports` |
-| `Allow DMZ to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | Dmz / 192.168.30.10 | `AlphaSec-Security` / 192.168.72.2 / `Wazuh Ports` |
-| `Allow Galaxy nodes to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Mgmt` / .10, .11, .12, .13, .14 | `AlphaSec-Security` / 192.168.72.2 / `Wazuh Ports` |
-| `Allow Observability Web Egress` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Security` / `AG-Observability-Hosts` | External / `PG-Egress-Web` |
-| `Allow Observability NTP Egress` | Yes | ALLOW | 10001 | UDP | `AlphaSec-Security` / `AG-Observability-Hosts` | External / `PG-NTP` |
-| `Allow Workstations to AD` | Yes | ALLOW | 10000 | TCP+UDP | Internal / Secure Client | `AlphaSec-Identity` / `AG-Domain-Controllers` / `PG-AD-Client` |
+| `Block Security Hosts Other External Egress` | Yes | BLOCK | 10002 | All (IPv4) | `AlphaSec-Security` / `AG-Security-Hosts` | External / Any |
+| `Allow AlphaSec-Servers to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Servers` / Any | `AlphaSec-Security` / 192.168.72.2 / `PG-Wazuh` |
+| `Allow DMZ to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | Dmz / 192.168.30.10 | `AlphaSec-Security` / 192.168.72.2 / `PG-Wazuh` |
+| `Allow Security Hosts Egress` | Yes | ALLOW | 10000 | TCP+UDP (IPv4) | `AlphaSec-Security` / `AG-Security-Hosts` | External / Any / `PG-Egress` |
+| `Allow Galaxy nodes to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP (IPv4) | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` | `AlphaSec-Security` / 192.168.72.2 / `PG-Wazuh` |
+| `Allow Internal to Untrusted` | Yes | ALLOW | 10000 | All | Internal / Any | Untrusted / Any |
+| `Allow Workstations to AD` | Yes | ALLOW | 10000 | TCP+UDP | Internal / Secure Client network | `AlphaSec-Identity` / `AG-Domain-Controllers` / `PG-AD-Client` |
 | `Allow Identity DNS to Gateway` | Yes | ALLOW | 10000 | TCP+UDP | `AlphaSec-Identity` / Any | Gateway / Any / 53 |
 | `Allow Identity NTP to Gateway` | Yes | ALLOW | 10001 | UDP | `AlphaSec-Identity` / Any | Gateway / Any / 123 |
-| `Allow Identity to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Identity` / Any | `AlphaSec-Security` / 192.168.72.2 / `Wazuh Ports` |
-| `Allow Identity Web Egress` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Identity` / Any | External / Any / 80, 443 |
-| `Allow Identity NTP Egress` | Yes | ALLOW | 10001 | UDP | `AlphaSec-Identity` / Any | External / Any / 123 |
+| `Allow Identity to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Identity` / Any | `AlphaSec-Security` / 192.168.72.2 / `PG-Wazuh` |
+| `Allow Identity Egress` | Yes | ALLOW | 10000 | TCP+UDP | `AlphaSec-Identity` / Any | External / Any / 80, 443, 123 |
 | `Block Identity Other External Egress` | Yes | BLOCK | 10002 | All | `AlphaSec-Identity` / Any | External / Any |
 | `Allow Identity to Splunk - Security-A` | Yes | ALLOW | 10001 | TCP+UDP | `AlphaSec-Identity` / Any | `AlphaSec-Security` / 192.168.72.3 / 514 |
+| `Allow Secure Client to WAC HTTPS` | Yes | ALLOW | 10003 | TCP (IPv4) | Internal / Secure Client network | `AlphaSec-Identity` / 192.168.65.12 / 443 |
+| `Allow WAC to Secure Client WinRM` | Yes | ALLOW | 10000 | TCP (IPv4) | `AlphaSec-Identity` / 192.168.65.12 | Internal / Secure Client network / 5985, 5986 |
+| `Allow Action1 Deployer to Secure Client` | Yes | ALLOW | 10001 | TCP (IPv4) | `AlphaSec-Identity` / 192.168.65.12 | Internal / Secure Client network / 135, 139, 445, 49152-65535 |
+| `Allow Trusted to Identity RDP` | Yes | ALLOW | 10005 | TCP+UDP (IPv4) | Internal / Trusted network | `AlphaSec-Identity` / 192.168.65.10, 192.168.65.11, 192.168.65.12, 192.168.65.20 / 3389 |
+| `Allow VPN to AlphaSec-Identity` | Yes | ALLOW | 10000 | All (IPv4) | Vpn / Management Access network | `AlphaSec-Identity` / Any |
+| `Allow Identity Sync Service Connection` | Yes | ALLOW | 10000 | All | External / Any | Gateway / Any / `Allow Identity Sync Service Connection-9543` |
 | `Allow Admin to Internal` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | Internal / Any |
 | `Allow Admin to AlphaSec-Security` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | `AlphaSec-Security` / Any |
 | `Allow Admin to AlphaSec-Servers` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | `AlphaSec-Servers` / Any |
@@ -78,59 +77,51 @@ Every custom policy uses the `Always` schedule. The Source and Destination colum
 | `Allow Admin to AlphaSec-Mgmt` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | `AlphaSec-Mgmt` / Any |
 | `Allow Admin to AlphaSec-Identity` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | `AlphaSec-Identity` / Any |
 | `Allow Admin to Untrusted` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | Untrusted / Any |
-| `Allow Management Access to Admin` | Yes | ALLOW | 10000 | All | Vpn / Management Access | `AlphaSec-Admin` / Any |
+| `Allow Management Access to Admin` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Admin` / Any |
 | `Allow Admin to AlphaSec-Core` | Yes | ALLOW | 10000 | All | `AlphaSec-Admin` / Any | `AlphaSec-Core` / Any |
 | `Allow Core to Core` | Yes | ALLOW | 10000 | All | `AlphaSec-Core` / Any | `AlphaSec-Core` / Any |
-| `Allow Automation SSH to AlphaSec-Servers` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.39, .36 | `AlphaSec-Servers` / Any / 22 |
+| `Allow Automation SSH to AlphaSec-Servers` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Servers` / Any / 22 |
 | `Block Core SSH to AlphaSec-Servers` | Yes | BLOCK | 10001 | TCP | `AlphaSec-Core` / Any | `AlphaSec-Servers` / Any / 22 |
 | `Allow Core to AlphaSec-Servers` | Yes | ALLOW | 10002 | All | `AlphaSec-Core` / Any | `AlphaSec-Servers` / Any |
-| `Allow Automation SSH to Dmz` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.39, .36 | Dmz / Any / 22 |
+| `Allow Automation SSH to Dmz` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | Dmz / Any / 22 |
 | `Block Core SSH to Dmz` | Yes | BLOCK | 10001 | TCP | `AlphaSec-Core` / Any | Dmz / Any / 22 |
 | `Allow Core to Dmz` | Yes | ALLOW | 10002 | All | `AlphaSec-Core` / Any | Dmz / Any |
-| `Allow Core to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / Any | `AlphaSec-Security` / 192.168.72.2 / `Wazuh Ports` |
-| `Allow NPM to security-01 Wazuh web` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Core` / 192.168.85.2 | `AlphaSec-Security` / 192.168.72.2 / 443 |
-| `Allow NPM to splunk-siem web UI` | Yes | ALLOW | 10002 | TCP | `AlphaSec-Core` / 192.168.85.2 | `AlphaSec-Security` / 192.168.72.3 / 8000 |
-| `Allow monitor-01 to Security exporters` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Security` / 192.168.72.2, .3 / `PG-Node-Exporter` |
-| `Allow Automation to Security SSH` | Yes | ALLOW | 10004 | TCP | `AlphaSec-Core` / 192.168.40.39, .36 | `AlphaSec-Security` / Any / 22 |
+| `Allow Core to Wazuh - Security-A` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / Any | `AlphaSec-Security` / 192.168.72.2 / `PG-Wazuh` |
+| `Allow NPM to Security web UIs` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Core` / 192.168.85.2 | `AlphaSec-Security` / `AG-Security-Hosts` / 443, 8000 |
+| `Allow monitor-01 to Security exporters` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Security` / `AG-Security-Hosts` / `PG-Node-Exporter` |
+| `Allow Automation to Security SSH` | Yes | ALLOW | 10004 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Security` / Any / 22 |
 | `Allow docker-blue to security-01 3000` | Yes | ALLOW | 10005 | TCP | `AlphaSec-Core` / 192.168.40.39 | `AlphaSec-Security` / 192.168.72.2 / 3000 |
-| `Allow monitor-01 to Proxmox monitoring` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Mgmt` / .10, .11, .12, .13, .14 / 9100, 8006 |
-| `Allow monitor-01 to Proxmox NUT` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Mgmt` / .10, .13 / 3493 |
-| `Allow Automation to Proxmox SSH` | Yes | ALLOW | 10002 | TCP | `AlphaSec-Core` / 192.168.40.39, .36 | `AlphaSec-Mgmt` / .10, .11, .12, .13, .14 / 22 |
-| `Allow ansible-01 to Proxmox GUI` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.40.36 | `AlphaSec-Mgmt` / .10, .11, .12, .13, .14 / 8006 |
-| `Allow docker-main to Identity LDAPS` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.35 | `AlphaSec-Identity` / 192.168.65.10, .11 / 636 |
-| `Allow docker-blue to Identity SSH` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Core` / 192.168.40.39 | `AlphaSec-Identity` / 192.168.65.10, .11, .12 / 22 |
-| `Allow docker-blue to Identity RDP` | Yes | ALLOW | 10002 | TCP+UDP | `AlphaSec-Core` / 192.168.40.39 | `AlphaSec-Identity` / 192.168.65.10, .11, .12, .20 / 3389 |
-| `Allow monitor-01 to Windows Exporter` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Identity` / 192.168.65.10, .11, .12 / `PG-Windows-Exporter` |
-| `Allow docker-blue and ansible-01 SSH to Admin` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.39, 192.168.40.36 | `AlphaSec-Admin` / Any / 22 |
+| `Allow monitor-01 to Proxmox monitoring` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 9100, 8006, 3493 |
+| `Allow Automation to Proxmox SSH` | Yes | ALLOW | 10002 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 22 |
+| `Allow ansible-01 to Proxmox GUI` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.40.36 | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 8006 |
+| `Allow docker-main to Identity LDAPS` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.35 | `AlphaSec-Identity` / `AG-Domain-Controllers` / 636 |
+| `Allow docker-blue to Identity SSH and RDP` | Yes | ALLOW | 10002 | TCP+UDP | `AlphaSec-Core` / 192.168.40.39 | `AlphaSec-Identity` / 192.168.65.10, 192.168.65.11, 192.168.65.12, 192.168.65.20 / 22, 3389 |
+| `Allow monitor-01 to Windows Exporter` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Identity` / 192.168.65.10, 192.168.65.11, 192.168.65.12 / `PG-Windows-Exporter` |
+| `Allow Automation SSH to Admin` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Admin` / Any / 22 |
 | `Allow docker-blue SSH to Secure Client` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.40.39 | Internal / Secure Client network / 22 |
-| `Allow monitor-01 to ubuntu-dev node exporter` | Yes | ALLOW | 10000 | TCP (IPv4) | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Admin` / 192.168.50.179 / 9100 |
-| `Allow NPM and monitor-01 Web Egress` | Yes | ALLOW | 10000 | TCP (IPv4) | `AlphaSec-Core` / 192.168.85.2, 192.168.73.2 | External / `PG-Egress-Web` |
-| `Allow NPM and monitor-01 NTP Egress` | Yes | ALLOW | 10001 | UDP (IPv4) | `AlphaSec-Core` / 192.168.85.2, 192.168.73.2 | External / `PG-NTP` |
+| `Allow NPM and monitor-01 Egress` | Yes | ALLOW | 10000 | TCP+UDP (IPv4) | `AlphaSec-Core` / 192.168.85.2, 192.168.73.2 | External / Any / `PG-Egress` |
 | `Block NPM and monitor-01 Other External Egress` | Yes | BLOCK | 10002 | All (IPv4) | `AlphaSec-Core` / 192.168.85.2, 192.168.73.2 | External / Any |
 | `Allow splunk-siem to alert bot` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Security` / 192.168.72.3 | `AlphaSec-Core` / 192.168.73.2 / 8080 |
 | `Allow security-01 Hawser to NPM HTTPS` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Security` / 192.168.72.2 | `AlphaSec-Core` / 192.168.85.2 / 443 |
 | `Allow alpha-prod-01 and hermes-01 to NPM HTTPS` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Servers` / 192.168.80.118, 192.168.80.22 | `AlphaSec-Core` / 192.168.85.2 / 443 |
-| `Allow Proxmox Nodes to Galaxy PXE` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Mgmt` / .10, .11, .12, .13, .14 | `AlphaSec-Core` / 192.168.40.36 / `PG-Galaxy-PXE-Callback` |
+| `Allow Proxmox Nodes to Galaxy PXE` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` | `AlphaSec-Core` / 192.168.40.36 / `PG-Galaxy-PXE-Callback` |
 | `Allow Internal to NPM` | Yes | ALLOW | 10000 | TCP | Internal / Any | `AlphaSec-Core` / 192.168.85.2 / 80, 443 |
-| `Allow Server-Provision to Galaxy PXE callback` | Yes | ALLOW | 10001 | TCP | Internal / `Server-Provision` | `AlphaSec-Core` / 192.168.40.36 / `PG-Galaxy-PXE-Callback` |
-| `Allow Server-Provision to Galaxy TFTP` | Yes | ALLOW | 10002 | UDP | Internal / `Server-Provision` | `AlphaSec-Core` / 192.168.40.36 / 69 |
+| `Allow Server-Provision to Galaxy PXE` | Yes | ALLOW | 10001 | TCP+UDP | Internal / Server-Provision network | `AlphaSec-Core` / 192.168.40.36 / 8080, 69 |
 | `Allow Internal to docker-blue RustDesk` | Yes | ALLOW | 10003 | TCP+UDP | Internal / Any | `AlphaSec-Core` / 192.168.40.39 / 21115-21119, 443 |
 | `Allow Management Access to Core` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | `AlphaSec-Core` / Any |
 | `Allow Identity to MeshCentral` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Identity` / 192.168.65.12, 192.168.65.20 | `AlphaSec-Core` / 192.168.40.39 / 443 |
 | `Allow HQ-WS001 to NPM HTTPS` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Identity` / 192.168.65.20 | `AlphaSec-Core` / 192.168.85.2 / 443 |
 | `Block Internal to Dmz` | Yes | BLOCK | 10002 | All | Internal / Any | Dmz / Any |
+| `Allow monitor-01 to ubuntu-dev node exporter` | Yes | ALLOW | 10001 | TCP (IPv4) | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Admin` / 192.168.50.179 / 9100 |
+| `Allow VPN to Untrusted` | Yes | ALLOW | 10000 | All | Vpn / Management Access network | Untrusted / Any |
 
 ## Order-Sensitive Policy Sets
 
-The Core-to-External trio (`Allow NPM and monitor-01 …`), the Security-to-External trio (`… Observability …`) use indexes 10000, 10001, and 10002:
+The Core-to-External pair (`… NPM and monitor-01 …`), the Security-to-External pair (`… Security Hosts …`) and the Identity-to-External pair each allow TCP and UDP 80, 443 and 123 at index 10000 and block every other destination at 10002. Since 2026-11-17 one allow carries web and NTP together; until then a separate NTP allow sat at 10001.
 
-1. Allow web egress to `PG-Egress-Web`.
-2. Allow NTP.
-3. Block every other IPv4 destination.
+Automatic respond-policy generation is off for all six. The Core pair selects `192.168.85.2` and `192.168.73.2` by address, never `AlphaSec-Core` / Any, which would cut the Internet for all of Personal-A. The Security pair uses `AG-Security-Hosts` and `PG-Egress`; the Identity pair types the ports inline.
 
-Automatic respond-policy generation is disabled for all six. The Core trio selects `192.168.85.2` and `192.168.73.2` by address, never `AlphaSec-Core` / Any, which would cut the Internet for all of Personal-A. The Security trio uses `AG-Observability-Hosts`, `PG-Egress-Web`, and `PG-NTP`. The 2026-11-17 readback matched those indexes.
-
-The Core-to-Servers and Core-to-Dmz sets are ordered the same way: the automation SSH allow at 10000, the Core SSH block at 10001, the Core allow-all at 10002. `ubuntu-dev`, `docker-blue` and `ansible-01` keep SSH into SERVERS-A and DMZ, and every other Core host loses SSH there but keeps every other port.
+The Core-to-Servers and Core-to-Dmz sets are ordered the same way: the automation SSH allow at 10000, the Core SSH block at 10001, the Core allow-all at 10002. `docker-blue` and `ansible-01` (`AG-Automation-Hosts`) keep SSH into SERVERS-A and DMZ, and every other Core host loses SSH there but keeps every other port.
 
 `Block Internal to Dmz` sits at 10002 and is the only policy from Internal to Dmz.
 
@@ -142,7 +133,7 @@ A UniFi policy is not sufficient for traffic landing on a Proxmox node. The [Gal
 
 Since the Network 11 upgrade the UniFi zone endpoint returns each zone's networks; on 2026-11-16 they matched each network's `firewall_zone_id`. Before that I read membership from the networks, as recorded in [UniFi zone membership is absent from the zone-matrix endpoint](../Documentation/Troubleshooting/Zone%20Membership%20Absent%20From%20Zone-Matrix%20Endpoint%20-%202026-07-27.md).
 
-Internal (Management, Server-Provision, Trusted and Secure Client) has no policy into SERVERS-A, Security-A or MGMT-A, and reaches Core only through `Allow Internal to NPM` (TCP 80, 443 to `192.168.85.2`), `Allow Internal to docker-blue RustDesk` and the two Server-Provision PXE allows.
+Internal (Management, Server-Provision, Trusted and Secure Client) has no policy into SERVERS-A, Security-A or MGMT-A, and reaches Core only through `Allow Internal to NPM` (TCP 80, 443 to `192.168.85.2`), `Allow Internal to docker-blue RustDesk` and `Allow Server-Provision to Galaxy PXE`.
 
 The zone default blocks Dmz to Internal. `docker-blue` and `ansible-01` reach MGMT-A from `AlphaSec-Core` through `Allow Automation to Proxmox SSH`, and `ansible-01` also through `Allow ansible-01 to Proxmox GUI`. The admin devices on Secure, `ubuntu-dev` among them, reach it from `AlphaSec-Admin` through `Allow Admin to AlphaSec-Mgmt`.
 
@@ -158,6 +149,8 @@ Every policy change has a dated record with its before-and-after tests:
 
 | Date | Change | Record |
 | --- | --- | --- |
+| 2026-11-17 | Seven policy pairs merged, VPN given the Admin zone's reach, ten Network Lists deleted, four address lists put to use; 73 policies to 67 | [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md) |
+| 2026-11-17 | 64 disabled policies deleted, ten `(Core)` names restored, `AlphaSec-Access` deleted | [Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md) |
 | 2026-11-17 | Personal-A, Access-A and MONITOR-A moved to `AlphaSec-Core`; 41 policies created, five deleted, 53 disabled, five edited | [Trust Zone Redesign Pass 2](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md) |
 | 2026-11-17 | Secure moved to `AlphaSec-Admin`; two policies deleted, two renamed, ten disabled | [Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md) |
 | 2026-11-16 | Twelve `AlphaSec-Admin` and interim allows; `edge-01` selected by address in two DMZ policies | [Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md) |
