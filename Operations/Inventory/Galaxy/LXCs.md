@@ -1,12 +1,13 @@
 # Galaxy LXCs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-17
 
 Galaxy has six LXCs, all running, on blue-server, grey-server and red-server. I read them back from `pvesh get /cluster/resources` and each container's configuration on 2026-09-24. Together they hold 13 vCPUs, 19 GiB of memory and 8.5 GiB of swap. CT 110 dropped from 16 to 8 GiB on 2026-11-04. No container is an HA resource: `ha-manager config` and `ha-manager rules config` return nothing.
 
 ## Recent changes
 
+- 2026-11-17: Correction. CT 108 `docker-blue` runs on `red-server`, not `blue-server`: the cluster task log holds a `vzmigrate` of 108 from `blue-server` at 02:07 on 2026-11-16 with status OK, and `pvesh get /cluster/resources` placed it on `red-server` on 2026-11-17. No record covers the move.
 - 2026-11-12: I removed NetBird and its routing-peer client from CT 107 `docker-network`, which now runs Nginx Proxy Manager, Hawser and cAdvisor. [NetBird Retirement](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md).
 - 2026-11-04: I cut CT 110 `docker-main` from 16 GiB of memory to 8 GiB, live with no restart. Its 15-day peak was 5.31 GiB. [docker-main Memory at 8 GiB](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Memory%20at%208%20GiB%20-%202026-11-04.md).
 - 2026-10-31: I pruned unused Docker images on docker-main, docker-blue, docker-network, monitor-01 and media-01. monitor-01's rootfs went from 75% to 60% of 20 GiB and docker-main's from 68% to 46%. No container changed. [Unused Docker Image Prune](../../Maintenance/Unused%20Docker%20Image%20Prune%20-%202026-10-31.md).
@@ -20,7 +21,7 @@ Galaxy has six LXCs, all running, on blue-server, grey-server and red-server. I 
 | 100 | ansible-01 | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 1 | 1 GiB | 192.168.40.36/24 | 192.168.40.1 | 40 |
 | 104 | monitor-01 | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.73.2/24 | 192.168.73.1 | 73 |
 | 107 | docker-network | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.85.2/24 | 192.168.85.1 | 85 |
-| 108 | docker-blue | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.40.39/24 | 192.168.40.1 | 40 |
+| 108 | docker-blue | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.40.39/24 | 192.168.40.1 | 40 |
 | 110 | docker-main | grey-server | disabled | Debian GNU/Linux 12 (bookworm) | 4 | 8 GiB | 192.168.40.35/24 | 192.168.40.1 | 40 |
 | 842 | media-01 | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 192.168.40.42 | 192.168.40.1 | 40 |
 
@@ -130,7 +131,7 @@ The rootfs is on node-local `local-lvm`, so there is no shared-storage failover.
 ### Configuration
 | Setting | Value |
 | --- | --- |
-| Node | blue-server |
+| Node | red-server, since a migration from blue-server at 02:07 on 2026-11-16 |
 | High availability | disabled; the HA resource was removed between 2026-09-06 and 2026-09-23 |
 | OS | Debian GNU/Linux 13 (trixie) |
 | vCPU | 2 |
