@@ -1,7 +1,7 @@
 # Active Directory
 
 **Created:** 2026-09-09  
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-17
 
 I run the `ad.alphasecunited.com` forest on two Windows Server 2025 Standard domain controllers in IDENTITY-A, VLAN 65, on Galaxy: `HQ-DC01` on `green-server` since the [2026-11-11 move](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md), `HQ-DC02` and the other identity guests on `grey-server`. I built it on 2026-09-09. It shares no state with the Windows Server work I retired to the archive on 2026-09-06.
 
@@ -30,7 +30,7 @@ I run the `ad.alphasecunited.com` forest on two Windows Server 2025 Standard dom
 | Default password policy | 8 characters (lowered from 14 on 2026-09-10, accepted as the standing minimum), complexity on, history 24, no expiry, lockout 10 attempts for 15 minutes |
 | Fine-grained policy | `PSO-Admins`, precedence 10, 14 characters (lowered from 20 on 2026-09-10 for a testing window; restore to 20), 365-day maximum age, lockout 5 attempts for 30 minutes |
 | Time source | `HQ-DC01` synchronises from `time.cloudflare.com` at stratum 4; the other two follow the domain hierarchy |
-| Remote access | `hq_dc01`, `hq_dc02`, `hq_mgt01` and `obipc` are ssh-mcp profiles over OpenSSH on port 22, key only. `HQ-WS001` runs `sshd` since 2026-09-19, reachable from Secure VLAN 50 only and with no ssh-mcp profile; automation reaches it through the QEMU guest agent. RDP on all five machines since 2026-09-12, Network Level Authentication required, host firewall scoped to Trusted VLAN 10, Secure VLAN 50, `192.168.40.179`, `192.168.40.39`, and the `10.6.0.0/24` Management Access VPN |
+| Remote access | `hq_dc01`, `hq_dc02`, `hq_mgt01` and `obipc` are ssh-mcp profiles over OpenSSH on port 22, key only. Since 2026-11-17 `C-SRV-SSH-Scope` admits `sshd` only from `192.168.50.0/24`, `10.6.0.0/24`, `192.168.40.39`, `192.168.40.179` and `192.168.40.36`; HQ-DC01's local allow-any rule is disabled, and HQ-DC02's and HQ-MGT01's are still on because both were off. `HQ-WS001` runs `sshd` since 2026-09-19, reachable from Secure VLAN 50 only and with no ssh-mcp profile; automation reaches it through the QEMU guest agent. RDP on all five machines since 2026-09-12, Network Level Authentication required, host firewall scoped to Trusted VLAN 10, Secure VLAN 50, `192.168.40.179`, `192.168.40.39`, and the `10.6.0.0/24` Management Access VPN |
 | Endpoint management | [Action1](../Action1/README.md) agents on `ObiPC`, `HQ-WS001` and `HQ-MGT01`. Neither workstation is Intune managed (`MDM: None`, 2026-09-11) |
 | Entra Cloud Sync agent | Version 1.1.2334.0 on `HQ-MGT01`, registered 2026-09-10, running as gMSA `pGMSA_e6620264$` |
 | Entra Cloud Sync configuration | AD to Microsoft Entra ID, password hash sync on, device sync on, scoped to `APP-EntraCloudSync-Users` and `APP-EntraCloudSync-Devices`. `IK-user`, `AH-user`, `testuser`, `DK-user` and both workstations are in the tenant; `DK-user@alphasecunited.com` soft-matched onto its directory account on 2026-09-10 with its object id unchanged, and its roles moved to the cloud-only `DK-admin` |
@@ -61,6 +61,7 @@ I expanded DK-user to all three administrative tiers on 2026-09-12, by my explic
 |---|---|---|
 | `C-CMP-LAPS` | All settings enabled | `Servers`, `Workstations` |
 | `C-SRV-LocalAdmins` | All settings enabled | `Servers` |
+| `C-SRV-SSH-Scope` | Computer settings: one inbound allow, TCP 22 to `sshd.exe` on every profile from the five approved sources; created 2026-11-17 ([pass 3](../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md)) | `Domain Controllers`, `Management,Servers` |
 | `C-WKS-LocalAdmins` | All settings enabled | `Workstations` |
 | `C-WKS-OnlineLogon` | Cached domain passwords disabled, online unlock required, foreground network wait enabled, Hello provisioning and alternative PIN/biometric/picture/FIDO sign-in providers disabled; applied and read back on both workstations 2026-09-19 | `Workstations` |
 | `C-WKS-ObiPC-OnlineLogon` | Existing cached-logon and online-unlock settings, matching `C-WKS-OnlineLogon` | `Standard,Workstations`, filtered to `OBIPC` |
