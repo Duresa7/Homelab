@@ -3,9 +3,9 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-This file holds the reusable policy objects: 12 Network Lists (four IPv4 address groups and eight port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
+This file holds the reusable policy objects: 11 Network Lists (four IPv4 address groups and seven port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
-**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for the 12 Network Lists, their members and the policies that use them, after the [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md) deleted ten lists and renamed four. 2026-11-16 for everything else in this file: OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
+**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for the 11 Network Lists, their members and the policies that use them, after the [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md) deleted eleven lists and renamed four. 2026-11-16 for everything else in this file: OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
 ## How I Build UniFi Policies
 
@@ -32,7 +32,7 @@ Traffic routes are separate from the OON policies above. None remain. On 2026-11
 
 ## Network Lists
 
-These are the Network Lists in the interface. The API calls them `address-group` and `port-group`, and a policy references one through `ip_group_id` or `port_group_id`. The table covers all 12 the controller returned on 2026-11-17, with the number of enabled policies that use each.
+These are the Network Lists in the interface. The API calls them `address-group` and `port-group`, and a policy references one through `ip_group_id` or `port_group_id`. The table covers all 11 the controller returned on 2026-11-17, with the number of enabled policies that use each.
 
 | Group | Type | Members | Policies |
 |---|---|---|---:|
@@ -44,7 +44,6 @@ These are the Network Lists in the interface. The API calls them `address-group`
 | PG-Egress | Port | 80, 443, 123 | 2 |
 | PG-Node-Exporter | Port | 9100, 9101 | 1 |
 | PG-AD-Client | Port | 53, 88, 123, 135, 389, 445, 464, 636, 3268, 3269, 49152-65535 | 1 |
-| PG-Windows-Exporter | Port | 9182 | 1 |
 | PG-Galaxy-PXE-Callback | Port | 8080 | 1 |
 | PG-App-Web | Port | 80, 8000 | 1 |
 | Allow Identity Sync Service Connection-9543 | Port | 9543 | 1 |
@@ -54,12 +53,11 @@ These are the Network Lists in the interface. The API calls them `address-group`
 - `PG-Egress` was `PG-Egress-Web` until 2026-11-17, same ID, when it gained 123 and replaced `PG-NTP`. The two egress policies that use it apply it over TCP and UDP. `Allow Identity Egress` types the same three ports inline, because the controller once rejected a port group with an any-in-zone source and destination.
 - `PG-Wazuh` and `PG-App-Web` were `Wazuh Ports` and `App Access`, renamed on 2026-11-17 with the same IDs.
 - UniFi created `Allow Identity Sync Service Connection-9543` with its policy for UniFi Identity; I leave both alone.
-- `PG-Windows-Exporter` opens TCP 9182 from `monitor-01` to the three Identity servers, but Prometheus has no target on that port, and on 2026-11-17 the port timed out on HQ-DC01 even from `AlphaSec-Admin`.
 - I removed TCP 9102 from `PG-Node-Exporter` on 2026-09-27 after retiring WUD.
 
 ### Deleted on 2026-11-17
 
-`AG-Monitor-Collector` (`192.168.73.2`), `AG-Reverse-Proxy` (`192.168.85.2`) and `AG-Galaxy-PXE-Service` (`192.168.40.36`) held one host each; the policies name those hosts directly. `AG-Security-Stack` duplicated `AG-Observability-Hosts`. `AG-Identity-Servers` (`.10` to `.12`) and `AG-PAW` (Jedi PC and Andor-ParrotOS-PC) were used by no enabled policy; the `AlphaSec-Admin` allow-alls replaced what `AG-PAW` granted. The port groups `Proxmox-Admin-Ports` (22, 8006, 3128), `PG-Printing` (631, 9100) and `PG-Windows-Admin` (22, 3389, 5985, 5986) were used by nothing, and `PG-NTP` (123) went once `PG-Egress` held 123. The controller backup taken before the change holds them all ([Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md)).
+`AG-Monitor-Collector` (`192.168.73.2`), `AG-Reverse-Proxy` (`192.168.85.2`) and `AG-Galaxy-PXE-Service` (`192.168.40.36`) held one host each; the policies name those hosts directly. `AG-Security-Stack` duplicated `AG-Observability-Hosts`. `AG-Identity-Servers` (`.10` to `.12`) and `AG-PAW` (Jedi PC and Andor-ParrotOS-PC) were used by no enabled policy; the `AlphaSec-Admin` allow-alls replaced what `AG-PAW` granted. The port groups `Proxmox-Admin-Ports` (22, 8006, 3128), `PG-Printing` (631, 9100) and `PG-Windows-Admin` (22, 3389, 5985, 5986) were used by nothing, and `PG-NTP` (123) went once `PG-Egress` held 123. `PG-Windows-Exporter` (9182) went with `Allow monitor-01 to Windows Exporter`, the only policy that used it, because nothing served or scraped that port. The controller backup taken before the change holds them all ([Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md)).
 
 ## Client Groups
 

@@ -126,8 +126,11 @@ Two results looked like failures but are not caused by this change:
 ## Open items
 
 - ~~The Vpn zone default also lets FamilyVPN and Game-Access reach Internal and Dmz.~~ Closed the same day: I deleted both VPN servers, which were disabled and named by no policy. Management Access is now the only network in the Vpn zone.
-- Decide whether `Allow monitor-01 to Windows Exporter` and `PG-Windows-Exporter` should go, or windows_exporter be installed and scraped.
+
+## Follow-up: Windows exporter policy deleted
+
+After the tests above I decided to delete `Allow monitor-01 to Windows Exporter` (`b9a77a31-6e87-461e-a169-79cf2aeddbcd`), TCP 9182 from `monitor-01` to `.10`, `.11` and `.12`. No exporter answered on that port and Prometheus had no target for it. I took a backup first: `unifi-11.0.102-winexporter-2026-11-17.unf`, 15:13:54 EST, 265,088 bytes, SHA-256 `2b3b5ca8609aa932c45e843e579f40a70c591065132c5e7282082a260f87b647`, on `docker-blue` in `~/backups/unifi/`, mode 0600. Once no policy, predefined ones included, referenced `PG-Windows-Exporter`, I deleted it too. The controller then held 66 policies (60 allows, six blocks) and 11 Network Lists.
 
 ## Rollback
 
-Restore `unifi-11.0.102-lists-2026-11-17.unf` in UniFi. It brings back the 73 policies and 22 lists, and also undoes anything changed after it was taken. For the E2B client, recreate `~/.config/e2b/env` from the skill's `SETUP.md`.
+Restore `unifi-11.0.102-winexporter-2026-11-17.unf` to undo only the Windows exporter deletion, or `unifi-11.0.102-lists-2026-11-17.unf` to bring back the 73 policies and 22 lists. Either one also undoes anything changed after it was taken. For the E2B client, recreate `~/.config/e2b/env` from the skill's `SETUP.md`.

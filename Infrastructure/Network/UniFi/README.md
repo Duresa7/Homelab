@@ -28,8 +28,8 @@ Since the 2026-09-24 readback the application has moved from 10.6.106 to 11.0.10
 | Networks | 20 (15 corporate LANs, 2 WANs, 3 remote-user VPN servers) | 2026-11-17 |
 | Firewall zones | 13 (7 built-in, 6 custom) | 2026-11-17 |
 | Static DNS records | 34 | 2026-11-16 |
-| User-defined firewall policies | 67 (61 allow, 6 block; all enabled) | 2026-11-17 |
-| Network Lists | 12 (4 address, 8 port) | 2026-11-17 |
+| User-defined firewall policies | 66 (60 allow, 6 block; all enabled) | 2026-11-17 |
+| Network Lists | 11 (4 address, 7 port) | 2026-11-17 |
 | Client groups | 15 | 2026-11-16 |
 | OON policies | 2, 1 enabled | 2026-11-16 |
 | Content filters | 2, both disabled | 2026-11-16 |
