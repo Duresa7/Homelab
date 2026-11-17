@@ -31,7 +31,7 @@ Since the 2026-09-24 readback the application has moved from 10.6.106 to 11.0.10
 | User-defined firewall policies | 66 (60 allow, 6 block; all enabled) | 2026-11-17 |
 | Network Lists | 11 (4 address, 7 port) | 2026-11-17 |
 | Client groups | 15 | 2026-11-16 |
-| OON policies | 2, 1 enabled | 2026-11-16 |
+| OON policies | 0 | 2026-11-17 |
 | Content filters | 2, both disabled | 2026-11-16 |
 | Blocked clients | 3 | 2026-11-16 |
 | Traffic routes | 0 | 2026-11-16 |

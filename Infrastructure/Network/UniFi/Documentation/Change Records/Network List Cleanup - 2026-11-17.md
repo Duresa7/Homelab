@@ -121,7 +121,7 @@ Two results looked like failures but are not caused by this change:
 
 - `unifi_update_firewall_policy` applied a change sent with `confirm: false`, which should only have previewed it. That change was one I meant to make, so I left it. Don't use this tool's preview to try out a change.
 - `Allow VPN to AlphaSec-Identity` came back with "Controller accepted the request but did not apply changes to: destination", yet the readback showed the new destination. Read back before retrying.
-- `unifi_list_oon_policies` returned none, and the Objects page opened on its create form. On 2026-11-16 two OON policies existed. I have not checked which is right.
+- `unifi_list_oon_policies` returned none, and the Objects page opened on its create form. That was right: I had deleted the two OON policies, `QoS for D` and `IK-user Family`, myself that day.
 
 ## Open items
 

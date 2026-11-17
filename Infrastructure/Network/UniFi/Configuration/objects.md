@@ -3,7 +3,7 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-This file holds the reusable policy objects: 11 Network Lists (four IPv4 address groups and seven port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
+This file holds the reusable policy objects: 11 Network Lists (four IPv4 address groups and seven port groups), no OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
 **Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for the 11 Network Lists, their members and the policies that use them, after the [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md) deleted eleven lists and renamed four. 2026-11-16 for everything else in this file: OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
@@ -19,12 +19,9 @@ A firewall policy side takes one zone, at most one address list and at most one 
 
 ## OON Policies
 
-| Policy | Enabled | Target Type | Applies To | Action |
-|---|---|---|---|---|
-| QoS for D | Enabled | Group | D_devices (5 clients) | QoS: prioritize all traffic (always) |
-| `IK-user Family` | Disabled | Clients | 2 MACs, `IK-user`'s devices | Internet off 22:00 to 08:00 every day, from 2026-10-11 to 2026-11-29 |
+None remain. The Objects page under Policy Engine opens the Object Manager, UniFi's name for OON policies. On 2026-11-17 I deleted the last two there myself: `QoS for D`, which prioritized all traffic for the `D_devices` group, and `IK-user Family`, a disabled bedtime schedule that cut Internet for two of `IK-user`'s devices from 22:00 to 08:00. `unifi_list_oon_policies` then returned none. The three disabled ones before them, `Proton OON`, `isolate` and `PC 1`, went on 2026-11-16 ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
-On 2026-11-17 `unifi_list_oon_policies` returned none, and the Objects page opened straight onto its create form; I have not yet checked whether these two were deleted or the call misses them. On 2026-11-16 two policies existed, and only `QoS for D` was enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs were also two of the three in `Allow Device --> media-01`, which was disabled and then deleted on 2026-11-17.
+An OON policy applies to a client group or to listed clients. It can block or allow their Internet by app, domain, IP or region on a schedule; block, allow or quarantine their local access by device, network, MAC or IP; route their traffic out a chosen WAN or VPN; and limit or prioritize their bandwidth. It writes its own firewall and routing policies. It cannot match ports, so the zone policies in [Firewall policies](firewall.md) stay where port-level access is set.
 
 ## Traffic Routes
 
@@ -61,13 +58,13 @@ These are the Network Lists in the interface. The API calls them `address-group`
 
 ## Client Groups
 
-Fifteen client groups remain after I deleted the empty `blue server` group on 2026-11-16 ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). Sixteen existed on the 2026-11-16 readback before that, the same set as on 2026-09-06, the day I deleted an empty duplicate `IOT` group ([Empty IOT Client Group Removal](../Documentation/Change%20Records/Empty%20IOT%20Client%20Group%20Removal%20-%202026-09-06.md)). Only `D_devices` is used by anything, as the target of `QoS for D`; no firewall policy can reference a client group. `IK-user Devices` and `AH-user Devices` are anonymised here on purpose, and the controller holds them under the family members' names.
+Fifteen client groups remain after I deleted the empty `blue server` group on 2026-11-16 ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). Sixteen existed on the 2026-11-16 readback before that, the same set as on 2026-09-06, the day I deleted an empty duplicate `IOT` group ([Empty IOT Client Group Removal](../Documentation/Change%20Records/Empty%20IOT%20Client%20Group%20Removal%20-%202026-09-06.md)). No client group is used by anything since `QoS for D` was deleted on 2026-11-17; no firewall policy can reference a client group. `IK-user Devices` and `AH-user Devices` are anonymised here on purpose, and the controller holds them under the family members' names.
 
 | Group | Members | Current use or decision |
 |---|---:|---|
 | grey-node-and-guests | 5 | Physical `grey-node`, `docker-main`, and three retired guest MACs |
 | family_devices | 15 | Household group |
-| D_devices | 5 | Target of enabled OON policy `QoS for D` |
+| D_devices | 5 | Household group; was the target of `QoS for D` until 2026-11-17 |
 | IK-user Devices | 2 | Household group |
 | AH-user Devices | 4 | Household group |
 | ifitu devices | 2 | Household group |
