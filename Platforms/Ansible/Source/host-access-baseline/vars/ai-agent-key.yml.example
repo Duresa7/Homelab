@@ -3,7 +3,7 @@
 # placeholder with the real public key. Only a public key belongs here; never
 # paste a private key.
 #
-# One line, three fields: `type data comment`. No `from=`, no forwarding
-# limits, no `no-pty`. The absence of a restriction prefix is a decision taken
-# on 2026-08-14, and the playbook rejects a key that carries one.
+# One line, three fields: `type data comment`. The source restriction is not
+# written here: the playbook adds `from="192.168.40.179"` from
+# ai_agent_key_options, and rejects a key line that carries its own prefix.
 ai_agent_public_key: ssh-ed25519 REPLACE_WITH_PUBLIC_KEY_DATA ai-agent@ubuntu-dev
