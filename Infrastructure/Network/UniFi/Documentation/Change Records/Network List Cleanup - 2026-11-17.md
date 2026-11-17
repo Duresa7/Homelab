@@ -125,7 +125,7 @@ Two results looked like failures but are not caused by this change:
 
 ## Open items
 
-- The Vpn zone default also lets FamilyVPN and Game-Access reach Internal and Dmz. The 2026-08-08 record says Game-Access was meant to stay out of DMZ.
+- ~~The Vpn zone default also lets FamilyVPN and Game-Access reach Internal and Dmz.~~ Closed the same day: I deleted both VPN servers, which were disabled and named by no policy. Management Access is now the only network in the Vpn zone.
 - Decide whether `Allow monitor-01 to Windows Exporter` and `PG-Windows-Exporter` should go, or windows_exporter be installed and scraped.
 - Fix or retire the `e2b-sandbox` skill.
 

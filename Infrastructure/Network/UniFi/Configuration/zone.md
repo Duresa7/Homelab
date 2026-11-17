@@ -15,7 +15,7 @@ The controller has 13 firewall zones: seven built-in and six custom (`AlphaSec-S
 | Untrusted | Built-in | IoT (VLAN 20) |
 | Dmz | Built-in | DMZ (VLAN 30) |
 | External | Built-in | Internet 1 (WAN), Internet 2 (WAN) |
-| Vpn | Built-in | FamilyVPN, Management Access, Game-Access; One-Click VPN was not returned as a network on 2026-09-06, 2026-09-24, 2026-11-16 or 2026-11-17 |
+| Vpn | Built-in | Management Access (FamilyVPN and Game-Access deleted 2026-11-17); One-Click VPN was not returned as a network on 2026-09-06, 2026-09-24, 2026-11-16 or 2026-11-17 |
 | Gateway | Built-in | *(none)* |
 | Hotspot | Built-in | *(none)* |
 | `AlphaSec-Servers` | Custom | SERVERS-A (VLAN 80) |

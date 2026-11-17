@@ -3,7 +3,7 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-Four WireGuard servers and five switch port profiles. No VPN client remains. The Network Lists are in [Policy objects](objects.md).
+One WireGuard server, Management Access, and five switch port profiles. No VPN client remains. The Network Lists are in [Policy objects](objects.md).
 
 **Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102, for the VPN servers, the VPN client and all five port profiles (`unifi_list_vpn_servers`, `unifi_list_vpn_clients`, `unifi_list_port_profiles`). Later that day I deleted the VPN client and the Proton-WiFi network ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). On 2026-11-17 the network list returned three remote-user VPN servers after the `Temp` server was deleted, and the Vpn-sourced policies were read back ([Trust Zone Redesign Pass 2](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md)).
 
@@ -13,27 +13,26 @@ All servers are WireGuard, remote-user-VPN type, bound to the WAN interface.
 
 | Name | Type | Subnet | Listen Port | Status |
 |---|---|---|---|---|
-| FamilyVPN | WireGuard Server | 192.168.3.1/24 | 51821 | Disabled |
 | Management Access | WireGuard Server | 10.6.0.1/24 | 51822 | Enabled |
-| Game-Access | WireGuard Server | 10.66.200.1/24 | 51823 | Disabled |
 | One-Click VPN | WireGuard Server | 192.168.12.1/24 | 51820 | Not returned as a network on 2026-09-06, 2026-09-24 or 2026-11-16 |
 
-On 2026-11-16 the controller returned four remote-user VPN servers, FamilyVPN, Management Access, Game-Access and Temp, with only Management Access enabled, as on 2026-09-24. On 2026-11-17 I deleted `Temp` (`10.6.10.1/24`, UDP 51824, disabled) through the controller API, with its two block policies, `VPN: Temp Ban` and `VPN: Temp #2`, deleted first; three remain. Game-Access is the only one with custom client DNS, `192.168.65.10` and `192.168.65.45`. `.45` was `ws-dc-2`, a domain controller of the retired AD-SERVERS domain, so that entry is stale if I ever turn the server back on. `One-Click VPN` is not returned as a network; UniFi presents it as its own feature, and I have not confirmed in the interface whether it is still configured, so its row stays until I do.
+On 2026-11-16 the controller returned four remote-user VPN servers, FamilyVPN, Management Access, Game-Access and Temp, with only Management Access enabled, as on 2026-09-24. On 2026-11-17 I deleted `Temp` (`10.6.10.1/24`, UDP 51824, disabled) through the controller API, with its two block policies, `VPN: Temp Ban` and `VPN: Temp #2`, deleted first; three remained. Later on 2026-11-17 I deleted FamilyVPN (`192.168.3.1/24`, UDP 51821) and Game-Access (`10.66.200.1/24`, UDP 51823) myself in the interface; both were disabled, and no policy named either. The controller then returned Management Access as the only remote-user VPN network and the only member of the Vpn zone ([Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md)). `One-Click VPN` is not returned as a network; UniFi presents it as its own feature, and I have not confirmed in the interface whether it is still configured, so its row stays until I do.
 
 ### What Management Access reaches
 
-Since pass 2 of the trust zone redesign on 2026-11-17, every enabled Vpn-sourced policy takes the `Management Access` network as its source, not the whole Vpn zone:
+Since pass 2 of the trust zone redesign on 2026-11-17, every Vpn-sourced policy takes the `Management Access` network as its source. Since the [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md) the same day, they reach every zone `AlphaSec-Admin` reaches:
 
 | Policy | Destination |
 |---|---|
 | `Allow Management Access to Admin` | `AlphaSec-Admin`, all ports |
 | `Allow Management Access to Core` | `AlphaSec-Core`, all ports |
-| `Allow VPN to AlphSec-Mgmt` | `AlphaSec-Mgmt`, all ports |
-| `Allow VPN to AlphSec-Servers` | `AlphaSec-Servers`, all ports |
+| `Allow VPN to AlphaSec-Mgmt` | `AlphaSec-Mgmt`, all ports |
+| `Allow VPN to AlphaSec-Servers` | `AlphaSec-Servers`, all ports |
 | `Allow VPN to AlphaSec-Security` | `AlphaSec-Security`, all ports |
-| `Allow VPN to Identity RDP` | HQ-DC01, HQ-DC02, HQ-MGT01 and HQ-WS001 on TCP and UDP 22 and 3389 |
+| `Allow VPN to AlphaSec-Identity` | `AlphaSec-Identity`, all ports |
+| `Allow VPN to Untrusted` | Untrusted (IoT, the printer), all ports |
 
-The Vpn zone default allows Internal, Dmz, the gateway and the Internet, so `Allow VPN --> Internal Zone` and `Allow VPN Management Access to DMZ` repeated it; they are disabled with `Allow VPN to AlphaSec-Access` and `Allow VPN Management Access to PeaNUT`, which `Allow Management Access to Core` replaces. All four get deleted on 2026-11-24. The policy table is in [Firewall policies](firewall.md#policy-inventory).
+The Vpn zone default allows Internal, Dmz, the gateway and the Internet, so Management Access needs no policy for those. `Allow VPN --> Internal Zone`, `Allow VPN Management Access to DMZ`, `Allow VPN to AlphaSec-Access` and `Allow VPN Management Access to PeaNUT` were deleted with the other disabled policies on 2026-11-17 ([Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md)). The policy table is in [Firewall policies](firewall.md#policy-inventory).
 
 ## VPN Clients
 
