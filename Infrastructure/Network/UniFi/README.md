@@ -26,9 +26,9 @@ Since the 2026-09-24 readback the application has moved from 10.6.106 to 11.0.10
 | Object | Count | Verified |
 | --- | ---: | --- |
 | Networks | 20 (15 corporate LANs, 2 WANs, 3 remote-user VPN servers) | 2026-11-17 |
-| Firewall zones | 14 (7 built-in, 7 custom; `AlphaSec-Access` empty) | 2026-11-17 |
+| Firewall zones | 13 (7 built-in, 6 custom) | 2026-11-17 |
 | Static DNS records | 34 | 2026-11-16 |
-| User-defined firewall policies | 136 (127 allow, 9 block; 74 enabled, 62 disabled) | 2026-11-17 |
+| User-defined firewall policies | 73 (67 allow, 6 block; all enabled) | 2026-11-17 |
 | Network Lists | 22 | 2026-11-17 |
 | Client groups | 15 | 2026-11-16 |
 | OON policies | 2, 1 enabled | 2026-11-16 |
@@ -78,6 +78,7 @@ UniFi shows no obvious error when Cloudflare refuses an update, and a record tha
 
 | Date | Record |
 | --- | --- |
+| 2026-11-17 | [Trust Zone Cleanup](Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md) |
 | 2026-11-17 | [ubuntu-dev Move to Secure](Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md) |
 | 2026-11-17 | [Trust Zone Redesign Pass 3](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) |
 | 2026-11-17 | [Trust Zone Redesign Pass 2](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md) |

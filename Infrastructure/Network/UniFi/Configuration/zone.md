@@ -3,7 +3,7 @@
 **Created:** 2026-07-09  
 **Last updated:** 2026-11-17
 
-The controller has 14 firewall zones: seven built-in and seven custom (`AlphaSec-Servers`, `AlphaSec-Mgmt`, `AlphaSec-Security`, `AlphaSec-Access`, `AlphaSec-Identity`, `AlphaSec-Admin`, `AlphaSec-Core`). `AlphaSec-Access` is empty and gets deleted on 2026-11-24.
+The controller has 13 firewall zones: seven built-in and six custom (`AlphaSec-Servers`, `AlphaSec-Mgmt`, `AlphaSec-Security`, `AlphaSec-Identity`, `AlphaSec-Admin`, `AlphaSec-Core`). I deleted the empty `AlphaSec-Access` (`7a278763-0a96-472e-9411-7302243fa002`) on 2026-11-17, once no enabled policy named it ([Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md)).
 
 **Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for the zone names, count and membership after pass 2 of the trust zone redesign ([Trust Zone Redesign Pass 2](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md)). `unifi_list_firewall_zones` now returns each zone's networks, and they matched each network's `firewall_zone_id`. Up to 2026-09-24 that call returned `"networks": []` for every zone and I read membership from the networks instead ([zone membership is absent from the zone-matrix endpoint](../Documentation/Troubleshooting/Zone%20Membership%20Absent%20From%20Zone-Matrix%20Endpoint%20-%202026-07-27.md)). The defaults below come from the 143 zone-pair default policies in the 2026-11-16 full policy list, taken before the trust zone work later that day deleted Proton-WiFi and the `ProtonVPN` client from `Internal` and `External` and created `AlphaSec-Admin` ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
@@ -21,7 +21,6 @@ The controller has 14 firewall zones: seven built-in and seven custom (`AlphaSec
 | `AlphaSec-Servers` | Custom | SERVERS-A (VLAN 80) |
 | `AlphaSec-Mgmt` | Custom | MGMT-A (VLAN 70), Cluster-Net (VLAN 71) |
 | `AlphaSec-Security` | Custom | Security-A (VLAN 72) |
-| `AlphaSec-Access` | Custom | *(none)* |
 | `AlphaSec-Identity` | Custom | IDENTITY-A (VLAN 65) |
 | `AlphaSec-Admin` | Custom | Secure (VLAN 50) |
 | `AlphaSec-Core` | Custom | Personal-A (VLAN 40), MONITOR-A (VLAN 73), Access-A (VLAN 85) |
