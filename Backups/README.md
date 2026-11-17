@@ -1,7 +1,7 @@
 # Backups
 
 **Created:** 2026-08-05  
-**Last updated:** 2026-11-09
+**Last updated:** 2026-11-17
 
 This folder holds config files I copied off a host before editing them. It exists so a host does not have to keep the copy.
 
@@ -24,6 +24,8 @@ This folder holds config files I copied off a host before editing them. It exist
 | [`grey-server-pve-authorized_keys-2026-08-15`](grey-server-pve-authorized_keys-2026-08-15) | grey-server (`/etc/pve/priv/authorized_keys`) | 2026-08-15 | No record names this copy. Its header says it was taken before the 2026-08-15 fleet access key cleanup |
 | [`grey-server-pve-cluster.fw-2026-09-06`](grey-server-pve-cluster.fw-2026-09-06) | grey-server | 2026-09-06 | [docker-blue firewall grant narrowed](../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-blue%20Firewall%20Grant%20Narrowed%20to%20pve_ssh_manager%20-%202026-09-06.md) |
 | [`grey-server-pve-cluster.fw-2026-09-27`](grey-server-pve-cluster.fw-2026-09-27) | grey-server | 2026-09-27 | [Parrot OS-Mac admin access](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Parrot%20OS-Mac%20Admin%20Access%20-%202026-09-27.md) |
+| [`grey-server-pve-cluster.fw-2026-11-17`](grey-server-pve-cluster.fw-2026-11-17) | grey-server | 2026-11-17 | [Trust zone redesign pass 1](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md) |
+| [`grey-server-pve-cluster.fw-2026-11-17-pass3`](grey-server-pve-cluster.fw-2026-11-17-pass3) | grey-server | 2026-11-17 | [Trust zone redesign pass 3](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) |
 | [`grey-server-root-authorized_keys-2026-08-15`](grey-server-root-authorized_keys-2026-08-15) | grey-server | 2026-08-15 | [Broken node shell troubleshooting](../Infrastructure/Compute/Galaxy/Documentation/Troubleshooting/Broken%20Node%20Shell%20and%20Standalone%20authorized_keys%20on%20grey-server%20-%202026-08-15.md) |
 | [`media-01-docker-compose-2026-09-18.yml`](media-01-docker-compose-2026-09-18.yml) | media-01 | 2026-09-18 | [Lost proxy trust troubleshooting](../Platforms/Media%20Stack/Documentation/Troubleshooting/Lost%20Proxy%20Trust%20Broke%20Arr%20HTTPS%20Redirects%20-%202026-09-18.md) |
 | [`media-01-sshd-60-hardening-2026-08-15.conf`](media-01-sshd-60-hardening-2026-08-15.conf) | media-01 | 2026-08-15 | [ai-agent account provisioning](../Operations/Maintenance/ai-agent%20Account%20Provisioning%20-%202026-08-15.md) |
@@ -32,6 +34,7 @@ This folder holds config files I copied off a host before editing them. It exist
 | [`red-server-nut-ups.conf-2026-08-31`](red-server-nut-ups.conf-2026-08-31) | red-server | 2026-08-31 | [NUT driver restart loop](../Platforms/PeaNUT/Documentation/Troubleshooting/ups01%20NUT%20Driver%20Restart%20Loop%20After%20the%20UPS%20Swap%20-%202026-08-31.md) |
 | [`security-01-sshd-00-ansible-hardening-2026-08-15.conf`](security-01-sshd-00-ansible-hardening-2026-08-15.conf) | security-01 | 2026-08-15 | [Root SSH disabled](../Operations/Maintenance/Root%20SSH%20Disabled%20on%20ansible-01%20and%20security-01%20-%202026-08-15.md) |
 | [`splunk-siem-fstab-2026-08-29`](splunk-siem-fstab-2026-08-29) | splunk-siem | 2026-08-29 | [Root filesystem expansion](../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Root%20Filesystem%20Expansion%20-%202026-08-29.md) |
+| [`ubuntu-dev-99-hardening.conf.bak-2026-10-20`](ubuntu-dev-99-hardening.conf.bak-2026-10-20) | ubuntu-dev | 2026-10-20, taken 2026-11-17 | [Trust zone redesign pass 3](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) |
 
 ## How a file gets here
 
