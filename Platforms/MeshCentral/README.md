@@ -60,7 +60,7 @@ I installed the agent by hand on two machines on 2026-09-13 and read the result 
 |---|---|---|---|
 | `HQ-MGT01` | `192.168.65.12` | IDENTITY-A 65 | The `Allow Identity to MeshCentral` policy |
 | `DuresaGamingPC` | `192.168.50.241` | Secure 50 | No policy needed; Secure and Personal-A are both in the `Internal` zone |
-| `ubuntu-dev` | `192.168.40.179` | Personal-A 40 | Through Nginx Proxy Manager since its 2026-09-13 reinstall |
+| `ubuntu-dev` | `192.168.50.179` | Secure 50, since 2026-11-17 | Through Nginx Proxy Manager since its 2026-09-13 reinstall |
 | `ObiPC` | `192.168.60.102` | Secure Client 60 | No policy needed, same `Internal` zone; enrolled 2026-09-18 as Background and Interactive, see [ObiPC Agent Enrolment - 2026-09-18](Documentation/Change%20Records/ObiPC%20Agent%20Enrolment%20-%202026-09-18.md) |
 | `dkadi-mb-air3`, `dkadi-surface-pro` | | | Present in the database on 2026-09-18, enrolled without a record |
 

@@ -3,7 +3,7 @@
 **Created:** 2026-09-14  
 **Last updated:** 2026-09-25
 
-I run Samba on `ubuntu-dev` (VM 105, `192.168.40.179`) as a file server for my own machines. The versioned [configuration](Configuration/smb.conf) is the live `smb.conf`.
+I run Samba on `ubuntu-dev` (VM 105, `192.168.50.179` on Secure since 2026-11-17) as a file server for my own machines. The versioned [configuration](Configuration/smb.conf) is the live `smb.conf`.
 
 | Item | Value |
 |---|---|
@@ -23,7 +23,7 @@ I run Samba on `ubuntu-dev` (VM 105, `192.168.40.179`) as a file server for my o
 
 New files get no group or other permission bits (`create mask = 0700`, `force create mode = 0600`), directories are `0700`, and both are owned by `ai-agent`. The `catia`, `fruit` and `streams_xattr` modules keep macOS metadata and filenames intact.
 
-Addresses: `\\192.168.40.179\shared-folder` from Windows, `smb://192.168.40.179/shared-folder` from a Linux or macOS file manager.
+Addresses: `\\192.168.50.179\shared-folder` from Windows, `smb://192.168.50.179/shared-folder` from a Linux or macOS file manager.
 
 ## Records
 

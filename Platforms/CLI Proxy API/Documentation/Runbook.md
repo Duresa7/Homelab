@@ -63,17 +63,17 @@ I repeat the routine check and authenticated model check before treating an upda
 
 `management.html` is my own build from [Source/management-panel](../Source/management-panel/README.md), mounted read-only, so an image update never changes it. I build it on ubuntu-dev with the commands in that README and note the SHA-256 of `dist/index.html`.
 
-ubuntu-dev's SSH key is not authorized on docker-main, so docker-main pulls the build. On ubuntu-dev, from the panel folder:
+ubuntu-dev's SSH key is not authorized on docker-main, so docker-main pulls the build. **Since 2026-11-17 this pull is blocked:** `ubuntu-dev` is on Secure (`AlphaSec-Admin`), and Core hosts such as docker-main cannot open connections to it. Until this step is redesigned, add a temporary UniFi allow from `192.168.40.35` to `192.168.50.179` TCP 8765 for the copy and delete it afterwards. On ubuntu-dev, from the panel folder:
 
 ```sh
-python3 -m http.server 8765 --bind 192.168.40.179 --directory dist
+python3 -m http.server 8765 --bind 192.168.50.179 --directory dist
 ```
 
 On docker-main, as root:
 
 ```sh
 mkdir -p /root/cpa-panel-stage && cd /root/cpa-panel-stage
-curl -sS -o management.html.new http://192.168.40.179:8765/index.html
+curl -sS -o management.html.new http://192.168.50.179:8765/index.html
 sha256sum management.html.new
 cd /opt/docker/cli-proxy-api
 cp -p management.html /root/cpa-panel-stage/management.html.previous
