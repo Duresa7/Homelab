@@ -122,7 +122,7 @@ Node.js is installed per-user through nvm rather than system-wide. It resolves i
 | Node.js | 24.19.0 via nvm, user scope |
 | GitHub CLI | 2.98.0 on 2026-09-06, authenticated as `Duresa7` |
 | Wazuh agent | 4.14.8 since 2026-10-05, manager ID `020`, manager `192.168.72.2`; version held in apt |
-| node_exporter | `prometheus-node-exporter` 1.10.2, `192.168.40.179:9100` |
+| node_exporter | `prometheus-node-exporter` 1.10.2, `192.168.50.179:9100` since 2026-11-17 |
 | SSH | key-based login; host signing key registered on GitHub for verified commits |
 
 ## Dockhand management
@@ -316,7 +316,7 @@ Added 2026-07-25, completed 2026-07-28. Every running Linux guest now exports on
 | app-01 | Pre-existing manual binary, left alone | `node_exporter.service` | `192.168.80.10:9100` | 9101, 7 containers, `overlayfs` |
 | monitor-01 | Debian package | `prometheus-node-exporter.service` | `192.168.73.2:9100` | 9101, 9 containers, `overlayfs` |
 | edge-01 | Manual binary | `node_exporter.service` | `192.168.30.10:9100` | No containers |
-| ubuntu-dev | Ubuntu package | `prometheus-node-exporter.service` | `192.168.40.179:9100` | Not installed |
+| ubuntu-dev | Ubuntu package | `prometheus-node-exporter.service` | `192.168.50.179:9100` | Not installed |
 
 `security-01` also carries cAdvisor on 9101 with two containers; its row is in the guest table above.
 

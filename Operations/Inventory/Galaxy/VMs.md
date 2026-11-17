@@ -1,12 +1,13 @@
 # Galaxy VMs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-17
 
 Galaxy has 13 QEMU VMs and three templates. On 2026-11-11 seven VMs were running; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
 
 ## Recent changes
 
+- 2026-11-17: VM 105 `ubuntu-dev` moved from Personal-A (VLAN 40, `192.168.40.179`) to Secure (VLAN 50, `192.168.50.179`). I added `net1` on VLAN 50, ran both addresses side by side while its dependants moved, then deleted `net0`; the guest now has one NIC, `ens19`. [ubuntu-dev Move to Secure](../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md).
 - 2026-11-11: I grew VM 113 `e2b-01`'s disk from 120 GiB to 300 GiB online, after E2B template builds filled its root filesystem; inside, `growpart`, `pvresize` and `lvextend -r` took `/` to 292 GB. `fstrim` then returned 142.9 GiB to Grey's thin pool. [Extra Templates and Disk Growth](../../../Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
 
 - 2026-11-11: I created VM 113 `e2b-01` on Grey, Ubuntu 26.04.1 from the server ISO with an autoinstall seed, 8 vCPU, a fixed 16 GiB and 120 GiB on `local-lvm`, on SERVERS-A VLAN 80 at `192.168.80.30`, with `onboot=0`. It carries the Linux host baseline, Docker, the Wazuh agent and the [E2B](../../../Platforms/E2B/README.md) Embed trial. [e2b-01 Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md).
@@ -41,7 +42,7 @@ Galaxy has 13 QEMU VMs and three templates. On 2026-11-11 seven VMs were running
 | VMID | Name | Node | State | OS | vCPU | Memory | Disk | IPv4 | Gateway | VLAN | HA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 102 | kali-pen | grey-server | stopped | Kali Linux 2026.2 | 6 | 8 GiB | 100G | Not captured | 192.168.40.1 | 40 | disabled |
-| 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 12 GiB | 330G | 192.168.40.179/24 | 192.168.40.1 | 40 | disabled |
+| 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 12 GiB | 330G | 192.168.50.179/24 | 192.168.50.1 | 50 | disabled |
 | 109 | splunk-siem | grey-server | running | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
 | 112 | hermes-01 | red-server | stopped | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 60G | 192.168.80.22/24 | 192.168.80.1 | 80 | disabled |
 | 113 | e2b-01 | grey-server | running | Ubuntu 26.04.1 LTS | 8 | 16 GiB | 300G | 192.168.80.30/24 | 192.168.80.1 | 80 | disabled |
@@ -81,8 +82,8 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 | Template | no |
 | OS family | Linux |
 | Guest OS | Ubuntu 26.04.1 LTS, GNOME Shell 50.1 |
-| IPv4 | 192.168.40.179/24 |
-| Gateway | 192.168.40.1 |
+| IPv4 | 192.168.50.179/24, static, on Secure (VLAN 50) since 2026-11-17 |
+| Gateway | 192.168.50.1 |
 | Login account | `ai-agent` |
 | Snapshot | none |
 
@@ -109,7 +110,7 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 #### Network
 | NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 40 | 192.168.40.179/24 | 192.168.40.1 | enabled | `<REDACTED_UBUNTU_DEV_MAC>` |
+| net1 | virtio | vmbr0 | 50 | 192.168.50.179/24 | 192.168.50.1 | enabled | `<REDACTED_UBUNTU_DEV_MAC>` |
 
 ### VM 109 - splunk-siem
 
