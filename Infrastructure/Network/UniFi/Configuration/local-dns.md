@@ -1,15 +1,17 @@
 # UniFi Local DNS
 
 **Created:** 2026-07-11  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-16
 
 The UniFi gateway answers these names for the LAN. Public authoritative DNS stays in Cloudflare and holds none of them. 28 records point at Nginx Proxy Manager on `docker-network` (`192.168.85.2`), five name the Galaxy nodes on MGMT-A, and one names Windows Admin Center on `HQ-MGT01`.
 
-**Last verified against the controller:** 2026-11-05. `unifi_list_dns_records` returned 31 static records. On 2026-11-11 I added four, making 35. On 2026-11-12 I deleted `netbird`, and the list returned 34.
+**Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102. `unifi_list_dns_records` returned 34 static records, and every one matched this table on name, type, value, TTL and enabled state. The table had still carried `netbird`, deleted on 2026-11-12, which was the 35th row. Network 11 re-keyed the 30 records created before the upgrade to UUIDs, so the Record ID column now holds the new IDs and the 24-character IDs in older change records no longer match. The four E2B records already had UUIDs and kept them.
 
 - 2026-09-27: I removed the `wud.alphasecunited.com` record with WUD retirement. The controller now holds 30 static records.
 
 ## Recent changes
+
+- 2026-11-16: Readback after the Network 11.0.102 upgrade. I removed the stale `netbird` row and replaced the re-keyed record IDs. No record changed on the controller.
 
 - 2026-11-11: I added `desktop.e2b.alphasecunited.com` (`16d6e343-18a2-4cec-b806-a041542cc524`), A to `192.168.85.2`, the E2B Desktop viewer on NPM host 42. [Extra Templates and Disk Growth](../../../../Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
 
@@ -35,46 +37,46 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 
 | Hostname | Type | Value | TTL | Enabled | Record ID | Purpose |
 |---|---|---|---:|---|---|---|
-| `netbird.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a518ca70e10fae1225ad3ba` | Internal resolution for the NetBird dashboard through Nginx Proxy Manager on `docker-network` |
-| `jellyfin.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a834` | Jellyfin through NPM |
-| `seerr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a837` | Seerr through NPM |
-| `sonarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a83a` | Sonarr through NPM |
-| `radarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a83d` | Radarr through NPM |
-| `prowlarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a83e` | Prowlarr through NPM |
-| `qbittorrent.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a83f` | qBittorrent through NPM |
-| `semaphore.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2a2d027bb05525a840` | Semaphore through NPM |
-| `immich.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a841` | Immich through NPM |
-| `booklore.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a844` | BookOrbit through NPM; legacy BookLore address retained |
-| `sure.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6ac3e46b25574794b94ddd9b` | Sure on `docker-main` through NPM proxy host 36 |
-| `forgejo.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a850` | Forgejo through NPM |
-| `peanut.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a853` | PeaNUT through NPM |
-| `wazuh.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a85a` | Wazuh dashboard through NPM |
-| `grafana.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a862` | Grafana through NPM |
-| `splunk.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a863` | Splunk Web through NPM |
-| `prometheus.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a60fd2b2d027bb05525a864` | Prometheus through NPM |
-| `ts3-manager.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a68b26f052792cd2140bfdc` | TS3 Manager through NPM |
-| `aiproxy.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a7a605fdee8c70a32dec053` | CLI Proxy API on `docker-main` through NPM |
-| `executor.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6ae628c8e2482aecb95a2c9b` | Executor 2 on `docker-blue` through NPM proxy host 37 |
-| `book-digest.executor.apps.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6ae87f44e2482aecb9604963` | Executor 2 app page through NPM wildcard proxy host 38 |
+| `jellyfin.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `b8c13f78-05ee-463b-a06f-ff6763d82f8f` | Jellyfin through NPM |
+| `seerr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ece1224e-f632-4365-9ae9-8acd71e99c0e` | Seerr through NPM |
+| `sonarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `71344047-8a7c-4bd2-ac5c-8b56ad539513` | Sonarr through NPM |
+| `radarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `5e1fd0ef-093a-480e-8f2a-e7a2c5ce7278` | Radarr through NPM |
+| `prowlarr.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `c12d772b-4ca7-4c28-947d-9ccd78092912` | Prowlarr through NPM |
+| `qbittorrent.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `9d358357-db1d-4bfe-b27d-a8a88c412558` | qBittorrent through NPM |
+| `semaphore.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `89e061ae-0a31-42e1-bcfa-ff79192a9997` | Semaphore through NPM |
+| `immich.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `fb02cc81-1dc7-41e0-a1b5-40fa8df20ee2` | Immich through NPM |
+| `booklore.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `5b650cee-07f8-4274-a63b-67e173b866dc` | BookOrbit through NPM; legacy BookLore address retained |
+| `sure.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `92cdcab6-3c62-4913-98b0-8e4dd8771500` | Sure on `docker-main` through NPM proxy host 36 |
+| `forgejo.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `a5ab77cd-d9fd-4b09-a88c-66914fb54d05` | Forgejo through NPM |
+| `peanut.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `1a325505-6367-47f4-a496-3830a7750c1b` | PeaNUT through NPM |
+| `wazuh.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `2890155c-65bc-41f3-a958-f75f81758882` | Wazuh dashboard through NPM |
+| `grafana.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `af7a625b-de13-4af0-805a-5197f057cea3` | Grafana through NPM |
+| `splunk.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `51709497-87d4-4d5e-bfdd-6ee4da8af8f4` | Splunk Web through NPM |
+| `prometheus.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `7f58d7e8-de44-40e8-85df-5db552588ba6` | Prometheus through NPM |
+| `ts3-manager.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `fc88af5c-c1bb-4d64-a7f9-68bf1a7edf8c` | TS3 Manager through NPM |
+| `aiproxy.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ae0c9def-f37a-40d1-b585-8646b83aefae` | CLI Proxy API on `docker-main` through NPM |
+| `executor.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ae82693b-2b63-410c-b503-840202fa5a48` | Executor 2 on `docker-blue` through NPM proxy host 37 |
+| `book-digest.executor.apps.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a63bc53-ceda-4d8e-b97b-f207e9b3ddc6` | Executor 2 app page through NPM wildcard proxy host 38 |
 | `e2b.alphasecunited.com` | A | `192.168.85.2` | Controller default | Yes | `fa4e90f0-8ec5-4ab1-89af-7428e900102a` | E2B dashboard on `e2b-01` through NPM proxy host 39 |
 | `api.e2b.alphasecunited.com` | A | `192.168.85.2` | Controller default | Yes | `0f41c33c-c3da-4416-80f0-974d524a74c1` | E2B API on `e2b-01` through NPM proxy host 40 |
 | `sandbox.e2b.alphasecunited.com` | A | `192.168.85.2` | Controller default | Yes | `7e423abc-2a58-4e08-bff5-18674fe56a32` | E2B sandbox traffic (client-proxy) on `e2b-01` through NPM proxy host 41 |
 | `desktop.e2b.alphasecunited.com` | A | `192.168.85.2` | Controller default | Yes | `16d6e343-18a2-4cec-b806-a041542cc524` | E2B Desktop viewer on `e2b-01` through NPM proxy host 42 |
-| `openwebui.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a9b3fe6f9e5db2485a29667` | Open WebUI on `docker-main` through NPM proxy host 28 |
-| `dockhand.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6aa9de4e25574794b908a860` | Dockhand on `docker-main` through NPM proxy host 31 |
-| `mesh.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6aa6313625574794b9fefb1b` | MeshCentral on `docker-blue` through NPM proxy host 29 |
-| `appportal.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6aaed06c25574794b9154d90` | App Portal on `docker-main` through NPM proxy host 32 |
-| `hq-mgt01.ad.alphasecunited.com` | A | `192.168.65.12` | 300 | Yes | `6aa4cfee80977b56f62991c0` | Windows Admin Center on `HQ-MGT01` |
-| `grey.alphasecunited.com` | A | `192.168.70.10` | Controller default | Yes | `6a7dee01dee8c70a32e6ba96` | Proxmox GUI on `grey-server` |
-| `purple.alphasecunited.com` | A | `192.168.70.11` | Controller default | Yes | `6a7dee43dee8c70a32e6bb43` | Proxmox GUI on `purple-server` |
-| `blue.alphasecunited.com` | A | `192.168.70.12` | Controller default | Yes | `6a7deeabdee8c70a32e6bc70` | Proxmox GUI on `blue-server` |
-| `red.alphasecunited.com` | A | `192.168.70.13` | Controller default | Yes | `6a7deee9dee8c70a32e6bd39` | Proxmox GUI on `red-server` |
-| `green.alphasecunited.com` | A | `192.168.70.14` | Controller default | Yes | `6a7deefddee8c70a32e6bd6d` | Proxmox GUI on `green-server` |
+| `openwebui.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `610d81e6-c42b-4898-853a-8ade4e03c98f` | Open WebUI on `docker-main` through NPM proxy host 28 |
+| `dockhand.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `02405eb4-b5c3-470e-9a9b-473152083d24` | Dockhand on `docker-main` through NPM proxy host 31 |
+| `mesh.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `e96d050f-1da6-426c-affd-53206617734c` | MeshCentral on `docker-blue` through NPM proxy host 29 |
+| `appportal.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `48ef4440-2106-4971-8bd1-72552877d6f9` | App Portal on `docker-main` through NPM proxy host 32 |
+| `hq-mgt01.ad.alphasecunited.com` | A | `192.168.65.12` | 300 | Yes | `7c12e005-f37f-44f7-811a-286290e67448` | Windows Admin Center on `HQ-MGT01` |
+| `grey.alphasecunited.com` | A | `192.168.70.10` | Controller default | Yes | `b61fba3f-6d36-44cc-ac90-e1a8766e0223` | Proxmox GUI on `grey-server` |
+| `purple.alphasecunited.com` | A | `192.168.70.11` | Controller default | Yes | `1cfaef49-edf0-4728-8a78-e41745263277` | Proxmox GUI on `purple-server` |
+| `blue.alphasecunited.com` | A | `192.168.70.12` | Controller default | Yes | `cc463797-ffc8-4792-ac3d-aebc493213e5` | Proxmox GUI on `blue-server` |
+| `red.alphasecunited.com` | A | `192.168.70.13` | Controller default | Yes | `4a2c8ae0-ddd5-4b36-a4a3-054399524cb1` | Proxmox GUI on `red-server` |
+| `green.alphasecunited.com` | A | `192.168.70.14` | Controller default | Yes | `9b907d96-e3a3-495a-a161-40113480bca4` | Proxmox GUI on `green-server` |
 
 ## Records
 
 | Date | Change | Record |
 | --- | --- | --- |
+| 2026-11-12 | `netbird` removed | [NetBird Retirement](../../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md) |
 | 2026-11-11 | `desktop.e2b` added | [Extra Templates and Disk Growth](../../../../Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md) |
 | 2026-11-11 | `e2b`, `api.e2b` and `sandbox.e2b` added | [Embed Trial Deployment](../../../../Platforms/E2B/Documentation/Change%20Records/Embed%20Trial%20Deployment%20-%202026-11-11.md) |
 | 2026-11-02 | `book-digest.executor.apps` added | [App page domain](../../../../Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md) |
@@ -82,7 +84,6 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 | 2026-09-21 | `weebarr` added; absent by 2026-09-24 | [Weebarr Deployment](../../../../Archive/Platforms/Weebarr/Documentation/Change%20Records/Deployment%20-%202026-09-21.md) |
 | 2026-09-15 | Dockge record replaced by `dockhand` | [Dockge Replacement](../../../../Platforms/Dockhand/Documentation/Change%20Records/Dockge%20Replacement%20-%202026-09-15.md) |
 | 2026-09-13 | `mesh` added | [MeshCentral Internal HTTPS](../../../../Platforms/MeshCentral/Documentation/Change%20Records/Internal%20HTTPS%20Through%20Nginx%20Proxy%20Manager%20-%202026-09-13.md) |
-| 2026-11-12 | `netbird` removed | [NetBird Retirement](../../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md) |
 | 2026-09-12 | `hq-mgt01.ad` added | [WAC Deployment](../../../../Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md) |
 | 2026-09-12 | `games` and `wings` removed | [Game 01 Retirement](../../../../Archive/Platforms/Game%20Servers/Documentation/Change%20Records/Game%2001%20Retirement%20-%202026-09-12.md) |
 | 2026-09-04 | `openwebui` added | [Open WebUI Internal HTTPS](../../../../Platforms/Nginx%20Proxy%20Manager/Documentation/Change%20Records/Open%20WebUI%20Internal%20HTTPS%20-%202026-09-05.md) |

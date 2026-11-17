@@ -1,11 +1,11 @@
 # UniFi Policy Features and Network Lists
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-10-11
+**Last updated:** 2026-11-16
 
-This file holds the reusable policy objects: 22 Network Lists (ten IPv4 address groups and 12 port groups), four OON policies, one traffic route and 16 client groups.
+This file holds the reusable policy objects: 22 Network Lists (ten IPv4 address groups and 12 port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
-**Last verified against the controller:** Network Lists on 2026-09-16, when I removed the Portainer Edge Agents port group ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)); OON policies, traffic routes and client groups on 2026-09-06.
+**Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102, for everything in this file: Network Lists and their members, OON policies, the traffic route, client groups, content filters, blocked clients and threat management settings. The Network Lists had not changed since 2026-09-16 ([Policy and DNS Readback](../Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md)), apart from `AG-PAW` gaining Andor-ParrotOS-PC on 2026-10-11. Later on 2026-11-16 I deleted three OON policies, the traffic route and the empty `blue server` client group ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)).
 
 ## How I Build UniFi Policies
 
@@ -21,22 +21,14 @@ Three separate features carry the word "object" in this interface and they are n
 
 | Policy | Enabled | Target Type | Applies To | Action |
 |---|---|---|---|---|
-| Proton OON | Disabled | Clients | 3 MACs: `<REDACTED_VPN_CLIENT_MAC_C>`, `<REDACTED_VPN_CLIENT_MAC_A>`, `<REDACTED_VPN_CLIENT_MAC_B>` | Route all traffic → ProtonVPN (kill switch on) |
-| PC 1 | Disabled | Client | 1 MAC: `<REDACTED_MEDIA_HOST_MAC>` | QoS: prioritize all traffic (always) |
-| isolate | Disabled | Network | DMZ (VLAN 30) | Route all traffic → ProtonVPN (kill switch on) |
 | QoS for D | Enabled | Group | D_devices (5 clients) | QoS: prioritize all traffic (always) |
+| `IK-user Family` | Disabled | Clients | 2 MACs, `IK-user`'s devices | Internet off 22:00 to 08:00 every day, from 2026-10-11 to 2026-11-29 |
 
-Four policies exist, and only `QoS for D` is enabled. `Proton OON` and `isolate` route through ProtonVPN with a kill switch when enabled; both are currently disabled.
+Two policies exist, and only `QoS for D` is enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs are also two of the three in `Allow Device --> media-01`.
 
 ## Traffic Routes
 
-Traffic routes are separate from the OON policies above. One remains and points to the `ProtonVPN` client network with the kill switch on.
-
-| Route | Enabled | Match | Target |
-|---|---|---|---|
-| VPN - Proton | Yes | Any Internet destination through the `ProtonVPN` client, kill switch on | Network: Proton-WiFi (VLAN 45) |
-
-`VPN - Proton` has targeted `Proton-WiFi`/VLAN 45 since 2026-08-10 ([Proton-WiFi VLAN 45](../Documentation/Change%20Records/Proton-WiFi%20VLAN%2045%20-%202026-08-10.md)). The retired `Non-tracking` and `KASM Lab Proton Egress` routes were deleted on 2026-07-27 and 2026-08-19.
+Traffic routes are separate from the OON policies above. None remain. On 2026-11-16 I disabled and then deleted `VPN - Proton`, along with the Proton-WiFi network and the `ProtonVPN` client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). It had sent Proton-WiFi (VLAN 45) through the `ProtonVPN` client, kill switch on, since 2026-08-10 ([Proton-WiFi VLAN 45](../Documentation/Change%20Records/Proton-WiFi%20VLAN%2045%20-%202026-08-10.md)). The retired `Non-tracking` and `KASM Lab Proton Egress` routes were deleted on 2026-07-27 and 2026-08-19.
 
 ## Network Lists
 
@@ -81,7 +73,7 @@ The 2026-07-27 consolidation moved 35 exact selectors across 24 policies onto th
 
 ## Client Groups
 
-Sixteen client groups existed on the 2026-09-06 readback, after I deleted an empty duplicate `IOT` group that day ([Empty IOT Client Group Removal](../Documentation/Change%20Records/Empty%20IOT%20Client%20Group%20Removal%20-%202026-09-06.md)).
+Fifteen client groups remain after I deleted the empty `blue server` group on 2026-11-16 ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). Sixteen existed on the 2026-11-16 readback before that, the same set as on 2026-09-06, the day I deleted an empty duplicate `IOT` group ([Empty IOT Client Group Removal](../Documentation/Change%20Records/Empty%20IOT%20Client%20Group%20Removal%20-%202026-09-06.md)). Only `D_devices` is used by anything, as the target of `QoS for D`; no firewall policy can reference a client group. `IK-user Devices` and `AH-user Devices` are anonymised here on purpose, and the controller holds them under the family members' names.
 
 | Group | Members | Current use or decision |
 |---|---:|---|
@@ -97,13 +89,41 @@ Sixteen client groups existed on the 2026-09-06 readback, after I deleted an emp
 | Admin_Device | 4 | My administrative devices |
 | docker-blue | 1 | LXC 108 |
 | VM | 1 | `security-01`; I removed the retired Kasm VM member on 2026-08-19 |
-| blue server | 0 | Empty retained group |
 | green-server | 1 | Physical Green node |
 | LXC | 1 | LXC member group |
 | IoT | 1 | The Brother printer on IoT/VLAN 20, created 2026-08-26 with the printing policy |
 
-`Device Access --> Proxmox` carries five client MACs inline: the four administrative devices and `ubuntu-dev`. The V2 policy selector schema has no client-group target, so `Admin_Device` cannot replace them.
+`Device Access --> Proxmox` carries seven client MACs inline: Jedi PC, the Pixel, the MacBook Air M3, Parrot OS-Mac, Andor-ParrotOS-PC, `ansible-01` and `ubuntu-dev`. The V2 policy selector schema has no client-group target, so `Admin_Device` cannot replace them.
 
 `Proxmox-Admin-Ports` gained 3128 for the SPICE proxy on 2026-08-07; the Proxmox Datacenter firewall needed the same port separately. [SPICE Console Firewall Access](../../../Compute/Galaxy/Documentation/Change%20Records/SPICE%20Console%20Firewall%20Access%20-%202026-08-07.md).
 
 The exact before-and-after membership and the reference checks are retained with [Zone and Object Consolidation - 2026-07-27](../Documentation/Change%20Records/Zone%20and%20Object%20Consolidation%20-%202026-07-27.md).
+
+## Content Filters
+
+Both profiles are disabled. They block the `FAMILY` and `ADVERTISEMENT` categories on an always-on schedule when enabled.
+
+| Profile | Enabled | Applies to | Safe search |
+|---|---|---|---|
+| Ad-block | Disabled | 1 MAC: `<REDACTED_MEDIA_HOST_MAC>` | None |
+| Porn-Block | Disabled | 3 MACs, two of them the blocked Chromebooks below | Google and YouTube |
+
+## Blocked Clients
+
+Three clients are blocked outright on the controller:
+
+| Client | Last seen |
+|---|---|
+| Chromebook belonging to `IK-user` | 2026-02-18 |
+| Second Chromebook belonging to `IK-user` | 2026-04-19 |
+| Amazon Alexa | 2026-10-06 |
+
+These are household controls, separate from the firewall.
+
+## Intrusion Prevention
+
+Threat management is on in IPS mode, which is Notify and Block ([Detection Mode to Notify and Block](../Documentation/Change%20Records/Detection%20Mode%20to%20Notify%20and%20Block%20-%202026-08-31.md)), with 33 signature categories, traffic identification and device fingerprinting. It covers eight networks:
+
+- Trusted (10), IoT (20), DMZ (30), Personal-A (40), Secure (50), Secure Client (60), IDENTITY-A (65) and MGMT-A (70).
+
+Management, Server-Provision, Cluster-Net, Security-A, MONITOR-A, SERVERS-A and Access-A are not covered. The 2026-11-11 `Scanning Activity` drops of SSH to SERVERS-A came from `ansible-01` and `ubuntu-dev` on Personal-A, which is covered ([firewall recent changes](firewall.md#recent-changes)).

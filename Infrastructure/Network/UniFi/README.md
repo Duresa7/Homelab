@@ -1,38 +1,43 @@
 # UniFi Network
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-16
 
-My network runs on UniFi Network 10.6.106: one gateway, three switches and one access point, with 16 routed VLANs in 12 firewall zones. This folder owns the VLANs, zones, firewall policies, local DNS, VPNs, policy objects and port profiles. Proxmox host firewalls stay with the [Galaxy records](../../Compute/Galaxy/README.md).
+My network runs on UniFi Network 11.0.102: one gateway, three switches and one access point, with 15 routed VLANs in 13 firewall zones. This folder owns the VLANs, zones, firewall policies, local DNS, VPNs, policy objects and port profiles. Proxmox host firewalls stay with the [Galaxy records](../../Compute/Galaxy/README.md).
 
 ![UniFi network: gateway, switches, access point, VLANs and zones](../../../Assets/Diagrams/unifi-network.svg)
 
-## Devices (2026-09-24)
+## Devices (2026-11-16)
 
 | Device | Model | Firmware | Uplink |
 | --- | --- | --- | --- |
-| Ahsoka Gateway | Cloud Gateway Fiber (`UCG-Fiber`, controller code UDMA6A8) | 5.1.33.34087 | `Internet 1` WAN |
+| Ahsoka Gateway | Cloud Gateway Fiber (`UCG-Fiber`, controller code UDMA6A8) | 6.0.17.36539 | `Internet 1` WAN |
 | Bane Switch POE | Switch Pro Max 16 PoE (`USW-Pro-Max-16-PoE`, code USPM16P) | 7.5.15.17146 | 10 GbE to Ahsoka port 6 |
 | Mace Switch | code USWED35 | 2.1.8.971 | 2.5 GbE to Bane port 15 |
 | Jango Switch | code USWED35 | 2.1.8.971 | 2.5 GbE to Mace port 4 |
 | Anakin AP | code UAPA6A9, 2.4, 5 and 6 GHz | 8.7.11.19419 | Mace port 3 |
 
-All five were online with no upgrade pending. Their management addresses are on Management, `192.168.1.0/24`. `Internet 2` is configured as a DHCP failover WAN but had no link or address.
+All five were online with no upgrade pending on 2026-11-16. Their management addresses are on Management, `192.168.1.0/24`. `Internet 2` is configured as a DHCP failover WAN but had no link or address on 2026-09-24; I did not re-check its link on 2026-11-16.
+
+Since the 2026-09-24 readback the application has moved from 10.6.106 to 11.0.102 and the gateway firmware from 5.1.33.34087 to 6.0.17.36539; the switches and the access point are unchanged. Network 11 moved its statistics to PostgreSQL and cleared the statistics history, so traffic and client history from before the upgrade is gone. It also re-keyed older objects: DNS records, firewall policies and other objects created before the upgrade now carry UUIDs, so the 24-character IDs in older records no longer match.
 
 ## Counts
 
 | Object | Count | Verified |
 | --- | ---: | --- |
-| Networks | 23 (16 corporate LANs, 2 WANs, 1 VPN client, 4 remote-user VPN servers) | 2026-11-05 |
-| Firewall zones | 12 (7 built-in, 5 custom) | 2026-11-05 |
-| Static DNS records | 35 | 2026-11-11 |
-| User-defined firewall policies | 90 (82 allow, 8 block) | 2026-11-11 |
-| Network Lists | 22 | 2026-09-16 |
-| Client groups | 16 | 2026-09-06 |
-| Traffic routes | 1 (`VPN - Proton`) | 2026-09-06 |
-| Port profiles | 5 | 2026-09-06 |
-| WLANs | 5, 3 enabled | 2026-09-06 |
-| Port forwards | 0 | 2026-09-06 |
+| Networks | 21 (15 corporate LANs, 2 WANs, 4 remote-user VPN servers) | 2026-11-16 |
+| Firewall zones | 13 (7 built-in, 6 custom) | 2026-11-16 |
+| Static DNS records | 34 | 2026-11-16 |
+| User-defined firewall policies | 102 (94 allow, 8 block; 1 disabled) | 2026-11-16 |
+| Network Lists | 22 | 2026-11-16 |
+| Client groups | 15 | 2026-11-16 |
+| OON policies | 2, 1 enabled | 2026-11-16 |
+| Content filters | 2, both disabled | 2026-11-16 |
+| Blocked clients | 3 | 2026-11-16 |
+| Traffic routes | 0 | 2026-11-16 |
+| Port profiles | 5 | 2026-11-16 |
+| WLANs | 4, all enabled (`The-Box`, `Kadi-Home`, `Kadi-IoT`, `Alphasecunited`) | 2026-11-16 |
+| Port forwards | 0 | 2026-11-16 |
 
 ## Configuration
 
@@ -40,7 +45,7 @@ All five were online with no upgrade pending. Their management addresses are on 
 - [Firewall zones](Configuration/zone.md)
 - [Firewall policies](Configuration/firewall.md)
 - [Local DNS](Configuration/local-dns.md)
-- [Policy objects: Network Lists, OON policies, traffic routes and client groups](Configuration/objects.md)
+- [Policy objects: Network Lists, OON policies, traffic routes, client groups, content filters, blocked clients and intrusion prevention](Configuration/objects.md)
 - [VPNs and port profiles](Configuration/vpn-networks-port-profiles.md)
 
 ## Dynamic DNS and the console name
@@ -73,6 +78,7 @@ UniFi shows no obvious error when Cloudflare refuses an update, and a record tha
 
 | Date | Record |
 | --- | --- |
+| 2026-11-16 | [Trust Zone Redesign Pass 0 and Pass 1 Preparation](Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md) |
 | 2026-10-13 | [UniFi DDNS Token Separation](../Cloudflare/Documentation/Change%20Records/UniFi%20DDNS%20Token%20Separation%20-%202026-10-13.md) |
 | 2026-09-16 | [Policy and DNS Readback](Documentation/Change%20Records/Policy%20and%20DNS%20Readback%20-%202026-09-16.md) |
 | 2026-09-09 | [Identity NTP and Client DNS](Documentation/Change%20Records/Identity%20NTP%20and%20Client%20DNS%20-%202026-09-09.md) |
