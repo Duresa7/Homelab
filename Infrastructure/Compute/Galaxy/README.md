@@ -1,7 +1,7 @@
 # Galaxy Proxmox Cluster
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-15
 
 Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and three templates on node-local storage, with no shared storage and no HA resources. This folder owns the bridges, the two-link Corosync setup, the storage references, the Datacenter firewall, and the cluster's change and troubleshooting records.
 
@@ -34,6 +34,7 @@ UniFi owns the VLAN, zone, switch-port and gateway policy records under [Infrast
 
 | Date | Record |
 | --- | --- |
+| 2026-11-15 | [VS Code Tunnel Repair on ubuntu-dev and Andor-ParrotOS-PC](Documentation/Change%20Records/VS%20Code%20Tunnel%20Repair%20on%20ubuntu-dev%20and%20Andor-ParrotOS-PC%20-%202026-11-15.md) |
 | 2026-11-11 | [e2b-01 Provisioning](Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md) |
 | 2026-11-11 | [Guest Moves to Green and Red](Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md) |
 | 2026-11-11 | [win11-dev Removal](Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md) |

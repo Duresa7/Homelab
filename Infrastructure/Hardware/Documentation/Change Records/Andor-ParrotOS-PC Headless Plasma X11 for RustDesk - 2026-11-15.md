@@ -1,10 +1,10 @@
 # Andor-ParrotOS-PC Headless Plasma X11 for RustDesk
 
 **Created:** 2026-11-15  
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-15  
-**Status:** Complete  
+**Status:** Complete; the emulated monitor was replaced by a dummy HDMI plug on 2026-11-17  
 **Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor-ParrotOS-PC.md): LightDM, the seat0 X server, `dkadi`'s saved session
 
 On 2026-11-15 I took the monitor off Andor-ParrotOS-PC, and RustDesk stopped working because it had no screen to capture. I switched the autologin session from Plasma Wayland to Plasma X11 and had the RTX 3070 report a 1920x1080 monitor from a generated EDID. The desktop now runs at 1920x1080 with nothing plugged in, and RustDesk's server runs inside that X11 session.
@@ -76,8 +76,14 @@ At 11:52 AM Eastern, after the final LightDM start:
 
 I did not open a RustDesk connection from another machine. The server is running in an X11 session that has a 1920x1080 output, which is what was missing.
 
+## Dummy plug, 2026-11-17
+
+On 2026-11-17 I fitted a UGREEN dummy HDMI plug to the RTX 3070's HDMI port and rebooted. `ConnectedMonitor` hid it from X, so the desktop still ran on the emulated DFP-0. After I wrote `detect` to each connector's sysfs `status`, `card1-HDMI-A-2` read `connected` with a 256-byte EDID. Its mode list starts at 1920x1080 and goes up to 3840x2160.
+
+I deleted the `xserver-config=xorg-seat0-virtual.conf` line from `lightdm.conf`, stopped LightDM, waited for `graphical-session.target` to read `inactive`, and started LightDM again. The seat0 server came up as `Xorg :0 -seat seat0` with no `-config`. `/var/log/Xorg.0.log` read `UGREEN (DFP-0): connected` and `Setting mode "HDMI-1-0: nvidia-auto-select @1920x1080 +0+0 ..."`. `xrandr` read `HDMI-1-0 connected primary 1920x1080+0+0`, `plasmashell` returned `screenCount` `1`, and `rustdesk --server` was running in the new session. I then deleted `/etc/X11/xorg-seat0-virtual.conf` and `/etc/X11/edid-1920x1080.bin`. Their contents are in this record.
+
+The Plasma X11 autologin from step 1 stays, because X11 needs no on-screen approval for RustDesk to capture.
+
 ## Open
 
 - Autologin does not unlock the login keyring, so every session start shows `The login keyring did not get unlocked when you logged into your computer.` This was true before the change too. Over RustDesk I can type the password or cancel.
-- `ConnectedMonitor` forces DFP-0 and ignores real monitor detection. To use a real monitor again, I delete the `xserver-config=` line from `lightdm.conf` and restart LightDM. The Wayland session needs the three session lines changed back as well.
-- A dummy HDMI or DisplayPort plug would do the same job in hardware. If I fit one, this config can come out.
