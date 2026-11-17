@@ -1,0 +1,67 @@
+# SSH Key Source Locks Removed
+
+**Created:** 2026-11-17  
+**Last updated:** 2026-11-17
+
+**Implementation date:** 2026-11-17, evening  
+**Status:** Applied everywhere the tools can reach. Three key files and the hosts that were off are mine to finish (see Open items).  
+**Previous records:** [Pass 3](Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md), [ubuntu-dev SSH Key Parity With Jedi PC](ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md)  
+**Affected systems:** `ssh-key-automation` and `host-access-baseline` on `ansible-01`; `authorized_keys` on the five nodes, 9 running Linux guests and `ubuntu-dev`; `administrators_authorized_keys` on HQ-DC01
+
+## Decision
+
+I don't want SSH keys locked to source addresses. Pass 3 had added a `from="..."` option to every key that morning:
+
+| Key | Lock it carried |
+|---|---|
+| `jedi-pc`, `mac-air3-dkadi`, `parrot-os-mac`, `andor-parrotos-pc` | `192.168.50.0/24,10.6.0.0/24` |
+| `ai-agent@ubuntu-dev` | `192.168.50.179` |
+| `ssh-mcp@docker-blue` | `192.168.40.39,172.16.0.0/12` |
+| `ansible-control` | `192.168.40.36` |
+
+All of them go. The UniFi zones still decide who can reach port 22, and the [ubuntu-dev SSH Key Parity](ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md) record already gives `ubuntu-dev` Jedi PC's hosts. `ansible-control` keeps `no-agent-forwarding,no-port-forwarding,no-X11-forwarding,no-pty`, which limit what a session can do rather than where it comes from. A copied key now works from any machine the firewall lets reach port 22.
+
+## Backups
+
+On `ansible-01`:
+
+- `~/identities-bak-2026-11-17-nolock/`
+- `~/ai-agent-account.yml.bak-2026-11-17-nolock`
+- `~/hab-validate_project.py.bak-2026-11-17-nolock`
+- `~/authorized-keys-snapshot-2026-11-17-nolock.txt`, every `authorized_keys` file on the 15 running inventory hosts before the change, 114 `from=` lines in all.
+
+On the hosts edited by hand: `authorized_keys.bak-2026-11-17-nolock` beside the file for `ai-agent` and `dkadi` on `ubuntu-dev`, and `administrators_authorized_keys.bak-2026-11-17-nolock` on HQ-DC01.
+
+## Changes
+
+| Where | Change |
+|---|---|
+| `ssh-key-automation` identities | Deleted `authorized_key_options` from six identities. In `ansible-control` it now holds the four non-address options only. Added `monitor-01` and `ansible-01` to `ansible-control`'s `target_hosts`, where its key already sat by hand, so the project manages it there. The validator passed: 7 identities, 17 hosts |
+| `ssh-identity-onboard.yml`, once per identity | Rewrote each key line without its lock: 10 changes for each human key and for `ubuntu-dev`, 9 for `ssh-mcp`, 8 for `ansible-control`, then 2 more for `ansible-control` on `monitor-01` and `ansible-01`. `app-01` and `hermes-01` were off. `grey-server` reported the usual `Operation not permitted` on `/etc/pve/priv/authorized_keys` and wrote the file anyway, as in pass 3 |
+| `host-access-baseline` | `ai_agent_key_options` is now `""`, the play passes it with `default(omit, true)`, and the assert and validator check requiring a `from=` are gone. Shipped as a patch; the `ansible-01` copies match the repository (`e71daeb8…`, `b41219f4…` by MD5) and the validator passed. `ai-agent-account.yml` changed one line on each of the 9 running guests |
+| `ubuntu-dev` | Removed the `from=` prefix from all five lines in `ai-agent`'s file and all four in `dkadi`'s |
+| HQ-DC01 | Removed the prefix from all five lines in `administrators_authorized_keys`. The file is still UTF-8 without a byte-order mark, LF line endings, ACL SYSTEM and Administrators |
+
+## Tests
+
+- A scan of every `authorized_keys` on the 15 running inventory hosts found `from=` only in the three files listed under Open items.
+- `ansible all -m ping` answered on 14 hosts. `alpha-prod-01` timed out from `ansible-01` while `ubuntu-dev` reached it and logged in as `dkadi`. UniFi intrusion prevention had logged "Threat Detected and Blocked" from `ansible-01` to `192.168.80.118`, `192.168.80.10` and `192.168.80.22`: the playbook runs kept retrying the two powered-off hosts on port 22, which reads as a scan. It is the same block the [Trust Zone Cleanup](Trust%20Zone%20Cleanup%20-%202026-11-17.md) recorded for `docker-blue`.
+- ssh-mcp still logs in to HQ-DC01, and `ubuntu-dev` reached `alpha-prod-01` on its own key after the change.
+
+## Open items
+
+ssh-mcp refuses any write to an `authorized_keys` file, so these three are mine to do at the machine:
+
+- **The nodes' shared file**, `/etc/pve/priv/authorized_keys`, read by all five nodes: `ansible-control` still starts with `from="192.168.40.36"`. No identity manages it, because `ansible-control` lands as `ansible` everywhere else and as `root` here.
+- **`ansible` on `ansible-01`**: `ssh-mcp@docker-blue` still starts with `from="192.168.40.39,172.16.0.0/12"`. Pass 3 added it by hand; the `ssh-mcp` identity writes to `dkadi` there.
+- **`dkadi` on Andor-ParrotOS-PC**: the three human keys and `ssh-mcp@docker-blue` keep their locks, and `ai-agent@ubuntu-dev` still has to be added, now without a lock.
+
+Also open:
+
+- `app-01` and `hermes-01`: rerun both playbooks when they are next on.
+- The Macs, ObiPC, HQ-WS001 and HQ-MGT01 keep whatever pass 3 left until each is next on.
+- The Group Policy rule `C-SRV-SSH-Scope` still limits `sshd` on the identity machines to a list of source addresses. That is a host firewall rule, not a key lock, so I left it.
+
+## Rollback
+
+On `ansible-01`, copy `~/identities-bak-2026-11-17-nolock/*.yml` back into `identities/`, restore the two `host-access-baseline` files from their backups, and rerun `ssh-identity-onboard.yml` for each identity and `ai-agent-account.yml`. On `ubuntu-dev` and HQ-DC01, restore the `.bak-2026-11-17-nolock` files.
