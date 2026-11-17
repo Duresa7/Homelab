@@ -1,7 +1,7 @@
 # Access Paths
 
 **Created:** 2026-09-25  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-13
 
 This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my MCP clients. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
 
@@ -67,3 +67,4 @@ Nothing on this path holds a mutation back. No Executor app declares an approval
 ## Open
 
 - Only `coolify-a1.alphsec.com` sits behind Cloudflare Access. Any other `*.alphsec.com` app is public the moment Coolify deploys it.
+- I am assessing Tailscale as the replacement for the `Management Access` WireGuard server. What it would remove, what stays, and what to settle first are in the [Network and SSH Access Audit](../Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md).
