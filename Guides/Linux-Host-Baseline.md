@@ -1,7 +1,7 @@
 # Linux Host Baseline Walkthrough
 
 **Created:** 2026-07-20  
-**Last updated:** 2026-10-31
+**Last updated:** 2026-11-17
 
 ## What This Guide Covers
 
@@ -57,6 +57,15 @@ PasswordAuthentication no
 KbdInteractiveAuthentication no
 ```
 
+Then turn off forwarding in a second file, `/etc/ssh/sshd_config.d/10-no-forwarding.conf`:
+
+```text
+AllowAgentForwarding no
+X11Forwarding no
+```
+
+The name matters. sshd keeps the first value it reads for most settings and loads drop-ins in name order, so a `99-` file loses to a distribution's `50-redhat.conf` or `50-cloud-init.conf`. Leave out the X11 line on a workstation that needs forwarded windows.
+
 Run `sshd -t` before restarting SSH. Keep the console open until a second session connects with a public key.
 
 ### Step 5: Give Root a Password and Point Sudo at It
@@ -85,14 +94,14 @@ Generate `en_US.UTF-8` and make it active through the distribution's locale tool
 id dkadi
 sudo -n true; echo "expect exit 1: $?"
 sudo -l -U dkadi   # as root: expect rootpw among the Defaults and no NOPASSWD
-sudo sshd -T | grep -E 'permitrootlogin|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication'
+sudo sshd -T | grep -E 'permitrootlogin|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|allowagentforwarding|x11forwarding'
 ssh-keygen -lf /home/dkadi/.ssh/authorized_keys
 passwd -S root
 timedatectl
 locale
 ```
 
-The expected state is membership in `sudo`, non-interactive sudo exit `1` because a human account is asked for its password, three fingerprints, `permitrootlogin no`, both password methods disabled, root status `P`, and a wrong password refused at the sudo prompt.
+The expected state is membership in `sudo`, non-interactive sudo exit `1` because a human account is asked for its password, three fingerprints, `permitrootlogin no`, both password methods disabled, both forwarding settings `no`, root status `P`, and a wrong password refused at the sudo prompt.
 
 ## Troubleshooting and Recovery
 
