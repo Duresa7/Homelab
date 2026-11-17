@@ -35,7 +35,7 @@ My first recheck opened TCP 22 on several hosts from `docker-blue` within a seco
 | Item | Change |
 |---|---|
 | Backup | `unifi-11.0.102-cleanup-2026-11-17.unf`, 281,600 bytes, SHA-256 `bb0e4451755cd52f4ea2daf415f5e4b32e5a0f93d621de6bc33264ffc08a358a`, on `docker-blue` in `~/backups/unifi/`, mode 0600. It is the only UniFi backup kept; the pass 0, pass 1, pass 2 and move backups are deleted |
-| Policies | Deleted all 64 disabled policies. The controller then held 73, all enabled: 67 allows and six blocks. Among them was `Allow VPN Management Access to DMZ`, so the VPN still cannot reach DMZ |
+| Policies | Deleted all 64 disabled policies. The controller then held 73, all enabled: 67 allows and six blocks. Among them was `Allow VPN Management Access to DMZ`. I first wrote that the VPN therefore could not reach DMZ. That was wrong: the Vpn-to-Dmz zone default is `Allow All Traffic`, as the [Network List Cleanup](Network%20List%20Cleanup%20-%202026-11-17.md) readback showed |
 | Names | Renamed the ten `… (Core)` policies to their plain names, which the deleted originals had held |
 | Zone | Deleted `AlphaSec-Access` (`7a278763-0a96-472e-9411-7302243fa002`), which held no network and no enabled policy. 13 zones remain |
 | Clients | Forgot the client records of `ubuntu-dev`'s old NIC (MAC ending `78:03`, fixed IP `192.168.40.179`) and of `e2b-01` (MAC ending `64:2B`). No client now holds `192.168.40.179` |
