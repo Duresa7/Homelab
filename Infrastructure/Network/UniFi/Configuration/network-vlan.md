@@ -1,14 +1,15 @@
 # UniFi Networks and VLANs
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-17
 
 The controller holds 21 networks: 15 routed corporate LANs (below), two WANs and four remote-user VPN servers. No VPN client remains. Ahsoka Gateway routes every LAN.
 
-**Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102. `unifi_list_networks` returned all 23 before the trust zone work that evening, and the 16 LANs matched this table on name, VLAN, subnet and DHCP range; Cluster-Net has DHCP off. Deleting Proton-WiFi and the `ProtonVPN` client later that day left 21. Each network's settings were read individually for the [network settings](#network-settings) and the WLANs for [wireless networks](#wireless-networks). `Internet 1` is up. On 2026-09-24 `Internet 2` was a DHCP failover WAN (priority 2, `failover-only`) with no WAN2 address and no link; on 2026-11-16 the controller returned it as enabled, and I did not re-check its link. Of the remote-user VPNs only Management Access (`10.6.0.1/24`) is enabled; see [VPNs and port profiles](vpn-networks-port-profiles.md).
+**Last verified against the controller:** 2026-11-17, on UniFi Network 11.0.102, for Secure's zone, the mDNS setting and the WLAN list ([Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md)). The rest was last read on 2026-11-16: `unifi_list_networks` returned all 23 before the trust zone work that evening, and the 16 LANs matched this table on name, VLAN, subnet and DHCP range; Cluster-Net has DHCP off. Deleting Proton-WiFi and the `ProtonVPN` client later that day left 21. Each network's settings were read individually for the [network settings](#network-settings) and the WLANs for [wireless networks](#wireless-networks). `Internet 1` is up. On 2026-09-24 `Internet 2` was a DHCP failover WAN (priority 2, `failover-only`) with no WAN2 address and no link; on 2026-11-16 the controller returned it as enabled, and I did not re-check its link. Of the remote-user VPNs only Management Access (`10.6.0.1/24`) is enabled; see [VPNs and port profiles](vpn-networks-port-profiles.md).
 
 ## Recent changes
 
+- 2026-11-17: Trust zone redesign, pass 1. Secure (VLAN 50) moved from the `Internal` zone to `AlphaSec-Admin`. The MacBook Air M3 and the Pixel joined `Alphasecunited` and got fixed addresses on Secure, `192.168.50.22` and `192.168.50.69`. I deleted the `The-Box` WLAN, and I kept mDNS reflection on all networks instead of narrowing it. [Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).
 - 2026-11-16: Trust zone redesign, pass 0 and pass 1 preparation. I deleted the `Proton-WiFi` network (VLAN 45), its disabled SSID and the `ProtonVPN` client, turned network isolation off on IoT, replaced `1.1.1.1` and `8.8.8.8` in Secure's DHCP DNS with the gateway, and created the `Alphasecunited` WLAN on Secure. [Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md).
 - 2026-11-16: Readback after the Network 11.0.102 upgrade. No network changed. The client list, offline clients included, no longer holds a `win11-dev` client or anything at `192.168.40.117`. The `Proton-WiFi` SSID is disabled and the `Alpha-Sec-IoT` WLAN is gone.
 - 2026-11-11: I deleted the `win11-dev` VM. Two API forgets of its client returned success, but its Personal-A reservation at `192.168.40.117` was still on the controller that day. [win11-dev Removal](../../../Compute/Galaxy/Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md).
@@ -44,11 +45,11 @@ I use this table when placing a new device or workload. The **Zone** column name
 |---|---|---|---|
 | Management (untagged) | Internal | Infrastructure mgmt plane | Network fabric and appliances only: the UniFi gateway, switches, access points, and UniFi Protect cameras. I don't park general clients or servers here. |
 | Server-Provision (5) | Internal | Temporary deployment lane | Bare-metal Galaxy nodes use DHCP and UEFI PXE here before first boot moves them to tagged MGMT-A and Cluster-Net. DHCP network boot advertises `192.168.40.36` and `galaxy-ipxe.efi`. |
-| Trusted (10) | Internal | Trusted personal | Personal devices I trust but that are not admin machines: household phones, tablets, laptops, watches, and personal streaming/voice devices (iPhones, Pixels, MacBooks, Galaxy Watch, personal Fire TV / Alexa). Joined through the `The-Box` and `Kadi-Home` SSIDs. Blocked from reaching Personal-A. |
+| Trusted (10) | Internal | Trusted personal | Personal devices I trust but that are not admin machines: household phones, tablets, laptops, watches, and personal streaming/voice devices (iPhones, Pixels, MacBooks, Galaxy Watch, personal Fire TV / Alexa). Joined through the `Kadi-Home` SSID. Blocked from reaching Personal-A. |
 | IoT (20) | Untrusted | Untrusted appliance | Smart-home and appliance-class gear with no admin need and no reason to reach the LAN: smart cameras (Wyze, Ring), thermostats (Nest), smart TVs and streamers (Samsung TV, Roku), smart appliances (Samsung FamilyHub), plugs and sensors. Joined through the 2.4 GHz `Kadi-IoT` SSID. Isolated from Internal by the Untrusted zone; the network isolation toggle has been off since 2026-11-16. |
 | DMZ (30) | Dmz | Internet-facing edge | Internet-exposed workloads: `edge-01` at static `192.168.30.10`, gateway `192.168.30.1`. Blocked from Internal. `Proxmox-Trunk` has carried VLAN 30 since 2026-08-07 ([edge-01 Move to DMZ](../Documentation/Change%20Records/edge-01%20Move%20to%20DMZ%20VLAN%2030%20-%202026-08-07.md)). |
 | Personal-A (40) | Internal | My lab / utility | My general-purpose lab and utility VMs and containers, **not** household user devices: Docker hosts (`docker-main` = .35, `docker-blue` = .39, `media-01` = .42), automation (`ansible-01` = .36), and pentest or development VMs (`kali-pen`, `ubuntu-dev` = .179, `win11-dev` = .117). Reachable only from a defined admin device allow-list. |
-| Secure (50) | Internal | Primary admin workstation | I keep Jedi PC at 192.168.50.241 as my privileged workstation. It remains part of the MGMT-A allowed set. |
+| Secure (50) | `AlphaSec-Admin` | Admin devices | My admin devices: Jedi PC at 192.168.50.241, my privileged workstation, Andor-ParrotOS-PC at 192.168.50.102, and, through the `Alphasecunited` WLAN, the MacBook Air M3 at fixed `192.168.50.22` (`dkadi-mb-air3-secure`) and the Pixel at fixed `192.168.50.69` (`dkadi-pixel-secure`). The zone's allow-all policies reach Internal, Observability, Servers, Dmz, Mgmt, Identity, Untrusted and, for now, Access. The Proxmox Datacenter firewall admits `192.168.50.0/24` through `pve_admins`. |
 | Secure Client (60) | Internal | End-user workstations | End-user PCs on DHCP: `ObiPC`, last seen at `192.168.60.102`. |
 | IDENTITY-A (65) | `AlphaSec-Identity` | Active Directory identity plane | The `ad.alphasecunited.com` guests on grey-server and green-server: HQ-DC01 = .10, HQ-DC02 = .11, HQ-MGT01 = .12 (Windows Server 2025) and the HQ-WS001 test workstation = .20. |
 | MGMT-A (70) | `AlphaSec-Mgmt` | Hypervisor mgmt plane | Proxmox node management interfaces and hypervisor administration: the registered cluster node IPs from `.10` through `.14`, PVE GUI/API/SSH, and Corosync link0. Out-of-band / IPMI belongs here. |
@@ -60,9 +61,9 @@ I use this table when placing a new device or workload. The **Zone** column name
 
 ### Placement by Workload
 
-- Phone, tablet, or personal laptop (mine or family) → **Trusted (10)**
+- Phone, tablet, or personal laptop (mine or family) that I do not administer from → **Trusted (10)**
 - Smart-home gadget, camera, TV, or appliance → **IoT (20)**
-- Jedi PC, my privileged workstation at 192.168.50.241 → **Secure (50)**; every end-user PC, using DHCP → **Secure Client (60)**
+- Jedi PC, my privileged workstation at 192.168.50.241, and every device I administer from, wireless ones through `Alphasecunited` → **Secure (50)**; every end-user PC, using DHCP → **Secure Client (60)**
 - HQ-DC01, HQ-DC02, HQ-MGT01 and domain test workstations on Galaxy → **IDENTITY-A (65)**
 - Proxmox node management IP → **MGMT-A (70)**; that node's Corosync/cluster link → **Cluster-Net (71)**
 - Internal application or database VM → **SERVERS-A (80)**
@@ -89,23 +90,22 @@ Read from each network on 2026-11-16.
 | Secure Client (60) | Off | `192.168.65.10`, `192.168.65.11` |
 | IDENTITY-A (65) and every other `-A` VLAN | Off | Gateway; Cluster-Net (71) runs no DHCP |
 
-- **mDNS** is reflected site-wide in mode `all`: every service, across all 15 LANs, with no per-network list and no service filter. Each LAN has its mDNS flag on, and every LAN zone has a predefined mDNS allow to the gateway (see [zone defaults](zone.md#zone-defaults)). The gateway repeats service announcements between VLANs that the firewall otherwise keeps apart, IoT and the `-A` VLANs included. Narrowing it to Trusted and IoT is pending: the controller ignored the scope change through the API on 2026-11-16, so I will make it in the UniFi interface.
+- **mDNS** is reflected site-wide in mode `all`: every service, across all 15 LANs, with no per-network list and no service filter. Each LAN has its mDNS flag on, and every LAN zone has a predefined mDNS allow to the gateway (see [zone defaults](zone.md#zone-defaults)). The gateway repeats service announcements between VLANs that the firewall otherwise keeps apart, IoT and the `-A` VLANs included. The trust zone plan narrowed it to Trusted and IoT; I decided instead to leave it on all networks, and the 2026-11-17 readback returned mode `all`, enabled for all networks.
 - **Network isolation** is off on every network. I turned it off on IoT (20) on 2026-11-16 and deleted Proton-WiFi (45) the same day, so the controller generates no `Isolated Networks` blocks. IoT stays contained by the [Untrusted zone defaults](zone.md#zone-defaults), and `Kadi-IoT` keeps client isolation.
 - **IGMP snooping** is off on every network.
 - Secure's list puts the two domain controllers first and the gateway third. `1.1.1.1` and `8.8.8.8` came off on 2026-11-16, so a client that falls through no longer resolves outside the domain; `dig @192.168.50.1 grafana.alphasecunited.com` returned `192.168.85.2` that day.
 
 ## Wireless Networks
 
-Four WLANs on 2026-11-16, all WPA2 personal and broadcast by Anakin AP.
+Three WLANs on 2026-11-17, all WPA2 personal and broadcast by Anakin AP.
 
 | SSID | Enabled | Network | Bands | WPA3 | Client isolation |
 |---|---|---|---|---|---|
-| `The-Box` | Yes | Trusted (10) | 2.4, 5 and 6 GHz | WPA3 support with transition | Off |
 | `Kadi-Home` | Yes | Trusted (10) | 2.4, 5 and 6 GHz | WPA3 support, no transition | Off |
 | `Kadi-IoT` | Yes | IoT (20) | 2.4 GHz | Off | On |
 | `Alphasecunited` | Yes | Secure (50) | 2.4, 5 and 6 GHz | WPA3 support with transition | Off |
 
-The 2026-09-06 readback listed five WLANs. `Alpha-Sec-IoT` has since gone. On 2026-11-16 I deleted the disabled `Proton-WiFi` WLAN and created `Alphasecunited` for the admin devices, with settings copied from `The-Box`. Its passphrase went straight to the controller, so the UniFi interface is the only place to read it until I copy it into my password manager.
+The 2026-09-06 readback listed five WLANs. `Alpha-Sec-IoT` has since gone. On 2026-11-16 I deleted the disabled `Proton-WiFi` WLAN and created `Alphasecunited` for the admin devices, with settings copied from `The-Box`. The `Alphasecunited` passphrase went straight to the controller, so the UniFi interface is the only place to read it until I copy it into my password manager. I deleted `The-Box` on 2026-11-17.
 
 ## Retired Networks
 
@@ -126,6 +126,7 @@ The `Alpha-Sec-IoT` WLAN (earlier records spell it `AlphaSec-IoT`) pointed to Io
 ## Records
 
 - [Proton-WiFi VLAN 45](../Documentation/Change%20Records/Proton-WiFi%20VLAN%2045%20-%202026-08-10.md), 2026-08-10
+- [Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md), 2026-11-17: Secure moved to `AlphaSec-Admin`, `The-Box` deleted, mDNS kept on all networks
 - [Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md), 2026-11-16: Proton-WiFi deleted, IoT isolation off, Secure DNS, `Alphasecunited` WLAN
 - [DMZ-A VLAN 90 Removal](../Documentation/Change%20Records/DMZ-A%20VLAN%2090%20Removal%20-%202026-08-29.md), 2026-08-29
 - [Galaxy PXE provisioning service](../../../../Platforms/Galaxy%20PXE/Documentation/Change%20Records/Provisioning%20Service%20-%202026-07-30.md), 2026-07-30: `Server-Provision` VLAN 5 on `Proxmox-Trunk`

@@ -1,7 +1,7 @@
 # Access Paths
 
 **Created:** 2026-09-25  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-17
 
 This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my MCP clients. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
 
@@ -44,7 +44,7 @@ The host list is the [proxy-host inventory](../Platforms/Nginx%20Proxy%20Manager
 
 One VPN exists. NetBird, the second, came out on 2026-11-12 ([retirement record](../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)).
 
-- **UniFi `Management Access`**: a WireGuard server on the gateway, `10.6.0.1/24`, UDP 51822, enabled. It sits in the `Vpn` zone. Policies admit it to the `Internal` zone, the DMZ, RDP on the identity hosts and PeaNUT; the [firewall inventory](../Infrastructure/Network/UniFi/Configuration/firewall.md) lists them. The three other remote-user VPN servers (FamilyVPN, Game-Access, Temp) are disabled.
+- **UniFi `Management Access`**: a WireGuard server on the gateway, `10.6.0.1/24`, UDP 51822, enabled. It sits in the `Vpn` zone. Policies admit it to the `Internal` zone, the `AlphaSec-Admin` zone (Secure, VLAN 50, where the admin devices sit), the DMZ, RDP on the identity hosts and PeaNUT; the [firewall inventory](../Infrastructure/Network/UniFi/Configuration/firewall.md) lists them. The three other remote-user VPN servers (FamilyVPN, Game-Access, Temp) are disabled.
 
 ## Remote control
 

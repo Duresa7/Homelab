@@ -1,7 +1,7 @@
 # UniFi Policy Features and Network Lists
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-17
 
 This file holds the reusable policy objects: 22 Network Lists (ten IPv4 address groups and 12 port groups), two OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
@@ -24,7 +24,7 @@ Three separate features carry the word "object" in this interface and they are n
 | QoS for D | Enabled | Group | D_devices (5 clients) | QoS: prioritize all traffic (always) |
 | `IK-user Family` | Disabled | Clients | 2 MACs, `IK-user`'s devices | Internet off 22:00 to 08:00 every day, from 2026-10-11 to 2026-11-29 |
 
-Two policies exist, and only `QoS for D` is enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs are also two of the three in `Allow Device --> media-01`.
+Two policies exist, and only `QoS for D` is enabled. On 2026-11-16 I deleted the three disabled ones: `Proton OON` and `isolate`, which routed through ProtonVPN, and `PC 1`, a QoS policy for one client ([Trust Zone Redesign Pass 0 and Pass 1 Preparation](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%200%20and%20Pass%201%20Preparation%20-%202026-11-16.md)). The second policy is a bedtime schedule for one family member. I keep its name anonymised here, as with the client groups below; the controller name carries the person's first name. It was not on the 2026-09-06 readback, and its date range ends on 2026-11-29. Its two MACs are also two of the three in `Allow Device --> media-01`, which has been disabled since 2026-11-17.
 
 ## Traffic Routes
 
@@ -93,7 +93,7 @@ Fifteen client groups remain after I deleted the empty `blue server` group on 20
 | LXC | 1 | LXC member group |
 | IoT | 1 | The Brother printer on IoT/VLAN 20, created 2026-08-26 with the printing policy |
 
-`Device Access --> Proxmox` carries seven client MACs inline: Jedi PC, the Pixel, the MacBook Air M3, Parrot OS-Mac, Andor-ParrotOS-PC, `ansible-01` and `ubuntu-dev`. The V2 policy selector schema has no client-group target, so `Admin_Device` cannot replace them.
+`Device Access --> Proxmox` carries seven client MACs inline: Jedi PC, the Pixel, the MacBook Air M3, Parrot OS-Mac, Andor-ParrotOS-PC, `ansible-01` and `ubuntu-dev`. The V2 policy selector schema has no client-group target, so `Admin_Device` cannot replace them. Since 2026-11-17 the policy is disabled, and it gets deleted on 2026-11-24: the admin devices now sit on Secure (VLAN 50), in the `AlphaSec-Admin` zone, and are selected by network instead of MAC. The MacBook Air M3 and the Pixel joined `Alphasecunited` with private Wi-Fi addresses, so the MACs this policy holds for them no longer match them on Secure. Their Secure clients have fixed addresses: `dkadi-mb-air3-secure`, `XX:XX:XX:XX:XX:XX`, at `192.168.50.22`, and `dkadi-pixel-secure`, `XX:XX:XX:XX:XX:XX`, at `192.168.50.69`. [Trust Zone Redesign Pass 1 Completion](../Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).
 
 `Proxmox-Admin-Ports` gained 3128 for the SPICE proxy on 2026-08-07; the Proxmox Datacenter firewall needed the same port separately. [SPICE Console Firewall Access](../../../Compute/Galaxy/Documentation/Change%20Records/SPICE%20Console%20Firewall%20Access%20-%202026-08-07.md).
 

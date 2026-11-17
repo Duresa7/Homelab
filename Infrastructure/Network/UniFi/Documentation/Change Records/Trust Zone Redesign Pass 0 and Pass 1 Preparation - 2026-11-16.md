@@ -1,10 +1,10 @@
 # Trust Zone Redesign: Pass 0 and Pass 1 Preparation
 
 **Created:** 2026-11-16  
-**Last updated:** 2026-11-16
+**Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-16, 23:28 to 23:50 EST  
-**Status:** Pass 0 applied, with mDNS scope and three tests still open. Pass 1 prepared up to the zone move of Secure, which waits for the admin devices to join `Alphasecunited`.  
+**Status:** Pass 0 applied, with three device tests still open. Pass 1 prepared up to the zone move of Secure, which ran on 2026-11-17: see [Pass 1 Completion](Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md).  
 **Plan:** [Trust Zone and SSH Access Redesign](../Change%20Plans/Trust%20Zone%20and%20SSH%20Access%20Redesign.md)  
 **Affected systems:** UniFi Network 11.0.102 on Ahsoka Gateway; the CUPS queues on `ubuntu-dev`
 
@@ -24,7 +24,7 @@ Both backups were generated on the controller and copied off it to `docker-blue`
 1. **Port profiles.** No profile carried VLAN 45 tagged. `Proxmox-Trunk` and `Server-Provision` listed it as excluded; the controller dropped that entry itself when the network was deleted, and every other exclusion is unchanged.
 2. **Proton retired.** Deleted, in order: the disabled `Proton-WiFi` WLAN, the `VPN - Proton` traffic route (first disabled, then deleted through the controller API), the disabled OON policies `Proton OON`, `isolate` and `PC 1`, the Proton-WiFi network (VLAN 45), and the `ProtonVPN` WireGuard client. No firewall policy or content filter referenced the network or the client. The gateway's running config no longer holds `br45` or `wgclt1`, and `Internal` and `External` lost those members.
 3. **Client group.** Deleted the empty `blue server` group. 15 client groups remain.
-4. **mDNS.** Not changed. The controller ignores a scope change sent to `set/setting/mdns`, and the MCP treats the scope as read-only, so this step is left for the UniFi interface. mDNS still reflects across all 15 LANs.
+4. **mDNS.** Not changed. The controller ignores a scope change sent to `set/setting/mdns`, and the MCP treats the scope as read-only, so this step was left for the UniFi interface. On 2026-11-17 I decided to keep reflection on all networks, so this step is closed without a change.
 5. **IoT isolation off.** `network_isolation_enabled` is now false on IoT (20). `Kadi-IoT` keeps client isolation. The 10 `Isolated Networks` policies that remained came from Proton-WiFi in `Internal` and went with the network; none remain. `Untrusted` still blocks every internal zone by default, read back after the change: Access, Dmz, Hotspot, Identity, Internal, Mgmt, Observability, Servers, Untrusted and Vpn are all `Block All Traffic`, and only Gateway and External are allowed.
 6. **D1 and D2.** `Allow edge-01 to app-01 Web` and `Allow DMZ to Wazuh - Security-A` select `edge-01` by `192.168.30.10` instead of its MAC, `XX:XX:XX:XX:XX:XX`. Flow logging was already on for both.
 
