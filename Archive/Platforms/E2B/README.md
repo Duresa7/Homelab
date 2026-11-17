@@ -1,7 +1,9 @@
 # E2B
 
 **Created:** 2026-11-11  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-17
+
+**Retired 2026-11-17**, ahead of the 2026-11-25 review. I destroyed `e2b-01` and removed its proxy hosts, certificate, DNS names, Wazuh agent, ssh-mcp profile and Ansible entries; the [retirement record](Documentation/Change%20Records/Retirement%20-%202026-11-17.md) has the detail. Everything below describes the service as it ran before that date.
 
 I run [E2B Embed](https://github.com/e2b-dev/runtime/tree/main/embed), the single-machine package of E2B's open-source runtime, on `e2b-01` as a trial. Agents on my machines use it to run code in throwaway Firecracker microVMs on Grey instead of on the machine they run on. A sandbox is restored from a snapshot in well under a second, can reach the internet but not my LAN, and is gone when killed. The trial ends with a keep-or-remove review on 2026-11-25.
 

@@ -22,7 +22,6 @@ This directory holds my deployed applications and services, one folder per platf
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
 | [Docker MCP Gateway](Docker%20MCP%20Gateway/README.md) | docker-blue | One v0.43.3 gateway in front of UniFi Network MCP; the SSH Manager MCP gateway was removed on 2026-10-31 |
 | [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages the Docker hosts through six Hawser agents |
-| [E2B](E2B/README.md) | e2b-01 | E2B Embed 0.30.0 trial: throwaway Firecracker sandboxes that agents create and run code in, through `api.e2b.alphasecunited.com`; review 2026-11-25 |
 | [Hermes Agent](Hermes%20Agent/README.md) | hermes-01 | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
 | [Executor](Executor/README.md) | docker-blue | Executor 2.0.0-beta.34 at `executor.alphasecunited.com`, one MCP endpoint in front of ssh-mcp, UniFi, Wazuh, Cloudflare and other integrations; replaced Executor 1.6.10 on 2026-10-31 |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |

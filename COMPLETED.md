@@ -1,12 +1,13 @@
 # Completed Work
 
 **Created:** 2026-08-09  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-17
 
 This is my public history of work closed from [TODO.md](TODO.md): one line per item, newest first, with a link to the record that holds the detail. Active priorities, scheduled work, and system backlogs stay in that file.
 
 ## Completed
 
+- [x] 2026-11-17: [E2B retired](Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md) ahead of its 2026-11-25 review. VM 113 `e2b-01`, its volumes, NPM hosts 39 to 42 and certificate 3, four DNS names, Wazuh agent `022`, the ssh-mcp profile and the Ansible entries removed; records archived.
 - [x] 2026-11-12: [NetBird retired](Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md). Control plane, data, routing-peer client, proxy host, DNS name, probe and fleet-update entry removed from the lab; remote access is the UniFi WireGuard server alone.
 - [x] 2026-11-12: [Container image updates](Operations/Maintenance/Container%20Image%20Updates%20-%202026-11-12.md) on seven Docker hosts: Immich v3.4.1, CLI Proxy API, two Postgres minors, the media-01 services, the alpha-prod-01 game services and Hawser everywhere, all healthy afterwards.
 - [x] 2026-10-15: [Minecraft DNS pinned to `192.168.80.1`](Platforms/Minecraft/Documentation/Change%20Records/Pinned%20DNS%20Resolver%20-%202026-10-15.md). The container no longer depends on Alpha's resolver file being ready at boot, after the race hit it twice that day. A test reboot of `alpha-prod-01` lost the race again and Minecraft still resolved its authentication names.
