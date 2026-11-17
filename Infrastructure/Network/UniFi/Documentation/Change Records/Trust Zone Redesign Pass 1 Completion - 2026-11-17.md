@@ -48,9 +48,11 @@ At 10:44:05 UTC `Secure` (50) moved from `Internal` to `AlphaSec-Admin`. The con
 
 The two deleted policies were: `Docker -> Jedi PC`, allow all, from `docker-main` (`XX:XX:XX:XX:XX:XX`) to Secure, index 10004; and `Allow Secure to HQ-WS001 SSH`, allow TCP 22, from Secure to `192.168.65.20`, logged, index 10007. A7 covers the second.
 
-## Step 8: tests from Jedi PC
+## Step 8: tests
 
-These ran from the preview browser on Jedi PC, timing a connection to each port. A fast answer or a fast TLS error means the port opened; a hang means a drop.
+**Correction, later on 2026-11-17:** these ran from the T3 preview browser, which I took to be on Jedi PC. It is not: its traffic leaves from `ubuntu-dev`, which was still in `Internal` then. So the table shows what `ubuntu-dev` reached, and the WAC timeout was `ubuntu-dev` having no policy to `192.168.65.12:443`, not proof that HQ-MGT01 is off. The admin-zone evidence for this pass is the flow log below and the Andor-ParrotOS-PC run in the [pass 2 record](Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md#tests), where everything here opened from `192.168.50.102`.
+
+The browser timed a connection to each port. A fast answer or a fast TLS error means the port opened; a hang means a drop.
 
 | Target | Result |
 |---|---|
@@ -60,7 +62,7 @@ These ran from the preview browser on Jedi PC, timing a connection to each port.
 | `https://grafana.alphasecunited.com`, `https://jellyfin.alphasecunited.com` | Answer |
 | HQ-DC01 RDP 3389 | Opens |
 | HQ-DC02 RDP, HQ-MGT01 (WAC) 443 | No answer; both last seen 2026-11-11, so off |
-| SSH from Jedi PC | Not tested; a browser cannot open port 22 |
+| SSH | Not tested; a browser cannot open port 22 |
 
 The flow log since the move holds no blocked flow from Secure. Jedi PC, the MacBook and the Pixel resolve through `192.168.65.10` and `.11`, allowed by A7. `dig @192.168.50.1 grafana.alphasecunited.com` returned `192.168.85.2` on 2026-11-16.
 
@@ -79,7 +81,7 @@ I matched the MacBook by timing and behaviour: it appeared as `dkadi-mb-air3` le
 
 - `pve-firewall compile` exited 0. All five nodes read `b597aebc…`, report `enabled/running`, and hold exactly the two entries in the live `PVEFW-0-pve_admins-v4` set.
 - From `ubuntu-dev`: TCP 22, 8006 and 3128 open on all five nodes.
-- From Jedi PC: 8006 and 3128 open on all five nodes.
+- From the preview browser, which turned out to be `ubuntu-dev` as well: 8006 and 3128 open. From Andor-ParrotOS-PC (`192.168.50.102`) in pass 2: 22 and 8006 open on all five nodes, which is the real test of the `192.168.50.0/24` entry.
 - From `docker-blue`, which is outside the set: 22 opens through `pve_ssh_manager`, and 8006 times out. The drop rules still apply to addresses outside the set. No Trusted device was available to test from; the Trusted addresses are gone from the live set on every node.
 
 ## Step 12: dropped
