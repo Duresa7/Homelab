@@ -61,7 +61,7 @@ The table covers all 22 Network Lists the controller returned on 2026-11-17. The
 | PG-AD-Client | Port | 53, 88, 123, 135, 389, 445, 464, 636, 3268, 3269, 49152-65535 |
 | PG-Windows-Admin | Port | 22, 3389, 5985, 5986 |
 | PG-Windows-Exporter | Port | 9182 |
-| AG-Automation-Hosts | IPv4 | 192.168.40.179, 192.168.40.39 |
+| AG-Automation-Hosts | IPv4 | 192.168.40.39 (`192.168.40.179` `ubuntu-dev` removed 2026-11-17, when it moved to Secure) |
 
 `Wazuh Ports` holds exactly 1514 and 1515. Port groups hold port numbers only; `Allow Workstations to AD` applies `PG-AD-Client` over TCP and UDP. `Allow Identity Web Egress` names TCP 80 and 443 inline, because the controller rejected a port group with an any-in-zone destination.
 
