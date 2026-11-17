@@ -36,7 +36,7 @@ NODES = [
          pve="purple-server", vmid="qemu/116", docker=True,  apt=True),
     dict(host="alpha-prod-01",  role="app",        ip="192.168.80.118", kind="qemu",
          pve="purple-server", vmid="qemu/401", docker=True,  apt=True, teamspeak=True),
-    dict(host="ubuntu-dev",     role="workstation", ip="192.168.40.179", kind="qemu",
+    dict(host="ubuntu-dev",     role="workstation", ip="192.168.50.179", kind="qemu",
          pve="grey-server",  vmid="qemu/105", docker=False, apt=True),
 
     dict(host="ansible-01",     role="automation", ip="192.168.40.36", kind="lxc",

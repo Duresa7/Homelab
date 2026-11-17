@@ -22,7 +22,7 @@ I rechecked the target and rules APIs on 2026-09-27 after retiring WUD, supersed
 
 Prometheus itself holds no alert rules and there is no Alertmanager. Alerting lives in Grafana 13.2.2 on the same host: 23 file-provisioned rules in `alphasec-united-alerts.yaml` route to one contact point, the [Discord Alert Bot](../Platforms/Discord%20Alert%20Bot/README.md), which posts to one Discord channel.
 
-`ubuntu-dev` (`192.168.40.179`) is in the `node` job as `role=workstation` and stays out of the `cadvisor` job, because its containers are throwaway builds. The NUT job has one target since `UPS-01` lost its data cable on 2026-08-28.
+`ubuntu-dev` (`192.168.50.179`, on Secure; monitor-01 reaches its port 9100 through `Allow monitor-01 to ubuntu-dev node exporter`) is in the `node` job as `role=workstation` and stays out of the `cadvisor` job, because its containers are throwaway builds. The NUT job has one target since `UPS-01` lost its data cable on 2026-08-28.
 
 ## What You Need
 

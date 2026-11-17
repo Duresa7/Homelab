@@ -46,7 +46,7 @@ scrape_configs:
         labels: {host: docker-network, role: docker}
       - targets: ["192.168.73.2:9100"]
         labels: {host: monitor-01, role: monitoring}
-      - targets: ["192.168.40.179:9100"]
+      - targets: ["192.168.50.179:9100"]
         labels: {host: ubuntu-dev, role: workstation}
 
   # -------------------------------------------------------------- cadvisor
