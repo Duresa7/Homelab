@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-17, evening  
-**Status:** Applied everywhere the tools can reach. Three key files and the hosts that were off are mine to finish (see Open items).  
+**Status:** Applied on every running host. The hosts that were off are open items.  
 **Previous records:** [Pass 3](Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md), [ubuntu-dev SSH Key Parity With Jedi PC](ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md)  
 **Affected systems:** `ssh-key-automation` and `host-access-baseline` on `ansible-01`; `authorized_keys` on the five nodes, 9 running Linux guests and `ubuntu-dev`; `administrators_authorized_keys` on HQ-DC01
 
@@ -48,15 +48,17 @@ On the hosts edited by hand: `authorized_keys.bak-2026-11-17-nolock` beside the 
 - `ansible all -m ping` first answered on 14 hosts. `alpha-prod-01` timed out from `ansible-01` while `ubuntu-dev` reached it and logged in as `dkadi`. UniFi intrusion prevention had logged "Threat Detected and Blocked" from `ansible-01` to `192.168.80.118`, `192.168.80.10` and `192.168.80.22`: the playbook runs kept retrying the two powered-off hosts on port 22, which reads as a scan. It is the same block the [Trust Zone Cleanup](Trust%20Zone%20Cleanup%20-%202026-11-17.md) recorded for `docker-blue`. After the suppression below, all 15 answered.
 - ssh-mcp still logs in to HQ-DC01, and `ubuntu-dev` reached `alpha-prod-01` on its own key after the change.
 
+## Finished by hand
+
+ssh-mcp refuses any write to an `authorized_keys` file, so I made these three edits myself from Jedi PC, each with a `.bak-2026-11-17-nolock` copy first:
+
+- **The nodes' shared file**, `/etc/pve/priv/authorized_keys`: removed `from="192.168.40.36"` from `ansible-control`. No identity manages that line, because `ansible-control` lands as `ansible` everywhere else and as `root` here. The backup is `/root/pve-authorized_keys.bak-2026-11-17-nolock` on `grey-server`.
+- **`ansible` on `ansible-01`**: removed `from="192.168.40.39,172.16.0.0/12"` from `ssh-mcp@docker-blue`, which pass 3 had added by hand. The file stays `ansible`, mode 600.
+- **`dkadi` on Andor-ParrotOS-PC**: removed the locks from the three human keys and `ssh-mcp@docker-blue`, and added `ai-agent@ubuntu-dev` without one. The file stays `dkadi`, mode 600, five keys.
+
+Checked afterwards: no `from=` in any of the three files, `ansible-01` pinged all five nodes, ssh-mcp still logs in to `ansible-01` and Andor-ParrotOS-PC, and `ubuntu-dev` logged in to Andor-ParrotOS-PC as `dkadi` on its own key.
+
 ## Open items
-
-ssh-mcp refuses any write to an `authorized_keys` file, so these three are mine to do at the machine:
-
-- **The nodes' shared file**, `/etc/pve/priv/authorized_keys`, read by all five nodes: `ansible-control` still starts with `from="192.168.40.36"`. No identity manages it, because `ansible-control` lands as `ansible` everywhere else and as `root` here.
-- **`ansible` on `ansible-01`**: `ssh-mcp@docker-blue` still starts with `from="192.168.40.39,172.16.0.0/12"`. Pass 3 added it by hand; the `ssh-mcp` identity writes to `dkadi` there.
-- **`dkadi` on Andor-ParrotOS-PC**: the three human keys and `ssh-mcp@docker-blue` keep their locks, and `ai-agent@ubuntu-dev` still has to be added, now without a lock.
-
-Also open:
 
 - `app-01` and `hermes-01`: rerun both playbooks when they are next on.
 - The Macs, ObiPC, HQ-WS001 and HQ-MGT01 keep whatever pass 3 left until each is next on.

@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-17, evening  
-**Status:** Applied on every running host except Andor-ParrotOS-PC, which is mine to finish (see Open items).  
+**Status:** Applied on every running host. Andor-ParrotOS-PC was finished by hand the same evening.  
 **Previous records:** [Pass 3](Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md), [ubuntu-dev Move to Secure](ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md)  
 **Affected systems:** `ssh-key-automation` on `ansible-01`; `authorized_keys` on seven Linux guests; `administrators_authorized_keys` on HQ-DC01
 
@@ -13,6 +13,8 @@
 `ubuntu-dev` is an admin device on Secure (VLAN 50), and I want it treated like Jedi PC: its key should open every host Jedi PC's key opens. Pass 3 had cut `ai-agent@ubuntu-dev` back to the five nodes, `docker-blue`, `monitor-01`, `ansible-01` and the `ai-agent` accounts, and left the rest to ssh-mcp.
 
 The key keeps its `from="192.168.50.179"` restriction. Jedi PC's key carries `from="192.168.50.0/24,10.6.0.0/24"` because Jedi PC can also come in over the VPN; `ubuntu-dev` has one fixed address, so the narrower lock costs nothing.
+
+Later the same evening I removed that lock too, along with every other key's ([SSH Key Source Locks Removed](SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)).
 
 This undoes part of the 2026-11-13 audit's first finding, which pass 3 had closed: the key the agents on `ubuntu-dev` use again reaches `root` on `docker-main` and `Administrator` on HQ-DC01. A copy of it still fails from any other address.
 
@@ -38,12 +40,7 @@ From `ubuntu-dev`, with `-o IdentitiesOnly=yes` and the tests spaced 1.2 seconds
 
 ## Open items
 
-- **Andor-ParrotOS-PC:** ssh-mcp refuses any write to an `authorized_keys` file, and that rule cannot be turned off. I add the line below to `dkadi`'s `~/.ssh/authorized_keys` from the PC itself, then update [Andor-ParrotOS-PC](../../../../Hardware/Workstations/Andor-ParrotOS-PC.md):
-
-  ```text
-  from="192.168.50.179" ssh-ed25519 <key> ai-agent@ubuntu-dev
-  ```
-
+- ~~**Andor-ParrotOS-PC:** ssh-mcp refuses any write to an `authorized_keys` file.~~ Done by hand the same evening, without a source lock, after I decided keys carry none ([SSH Key Source Locks Removed](SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)). `ubuntu-dev` logs in there as `dkadi`.
 - **`app-01` and `hermes-01`:** rerun the onboarding playbook when they are next on.
 
 ## Rollback
