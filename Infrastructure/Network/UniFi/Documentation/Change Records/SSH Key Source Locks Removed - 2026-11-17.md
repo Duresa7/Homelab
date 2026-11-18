@@ -75,7 +75,7 @@ Don't retry that endpoint. The allow list has to be set in the UniFi app, under 
 
 ## IPS suppression
 
-An allow list would have stopped IPS from inspecting those hosts at all, so I chose a signature suppression instead and added it in the UniFi app at about 19:15 EST: `Scanning Activity` (Emerging Scan), tracked by source, for `192.168.40.36`, `192.168.40.39` and `192.168.50.179`. The flow log had shown this one signature behind all 89 blocked flows from `ansible-01` in the previous three hours, 73 of them to the powered-off `app-01` and `hermes-01`.
+An allow list would have stopped IPS from inspecting those hosts at all, so I chose a signature suppression instead and added it in the UniFi app shortly before 19:27 EST: `Scanning Activity` (Emerging Scan), tracked by source, for `192.168.40.36`, `192.168.40.39` and `192.168.50.179`. The flow log had shown this one signature behind all 89 blocked flows from `ansible-01` in the previous three hours, 73 of them to the powered-off `app-01` and `hermes-01`.
 
 The legacy `setting/ips` object still reads `suppression: null`, so 11.0.102 keeps suppressions somewhere the UniFi MCP does not read. Checked by behaviour instead, from 19:27 EST:
 
