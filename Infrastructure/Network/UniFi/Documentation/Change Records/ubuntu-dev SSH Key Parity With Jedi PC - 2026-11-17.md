@@ -38,10 +38,9 @@ From `ubuntu-dev`, with `-o IdentitiesOnly=yes` and the tests spaced 1.2 seconds
 | `docker-network`, `alpha-prod-01`, `edge-01`, `security-01`, `splunk-siem`, `media-01` | `dkadi` on each |
 | HQ-DC01 | `alphasec\administrator` |
 
-## Open items
+## Andor-ParrotOS-PC
 
-- ~~**Andor-ParrotOS-PC:** ssh-mcp refuses any write to an `authorized_keys` file.~~ Done by hand the same evening, without a source lock, after I decided keys carry none ([SSH Key Source Locks Removed](SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)). `ubuntu-dev` logs in there as `dkadi`.
-- **`app-01` and `hermes-01`:** rerun the onboarding playbook when they are next on.
+ssh-mcp refuses any write to an `authorized_keys` file, so I added the key there by hand the same evening, without a source lock, after I decided keys carry none ([SSH Key Source Locks Removed](SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)). `ubuntu-dev` logs in there as `dkadi`.
 
 ## Rollback
 

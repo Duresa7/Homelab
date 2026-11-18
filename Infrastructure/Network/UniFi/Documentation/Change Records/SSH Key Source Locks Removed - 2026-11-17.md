@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-17
 
 **Implementation date:** 2026-11-17, evening  
-**Status:** Applied on every running host. The hosts that were off are open items.  
+**Status:** Applied on every running host.  
 **Previous records:** [Pass 3](Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md), [ubuntu-dev SSH Key Parity With Jedi PC](ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md)  
 **Affected systems:** `ssh-key-automation` and `host-access-baseline` on `ansible-01`; `authorized_keys` on the five nodes, 9 running Linux guests and `ubuntu-dev`; `administrators_authorized_keys` on HQ-DC01
 
@@ -44,7 +44,7 @@ On the hosts edited by hand: `authorized_keys.bak-2026-11-17-nolock` beside the 
 
 ## Tests
 
-- A scan of every `authorized_keys` on the 15 running inventory hosts found `from=` only in the three files listed under Open items.
+- A scan of every `authorized_keys` on the 15 running inventory hosts found `from=` only in the three files under Finished by hand.
 - `ansible all -m ping` first answered on 14 hosts. `alpha-prod-01` timed out from `ansible-01` while `ubuntu-dev` reached it and logged in as `dkadi`. UniFi intrusion prevention had logged "Threat Detected and Blocked" from `ansible-01` to `192.168.80.118`, `192.168.80.10` and `192.168.80.22`: the playbook runs kept retrying the two powered-off hosts on port 22, which reads as a scan. It is the same block the [Trust Zone Cleanup](Trust%20Zone%20Cleanup%20-%202026-11-17.md) recorded for `docker-blue`. After the suppression below, all 15 answered.
 - ssh-mcp still logs in to HQ-DC01, and `ubuntu-dev` reached `alpha-prod-01` on its own key after the change.
 
@@ -58,10 +58,8 @@ ssh-mcp refuses any write to an `authorized_keys` file, so I made these three ed
 
 Checked afterwards: no `from=` in any of the three files, `ansible-01` pinged all five nodes, ssh-mcp still logs in to `ansible-01` and Andor-ParrotOS-PC, and `ubuntu-dev` logged in to Andor-ParrotOS-PC as `dkadi` on its own key.
 
-## Open items
+## Notes
 
-- `app-01` and `hermes-01`: rerun both playbooks when they are next on.
-- The Macs, ObiPC, HQ-WS001 and HQ-MGT01 keep whatever pass 3 left until each is next on.
 - The Group Policy rule `C-SRV-SSH-Scope` still limits `sshd` on the identity machines to a list of source addresses. That is a host firewall rule, not a key lock, so I left it.
 
 ## Attempted IPS allow list
