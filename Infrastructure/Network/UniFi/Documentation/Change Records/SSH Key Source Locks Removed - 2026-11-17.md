@@ -45,7 +45,7 @@ On the hosts edited by hand: `authorized_keys.bak-2026-11-17-nolock` beside the 
 ## Tests
 
 - A scan of every `authorized_keys` on the 15 running inventory hosts found `from=` only in the three files listed under Open items.
-- `ansible all -m ping` answered on 14 hosts. `alpha-prod-01` timed out from `ansible-01` while `ubuntu-dev` reached it and logged in as `dkadi`. UniFi intrusion prevention had logged "Threat Detected and Blocked" from `ansible-01` to `192.168.80.118`, `192.168.80.10` and `192.168.80.22`: the playbook runs kept retrying the two powered-off hosts on port 22, which reads as a scan. It is the same block the [Trust Zone Cleanup](Trust%20Zone%20Cleanup%20-%202026-11-17.md) recorded for `docker-blue`.
+- `ansible all -m ping` first answered on 14 hosts. `alpha-prod-01` timed out from `ansible-01` while `ubuntu-dev` reached it and logged in as `dkadi`. UniFi intrusion prevention had logged "Threat Detected and Blocked" from `ansible-01` to `192.168.80.118`, `192.168.80.10` and `192.168.80.22`: the playbook runs kept retrying the two powered-off hosts on port 22, which reads as a scan. It is the same block the [Trust Zone Cleanup](Trust%20Zone%20Cleanup%20-%202026-11-17.md) recorded for `docker-blue`. After the suppression below, all 15 answered.
 - ssh-mcp still logs in to HQ-DC01, and `ubuntu-dev` reached `alpha-prod-01` on its own key after the change.
 
 ## Open items
@@ -72,6 +72,20 @@ I asked for an IPS allow list for `ansible-01`, `docker-blue` and `ubuntu-dev` s
 - I deleted the helper scripts from `docker-blue`.
 
 Don't retry that endpoint. The allow list has to be set in the UniFi app, under CyberSecure's intrusion prevention settings.
+
+## IPS suppression
+
+An allow list would have stopped IPS from inspecting those hosts at all, so I chose a signature suppression instead and added it in the UniFi app at about 19:15 EST: `Scanning Activity` (Emerging Scan), tracked by source, for `192.168.40.36`, `192.168.40.39` and `192.168.50.179`. The flow log had shown this one signature behind all 89 blocked flows from `ansible-01` in the previous three hours, 73 of them to the powered-off `app-01` and `hermes-01`.
+
+The legacy `setting/ips` object still reads `suppression: null`, so 11.0.102 keeps suppressions somewhere the UniFi MCP does not read. Checked by behaviour instead, from 19:27 EST:
+
+| Test | Result |
+|---|---|
+| `ansible all -m ping`, all 15 running hosts, three runs back to back, 15 forks | 15 of 15 each time, `alpha-prod-01` included |
+| 45 TCP opens to port 22 from `ubuntu-dev` within a few seconds | 45 open |
+| UniFi IPS events and blocked flows from `192.168.40.36` and `192.168.50.179` since the start | None |
+
+IPS mode and the 33 categories are unchanged. Playbook runs should still leave out hosts that are off, since retries against them are what looked like a scan.
 
 ## Rollback
 
