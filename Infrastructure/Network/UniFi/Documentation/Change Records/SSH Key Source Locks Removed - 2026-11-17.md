@@ -62,6 +62,17 @@ Also open:
 - The Macs, ObiPC, HQ-WS001 and HQ-MGT01 keep whatever pass 3 left until each is next on.
 - The Group Policy rule `C-SRV-SSH-Scope` still limits `sshd` on the identity machines to a list of source addresses. That is a host firewall rule, not a key lock, so I left it.
 
+## Attempted IPS allow list
+
+I asked for an IPS allow list for `ansible-01`, `docker-blue` and `ubuntu-dev` so their bursts of SSH stop tripping intrusion prevention. A firewall policy cannot do it, because IPS inspects traffic the policies have already allowed. The UniFi MCP's threat-management tool sets only mode, categories and networks.
+
+- Backup first: `unifi-11.0.102-ips-allowlist-2026-11-17.unf`, 19:02 EST, 258,944 bytes, SHA-256 `4120ad494c5636181ede199749ce475d82f5dc8801b9f8b5a50f9e5197efc2ab`, on `docker-blue` in `~/backups/unifi/`, mode 0600.
+- A `PUT` to `/proxy/network/api/s/default/set/setting/ips/<id>` with the older `suppression.whitelist` format answered `rc: ok`, but the readback showed `suppression: null`. Network 11.0.102 drops that field, so no allow list exists.
+- The same `PUT` re-saved the whole setting and added the `emerging-p2p` category, which had been off. I set the categories back to the original 33 with `unifi_update_threat_management_settings`, and the tool verified the change. Mode, networks and the rest were unchanged.
+- I deleted the helper scripts from `docker-blue`.
+
+Don't retry that endpoint. The allow list has to be set in the UniFi app, under CyberSecure's intrusion prevention settings.
+
 ## Rollback
 
 On `ansible-01`, copy `~/identities-bak-2026-11-17-nolock/*.yml` back into `identities/`, restore the two `host-access-baseline` files from their backups, and rerun `ssh-identity-onboard.yml` for each identity and `ai-agent-account.yml`. On `ubuntu-dev` and HQ-DC01, restore the `.bak-2026-11-17-nolock` files.
