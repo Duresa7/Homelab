@@ -1,12 +1,13 @@
 # Galaxy VMs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-19
 
-Galaxy has 12 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 2026-11-17. On 2026-11-11 seven VMs were running; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
+Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 2026-11-17 and VM 114 `docker-admin` was created on 2026-11-19. On 2026-11-11 seven VMs were running; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
 
 ## Recent changes
 
+- 2026-11-19: I created VM 114 `docker-admin` on Grey from the Ubuntu 26.04 cloud image with a NoCloud seed: 4 vCPU, a fixed 6 GiB, 100 GiB on `local-lvm`, Secure (VLAN 50) at `192.168.50.180`, `onboot=1`. It is a headless Docker host with the Linux host baseline, a `dkadi` `NOPASSWD` exception, Docker 29.10.0, node_exporter, cAdvisor and the Wazuh agent. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I destroyed VM 113 `e2b-01` with `qm destroy 113 --purge 1 --destroy-unreferenced-disks 1`, which removed `vm-113-disk-0` and `vm-113-disk-1` from Grey's `local-lvm`. Its detail block moved to [E2B 01 Archived Guest](../../../Archive/Operations/Inventory/Galaxy/E2B%2001%20Archived%20Guest%20-%202026-11-17.md). [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-17: VM 105 `ubuntu-dev` moved from Personal-A (VLAN 40, `192.168.40.179`) to Secure (VLAN 50, `192.168.50.179`). I added `net1` on VLAN 50, ran both addresses side by side while its dependants moved, then deleted `net0`; the guest now has one NIC, `ens19`. [ubuntu-dev Move to Secure](../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md).
 - 2026-11-11: I grew VM 113 `e2b-01`'s disk from 120 GiB to 300 GiB online, after E2B template builds filled its root filesystem; inside, `growpart`, `pvresize` and `lvextend -r` took `/` to 292 GB. `fstrim` then returned 142.9 GiB to Grey's thin pool. [Extra Templates and Disk Growth](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
@@ -45,6 +46,7 @@ Galaxy has 12 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 202
 | 102 | kali-pen | grey-server | stopped | Kali Linux 2026.2 | 6 | 8 GiB | 100G | Not captured | 192.168.40.1 | 40 | disabled |
 | 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 12 GiB | 330G | 192.168.50.179/24 | 192.168.50.1 | 50 | disabled |
 | 109 | splunk-siem | grey-server | running | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
+| 114 | docker-admin | grey-server | running | Ubuntu 26.04.1 LTS, no desktop | 4 | 6 GiB | 100G | 192.168.50.180/24 | 192.168.50.1 | 50 | disabled |
 | 112 | hermes-01 | red-server | stopped | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 60G | 192.168.80.22/24 | 192.168.80.1 | 80 | disabled |
 | 116 | app-01 | purple-server | stopped | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
 | 121 | edge-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB maximum / 2 GiB minimum | 30G | 192.168.30.10/24 | 192.168.30.1 | 30 | disabled |
@@ -522,6 +524,12 @@ I built this guest on 2026-11-04 to run [Hermes Agent](../../../Platforms/Hermes
 q35, OVMF with a 4 MiB EFI disk, `cpu: host`, 2 cores, 4096 MiB with ballooning off, `virtio-scsi-single`. Disks: `local-lvm:vm-112-disk-0` (EFI, 528K) and `vm-112-disk-1` (60 GiB, `discard`, `iothread`, `ssd`). `virtio` on `vmbr0`, VLAN 80, `firewall=1`. Static `192.168.80.22/24` in `/etc/network/interfaces`, gateway and resolver `192.168.80.1`. QEMU agent on, `onboot=1`, no installation media attached.
 
 On 2026-11-11 I moved it from Grey's `ssd-lvm1` to Red's `local-lvm` while it was stopped, and left it stopped. [Guest Moves to Green and Red](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md).
+
+### VM 114 - docker-admin
+
+I built this guest on 2026-11-19 as a headless Docker host on Secure, beside my admin devices. It is Ubuntu 26.04.1 LTS from `resolute-server-cloudimg-amd64.img` build 20261108, booted once with a NoCloud seed ISO that I deleted afterwards. It carries the Linux host baseline with `dkadi` on `NOPASSWD` sudo through `/etc/sudoers.d/90-dkadi`, Docker Engine 29.10.0 with Compose 5.8.0, node_exporter 1.9.0, cAdvisor 0.61.1 and Wazuh agent `023`. There is no desktop environment, no RustDesk and no Dockhand agent. ssh-mcp reaches it as profile `docker_admin`. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
+
+q35, OVMF with a 4 MiB EFI disk, `cpu: host`, 4 cores, 6144 MiB with ballooning off, `virtio-scsi-single`, `serial0: socket`, `vga: std`. Disks: `local-lvm:vm-114-disk-0` (EFI, 4M) and `vm-114-disk-1` (100 GiB, `discard`, `iothread`, `ssd`). `virtio` on `vmbr0`, VLAN 50, `firewall=1`, MAC `<REDACTED_DOCKER_ADMIN_MAC>`. Static `192.168.50.180/24` on `ens18` from cloud-init's netplan, gateway and resolver `192.168.50.1`, with a UniFi fixed-IP reservation. QEMU agent on, `onboot=1`, boot order `scsi0`, no installation media attached.
 
 ## Template Details
 

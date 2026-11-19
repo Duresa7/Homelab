@@ -1,0 +1,58 @@
+#cloud-config
+# First-boot seed for VM 114 docker-admin on grey-server (Ubuntu 26.04 cloud image).
+# Published copy: the two placeholders are filled only in the NoCloud seed ISO
+# built on the node at install time, and that ISO is deleted after first boot.
+#   __UBUNTU_DEV_KEY__    ai-agent@ubuntu-dev public key, the first approved key for
+#                         dkadi; ssh-key-automation adds the human keys afterwards
+#   __CONTROLLER_KEY__    ansible-control public key from ansible-01
+# Passwords are not set here. account-passwords.yml sets root and dkadi from the
+# credential item, and ai-agent-account.yml creates ai-agent.
+hostname: docker-admin
+manage_etc_hosts: true
+timezone: America/New_York
+locale: en_US.UTF-8
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: dkadi
+    shell: /bin/bash
+    groups: [sudo]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "__UBUNTU_DEV_KEY__"
+  - name: ansible
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - 'no-agent-forwarding,no-port-forwarding,no-X11-forwarding,no-pty __CONTROLLER_KEY__'
+write_files:
+  - path: /etc/sudoers.d/90-ansible
+    permissions: "0440"
+    content: |
+      ansible ALL=(ALL:ALL) NOPASSWD: ALL
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    permissions: "0644"
+    content: |
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+  - path: /etc/ssh/sshd_config.d/10-no-forwarding.conf
+    permissions: "0644"
+    content: |
+      AllowAgentForwarding no
+      X11Forwarding no
+package_update: true
+package_upgrade: true
+packages:
+  - qemu-guest-agent
+  - locales
+  - curl
+  - ca-certificates
+runcmd:
+  - [visudo, -cf, /etc/sudoers.d/90-ansible]
+  - [sshd, -t]
+  - [systemctl, restart, ssh]
+  - [systemctl, enable, --now, qemu-guest-agent]
+  # Baseline step 10: a clone or a re-attached seed must not re-apply this config.
+  - [touch, /etc/cloud/cloud-init.disabled]

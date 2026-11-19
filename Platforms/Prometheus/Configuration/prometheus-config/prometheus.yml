@@ -3,7 +3,7 @@
 #
 # Job naming: one job per exporter type, with the hostname carried in a `host`
 # label. The earlier layout used one job per host, which made `job` double as a
-# hostname. The current configuration has 17 node_exporter targets and six
+# hostname. The current configuration has 18 node_exporter targets and six
 # jobs overall. Changing it breaks graph continuity for series that existed
 # before the switch; with 15-day retention that discontinuity ages out.
 global:
@@ -48,9 +48,11 @@ scrape_configs:
         labels: {host: monitor-01, role: monitoring}
       - targets: ["192.168.50.179:9100"]
         labels: {host: ubuntu-dev, role: workstation}
+      - targets: ["192.168.50.180:9100"]
+        labels: {host: docker-admin, role: docker}
 
   # -------------------------------------------------------------- cadvisor
-  # Per-container CPU, memory and restart detection across all eight Docker
+  # Per-container CPU, memory and restart detection across all nine Docker
   # hosts.
   #
   # This job listed docker-main alone from 2026-07-25 to 2026-07-26. cAdvisor
@@ -83,6 +85,8 @@ scrape_configs:
         labels: {host: security-01, role: security}
       - targets: ["192.168.73.2:9101"]
         labels: {host: monitor-01, role: monitoring}
+      - targets: ["192.168.50.180:9101"]
+        labels: {host: docker-admin, role: docker}
 
   # --------------------------------------------------------------- proxmox
   # The PVE API exporter. This one job covers the whole cluster: every guest's

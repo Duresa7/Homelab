@@ -1,12 +1,13 @@
 # Galaxy Node Spec Sheet
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-11
+**Last updated:** 2026-11-19
 
 I run Galaxy as five nodes with 32 physical CPU cores, 40 hardware threads, 114.73 GiB of usable memory, five NVMe boot devices, two SATA SSDs, and four SATA HDDs. Blue's 465.76 GiB HDD is unused after passing its extended test. Green's 298.09 GiB HDD is blank but failed its extended test and must not receive data. Green's memory errors traced to its SK Hynix module on 2026-10-28; I removed it, and on 2026-11-09 I paired its Micron module with a second one. Blue moved into a ThinkCentre M920q on 2026-11-09, so four of the five nodes are M920q systems. The memory and storage-pool figures below are the 2026-09-24 readback through `pvesh`, except Blue's and Green's memory, read on 2026-11-09.
 
 ## Recent changes
 
+- 2026-11-19: Grey carries VM 114 `docker-admin` (4 vCPU, a fixed 6 GiB, 100 GiB on `local-lvm`). Afterwards `free -g` read 30 of 62 GiB in use with 31 GiB available, and `local-lvm` was 32.91% used with 558,427,876 KiB available. [docker-admin Provisioning](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I destroyed VM 113 `e2b-01`, freeing its 300 GiB and 4 MiB volumes on Grey's `local-lvm`, which `pvesm status` then read as 31.32% used (260,694,009 of 832,356,352 KiB). [E2B Retirement](../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-11: VM 113 `e2b-01` on Grey's `local-lvm` grew from 120 GiB to 300 GiB. After a guest `fstrim`, `local-lvm` was 67.91% used with 267,103,153 KiB available; thin volumes are provisioned at 830.01 GiB against the 793.80 GiB pool. [Extra Templates and Disk Growth](../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
 - 2026-11-11: Grey carries new VM 113 `e2b-01` (8 vCPU, a fixed 16 GiB, 120 GiB on `local-lvm`) for the E2B Embed trial. Afterwards `free -g` read 44 of 62 GiB in use with 18 GiB available, and `local-lvm` was 52.30% used with 397,033,979 KiB available. [e2b-01 Provisioning](../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md).
@@ -52,7 +53,7 @@ I verified the devices against all five nodes on 2026-08-04. The Used-by column 
 | blue-server | /dev/sda | HDD | WDC WD5000LPVX-08V0TT5 | 465.76 GiB | Unused; empty GPT, no filesystem or LVM; passed its extended SMART test |
 | green-server | /dev/nvme0n1 | NVMe | SAMSUNG MZVLB256HAHQ-000L7 | 238.47 GiB | Proxmox boot and `local-lvm`: VMs 200 and 301 |
 | green-server | /dev/sda | HDD | HITACHI HTS723232A7A364 | 298.09 GiB | Blank; extended test stopped with a read failure and two pending sectors; do not use |
-| grey-server | /dev/nvme0n1 | NVMe | CT1000P310SSD8 | 931.51 GiB | Proxmox boot and `local-lvm`: VMs 102, 105 and 113 and CT 110's rootfs |
+| grey-server | /dev/nvme0n1 | NVMe | CT1000P310SSD8 | 931.51 GiB | Proxmox boot and `local-lvm`: VMs 102, 105 and 114 and CT 110's rootfs |
 | grey-server | /dev/sda | SSD | CT2000BX500SSD1 | 1.82 TiB | `ssd-lvm1` LVM-thin: VMs 109, 302, 303 and 310 and templates 101, 300 and 9000 |
 | grey-server | /dev/sdb | HDD | TOSHIBA_DT01ACA200 | 1.82 TiB | `hddpool-1` ZFS: CT 110's `/data` |
 | purple-server | /dev/nvme0n1 | NVMe | THNSF5256GPUK TOSHIBA | 238.47 GiB | Proxmox boot and `local-lvm`: VMs 116, 121 and 401 |

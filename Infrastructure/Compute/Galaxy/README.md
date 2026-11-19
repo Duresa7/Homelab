@@ -1,7 +1,7 @@
 # Galaxy Proxmox Cluster
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-19
 
 Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and three templates on node-local storage, with no shared storage and no HA resources. This folder owns the bridges, the two-link Corosync setup, the storage references, the Datacenter firewall, and the cluster's change and troubleshooting records.
 
@@ -12,7 +12,7 @@ Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and t
 | Nodes | `grey-server`, `purple-server`, `blue-server`, `red-server`, `green-server` (192.168.70.10 to .14) |
 | Quorum | 5 of 5 votes, `config_version: 9` |
 | Corosync | `link0` on MGMT-A (VLAN 70), `link1` on Cluster-Net (VLAN 71, 192.168.71.0/24) |
-| Guests | 19 (13 running on 2026-11-11; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` stopped); `green-server` holds VMs 200 and 301 since 2026-11-11; `grey-server` gained VM 113 `e2b-01` the same day, and I destroyed it on 2026-11-17, leaving 18 ([E2B retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md)) |
+| Guests | 19 (13 running on 2026-11-11; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` stopped); `green-server` holds VMs 200 and 301 since 2026-11-11; `grey-server` gained VM 113 `e2b-01` the same day, and I destroyed it on 2026-11-17, leaving 18 ([E2B retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md)); VM 114 `docker-admin` joined Grey on 2026-11-19, making 19 ([docker-admin Provisioning](Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)) |
 | HA | `ha-manager config` empty |
 | `green-server` memory | 8 GB, one Micron module, since the failed SK Hynix came out on 2026-10-28 |
 

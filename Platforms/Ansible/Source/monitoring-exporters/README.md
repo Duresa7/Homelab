@@ -1,13 +1,13 @@
 # Monitoring Exporters
 
 **Created:** 2026-07-25  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-19
 
-I run three playbooks from `ansible-01` to keep Prometheus exporters installed across the fleet. `node-exporter.yml` puts `node_exporter` 1.9.0 on every running Linux guest that lacked it, `cadvisor.yml` manages cAdvisor on 8 Docker hosts, `textfile-collectors.yml` gives the six hosts on the upstream `node_exporter` binary the textfile collector and its update, reboot and drive scripts. All use the same `ansible` account except for `db-13-dev` and `grey-server`, the same key, and the same inventory style as `fleet-updates` next door. The Semaphore project is declared in `semaphore/task-templates.yml`; it exposes whole-scope and single-host templates for every playbook.
+I run three playbooks from `ansible-01` to keep Prometheus exporters installed across the fleet. `node-exporter.yml` puts `node_exporter` 1.9.0 on every running Linux guest that lacked it, `cadvisor.yml` manages cAdvisor on 9 Docker hosts, `textfile-collectors.yml` gives the six hosts on the upstream `node_exporter` binary the textfile collector and its update, reboot and drive scripts. All use the same `ansible` account except for `db-13-dev` and `grey-server`, the same key, and the same inventory style as `fleet-updates` next door. The Semaphore project is declared in `semaphore/task-templates.yml`; it exposes whole-scope and single-host templates for every playbook.
 
 ## Scope
 
-`node_exporter_targets` holds 9 hosts: docker-main, docker-network, docker-blue, media-01, alpha-prod-01, splunk-siem, ansible-01, monitor-01, and db-13-dev. `db-13-dev` is the decommissioned `debian-dev` (2026-08-14) and connects as `ai-agent`; every other remote target uses the dedicated `ansible` account.
+`node_exporter_targets` holds 10 hosts: docker-main, docker-network, docker-blue, media-01, alpha-prod-01, splunk-siem, ansible-01, monitor-01, db-13-dev, and docker-admin. `docker-admin` joined both target groups on 2026-11-19 ([docker-admin Provisioning](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). `db-13-dev` is the decommissioned `debian-dev` (2026-08-14) and connects as `ai-agent`; every other remote target uses the dedicated `ansible` account.
 
 Command allowlisting is not achievable for any Ansible-managed account, here or elsewhere. Escalation runs `sudo -u root /bin/sh -c '<token>; python3'` with the module fed on stdin, so a sudoers rule permissive enough for a play to succeed is equivalent to full root, and sudoers wildcards on command arguments are unsafe by design. The controls that actually constrain this account are the disabled pty and forwarding on its key and the empty group list. Its key lost its `from="192.168.40.36"` restriction on 2026-11-17, when I decided keys are not locked to source addresses. It deliberately excludes the hosts that already export. The four Proxmox nodes got theirs in the 2026-07-13 baseline cleanup, `edge-01` and `security-01` have had theirs longer, and `app-01` runs a hand-installed `node_exporter.service` binary already bound to 9100. Adding the Debian package there would collide with a working listener, so the playbook leaves it alone and Prometheus just scrapes it.
 
@@ -15,7 +15,7 @@ Command allowlisting is not achievable for any Ansible-managed account, here or 
 
 `textfile_collector_targets` holds the six hosts that run the upstream binary rather than Debian's package, because the package brings the collector with it and the binary does not: `grey-server` as root, `docker-main`, `app-01`, `edge-01`, `security-01` and `splunk-siem`.
 
-`cadvisor_targets` holds all eight Docker hosts: `docker-main`, `docker-network`, `docker-blue`, `media-01`, `alpha-prod-01`, `monitor-01`, `app-01` and `security-01`, which run containers but get their `node_exporter` elsewhere. `splunk-siem` is out because it runs Podman, and `ansible-01` because it runs no containers.
+`cadvisor_targets` holds all nine Docker hosts: `docker-main`, `docker-network`, `docker-blue`, `media-01`, `alpha-prod-01`, `monitor-01`, `docker-admin`, `app-01` and `security-01`. The last two run containers but get their `node_exporter` elsewhere. `splunk-siem` is out because it runs Podman, and `ansible-01` because it runs no containers.
 
 ## One exporter version, two install methods
 
@@ -97,6 +97,6 @@ Scraping the new host also needs a UniFi policy from the collector's zone to the
 
 ## Relationship to fleet-updates
 
-Separate projects on purpose. `fleet-updates` patches packages on 11 guests and updates 20 application Compose projects; this project manages node_exporter on 9 targets and cAdvisor on 8 Docker hosts. They share the `ansible` account and inventory style but not their target groups.
+Separate projects on purpose. `fleet-updates` patches packages on 11 guests and updates 20 application Compose projects; this project manages node_exporter on 10 targets and cAdvisor on 9 Docker hosts. They share the `ansible` account and inventory style but not their target groups.
 
 The cAdvisor compose project at `/opt/docker/cadvisor` is not in the `fleet-updates` compose inventory, so the monitoring-exporters playbook owns its updates. Its `:latest` tag follows the fleet's floating-image policy; re-running `cadvisor.yml` pulls the tag and reconciles all eight projects. The explicit move from v0.52.1 to v0.60.5 remains the historical fix for Docker's containerd snapshotter.

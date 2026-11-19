@@ -30,6 +30,7 @@ EXPECTED_OS_HOSTS = {
     "ansible-01",
     "monitor-01",
     "hermes-01",
+    "docker-admin",
 }
 EXPECTED_COMPOSE_PROJECTS = {
     "docker-main": {

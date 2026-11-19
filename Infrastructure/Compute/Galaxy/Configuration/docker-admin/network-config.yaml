@@ -1,0 +1,14 @@
+# NoCloud network-config for VM 114 docker-admin: Secure (VLAN 50), AlphaSec-Admin zone.
+# The interface is named, not matched by driver, so netplan's wait-online drop-in
+# does not wait on a nonexistent eth0 at every boot.
+version: 2
+ethernets:
+  ens18:
+    dhcp4: false
+    dhcp6: false
+    addresses: [192.168.50.180/24]
+    routes:
+      - to: default
+        via: 192.168.50.1
+    nameservers:
+      addresses: [192.168.50.1]

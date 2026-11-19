@@ -90,6 +90,18 @@ keyRef = "/keys/id_ed25519"
 role = "admin"
 group = "homelab"
 
+# Ubuntu 26.04 headless Docker admin host (VM 114 on grey-server), Secure VLAN 50.
+# dkadi holds NOPASSWD sudo there, so the profile carries no sudo password.
+[[profiles]]
+name = "docker_admin"
+host = "192.168.50.180"
+port = 22
+user = "dkadi"
+auth = "key"
+keyRef = "/keys/ssh-mcp-docker-blue"
+role = "admin"
+group = "homelab"
+
 # Debian 13 Docker host (CT 108 on blue-server)
 [[profiles]]
 name = "docker_blue"

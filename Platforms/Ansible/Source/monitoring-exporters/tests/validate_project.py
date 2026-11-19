@@ -42,6 +42,8 @@ EXPECTED_NODE_EXPORTER_HOSTS = {
     # It stays out of EXPECTED_CADVISOR_HOSTS: the containers there are
     # throwaway development builds, so per-container history is noise.
     "db-13-dev",
+    # Added 2026-11-19: the headless Docker admin host on Secure.
+    "docker-admin",
 }
 # All eight Docker hosts. The set was docker-main alone from 2026-07-25 to
 # 2026-07-26, while cAdvisor v0.52.1 could not register containers under the
@@ -56,6 +58,7 @@ EXPECTED_CADVISOR_HOSTS = {
     "app-01",
     "security-01",
     "monitor-01",
+    "docker-admin",
 }
 
 # The six hosts whose node_exporter is the upstream binary and so had no
@@ -105,6 +108,7 @@ EXPECTED_IPS = {
     "splunk-siem": "192.168.72.3",
     "ansible-01": "192.168.40.36",
     "monitor-01": "192.168.73.2",
+    "docker-admin": "192.168.50.180",
     "db-13-dev": "192.168.40.135",
     "grey-server": "192.168.70.10",
     "edge-01": "192.168.30.10",
