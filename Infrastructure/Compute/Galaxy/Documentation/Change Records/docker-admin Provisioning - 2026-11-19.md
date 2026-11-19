@@ -25,6 +25,8 @@ On Grey I downloaded the cloud image and `sha256sum -c` against the line in Ubun
 
 [build-docker-admin-seed.sh](../../Scripts/build-docker-admin-seed.sh) rendered [user-data.yaml](../../Configuration/docker-admin/user-data.yaml) with the `ai-agent@ubuntu-dev` key and the `ansible-control` key, wrote it with [network-config.yaml](../../Configuration/docker-admin/network-config.yaml) to `/root/docker-admin-seed` on Grey, and built `docker-admin-seed.iso` (volume label `CIDATA`). The seed creates `dkadi` in `sudo` with `ai-agent@ubuntu-dev` and a locked password, creates `ansible` with the controller key and `90-ansible`, writes `99-hardening.conf` and `10-no-forwarding.conf`, installs `qemu-guest-agent`, upgrades every package, and touches `/etc/cloud/cloud-init.disabled` as its last command.
 
+The script took the controller key from a copy in `/tmp` on `ansible-01` and checked only its comment, so anyone with a login there could have swapped in a different key before the copy was read. Afterwards I compared the key in `ansible`'s `authorized_keys` on `docker-admin` with `/home/ansible/.ssh/id_ed25519.pub` on `ansible-01`: the fingerprints match, and it is the file's only line. The script now requires the copy to be a regular file owned by `ansible`, and refuses to run unless its fingerprint matches `CONTROLLER_FP`, which I read from the real file before each run.
+
 ```sh
 qm create 114 --name docker-admin --machine q35 --bios ovmf \
   --efidisk0 local-lvm:1,efitype=4m,pre-enrolled-keys=0 --cpu host --sockets 1 --cores 4 --numa 0 \

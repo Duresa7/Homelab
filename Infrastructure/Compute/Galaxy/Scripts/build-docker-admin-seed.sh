@@ -10,8 +10,16 @@ NAME=docker-admin
 DIR="$(dirname "$0")/../Configuration/${NAME}"
 # The controller key: copy /home/ansible/.ssh/id_ed25519.pub to /tmp/ansible-control.pub
 # on ansible-01 as ansible first (its home is 0700), and delete that copy afterwards.
-CK=$(ssh -o BatchMode=yes dkadi@192.168.40.36 'cat /tmp/ansible-control.pub' | cut -d' ' -f1,2,3)
-[ "$(echo "$CK" | cut -d' ' -f3)" = ansible-control ] || { echo "controller key not found" >&2; exit 1; }
+# /tmp is world-writable, so the copy is trusted only if it is a regular file owned
+# by ansible AND its fingerprint matches CONTROLLER_FP, which I read from the real
+# file through ssh-mcp (`ssh-keygen -lf /home/ansible/.ssh/id_ed25519.pub`) before
+# running this. The fingerprint is passed in, not stored here.
+: "${CONTROLLER_FP:?set CONTROLLER_FP to the SHA256 fingerprint of ansible-01's controller key}"
+CK=$(ssh -o BatchMode=yes dkadi@192.168.40.36 \
+  'f=/tmp/ansible-control.pub; [ -f "$f" ] && [ ! -L "$f" ] && [ "$(stat -c %U "$f")" = ansible ] && cat "$f"' \
+  | cut -d' ' -f1,2,3) || { echo "controller key copy missing or not owned by ansible" >&2; exit 1; }
+[ "$(printf '%s\n' "$CK" | ssh-keygen -lf - | awk '{print $2}')" = "$CONTROLLER_FP" ] \
+  || { echo "controller key fingerprint does not match CONTROLLER_FP" >&2; exit 1; }
 UK=$(cut -d' ' -f1,2,3 ~/.ssh/id_ed25519.pub)
 python3 - "$DIR/user-data.yaml" "$UK" "$CK" <<'PY' > /tmp/${NAME}-user-data.$$
 import sys, yaml
