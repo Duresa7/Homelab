@@ -1,7 +1,7 @@
 # CLI Proxy API
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-18
 
 I run CLI Proxy API as a Docker Compose service on `docker-main`. It moved there from `ubuntu-dev` on 2026-08-19 after its earlier move from `debian-dev` on 2026-08-13. It is available to internal clients at `https://aiproxy.alphasecunited.com`; UniFi resolves that name to Nginx Proxy Manager, and NPM forwards the request to the service's main HTTP listener.
 
@@ -13,14 +13,14 @@ I run CLI Proxy API as a Docker Compose service on `docker-main`. It moved there
 | Compute | Galaxy LXC 110 `docker-main`; `192.168.40.35` on Personal-A |
 | Live Compose path | `/opt/docker/cli-proxy-api` |
 | Container | `cli-proxy-api` |
-| Image | `eceasy/cli-proxy-api:latest`; v8.0.69 (commit `f7ae8fe`, built 2026-11-12) since the 2026-11-12 update, read from the startup banner on 2026-11-13 |
+| Image | `eceasy/cli-proxy-api:latest`; v8.0.78 (commit `db7f177`) since the [2026-11-18 update](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md). Dockhand also applies image updates daily at 3:00 AM Eastern |
 | Restart policy | `unless-stopped` |
 | Main listener | HTTP on TCP 8317 |
 | Internal URL | `https://aiproxy.alphasecunited.com` |
 | Management page | `https://aiproxy.alphasecunited.com/management.html` |
 | Management panel | My build v1.27.4-homelab.1 from [Source/management-panel](Source/management-panel/README.md), deployed 2026-11-13; SHA-256 `9794fba3d3e26ee0172acdde7adb68a27a73a0014edea7aa8ba77037ec6c78d7` |
 | Direct fallback | `http://192.168.40.35:8317` |
-| Provider state | 11 files and one subdirectory under `auths/`; the service reported six clients from six auth entries on 2026-11-13 |
+| Provider state | 11 files and one subdirectory under `auths/` on 2026-11-13; the service reported six clients from six auth entries on 2026-11-18 |
 
 ## Request Path
 
@@ -47,6 +47,7 @@ Compose publishes TCP 8317 plus callback listeners 1455, 8085, 11451, 51121, and
 - [Platform backlog](Documentation/TODO.md)
 - [Management panel source](Source/management-panel/README.md)
 - [Management panel redesign](Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md)
+- [Image update 2026-11-18](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md)
 - [Internal HTTPS change record](Documentation/Change%20Records/Internal%20HTTPS%20-%202026-08-10.md)
 - [Relocation to docker-main](Documentation/Change%20Records/Relocation%20to%20docker-main%20-%202026-08-19.md)
 - [NPM proxy-host inventory](../Nginx%20Proxy%20Manager/Configuration/internal-proxy-hosts.md)
@@ -58,3 +59,5 @@ The [2026-09-13 image update](../../Operations/Maintenance/Container%20Image%20U
 The [2026-10-28 update](Documentation/Change%20Records/Image%20Update%20-%202026-10-28.md) moved v8.0.45 to v8.0.46 and passed local and internal HTTPS checks.
 
 On 2026-11-13 I replaced the stock v1.22.2 panel with my [v1.27.4-homelab.1 build](Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md). It defaults to a dark theme, loads quota on the dashboard and Auth Files pages without a click, and adds a Ctrl+K command palette. Signed in at the production URL, it loaded quota for all six credentials.
+
+The [2026-11-18 update](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md) moved v8.0.77, which Dockhand had applied at 3:00 AM that day, to v8.0.78. Local, internal HTTPS and authenticated checks passed, with 52 models listed.
