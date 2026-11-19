@@ -1,7 +1,7 @@
 # CLI Proxy API Operations Runbook
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-19
 
 ## Routine Check
 
@@ -63,17 +63,17 @@ I repeat the routine check and authenticated model check before treating an upda
 
 `management.html` is my own build from [Source/management-panel](../Source/management-panel/README.md), mounted read-only, so an image update never changes it. I build it on ubuntu-dev with the commands in that README and note the SHA-256 of `dist/index.html`.
 
-ubuntu-dev's SSH key is not authorized on docker-main, so docker-main pulls the build. **Since 2026-11-17 this pull is blocked:** `ubuntu-dev` is on Secure (`AlphaSec-Admin`), and Core hosts such as docker-main cannot open connections to it. Until this step is redesigned, add a temporary UniFi allow from `192.168.40.35` to `192.168.50.179` TCP 8765 for the copy and delete it afterwards. On ubuntu-dev, from the panel folder:
+Since 2026-11-19 ubuntu-dev's key reaches docker-main as root, so I push the build from ubuntu-dev. Core hosts cannot open connections to ubuntu-dev on Secure, so the older pull from a temporary HTTP server on ubuntu-dev no longer works. From the panel folder on ubuntu-dev:
 
 ```sh
-python3 -m http.server 8765 --bind 192.168.50.179 --directory dist
+ssh root@192.168.40.35 'mkdir -p /root/cpa-panel-stage'
+scp dist/index.html root@192.168.40.35:/root/cpa-panel-stage/management.html.new
 ```
 
 On docker-main, as root:
 
 ```sh
-mkdir -p /root/cpa-panel-stage && cd /root/cpa-panel-stage
-curl -sS -o management.html.new http://192.168.50.179:8765/index.html
+cd /root/cpa-panel-stage
 sha256sum management.html.new
 cd /opt/docker/cli-proxy-api
 cp -p management.html /root/cpa-panel-stage/management.html.previous
@@ -84,7 +84,7 @@ docker exec cli-proxy-api sha256sum /CLIProxyAPI/static/management.html
 curl -s https://aiproxy.alphasecunited.com/management.html | sha256sum
 ```
 
-I stop the HTTP server once the hash on docker-main matches. The file must be overwritten with `cp`, never replaced with `mv`. A single-file bind mount follows the inode, so after an `mv` the container keeps serving the old file. The two `stat` lines should show the same inode with the new size. The container's copy and the HTTPS response must both carry the build's hash, and the backend serves the new file without a restart. I then sign in at the management page and check that the dashboard quota panel loads by itself. Once that passes, I delete `/root/cpa-panel-stage`.
+The file must be overwritten with `cp`, never replaced with `mv`. A single-file bind mount follows the inode, so after an `mv` the container keeps serving the old file. The two `stat` lines should show the same inode with the new size. The container's copy and the HTTPS response must both carry the build's hash, and the backend serves the new file without a restart. I then sign in at the management page and check that the dashboard quota panel loads by itself. Once that passes, I delete `/root/cpa-panel-stage`.
 
 To go back to a stock panel, I use the same steps with an upstream release asset instead of my build, for example `https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/v1.27.4/management.html`.
 

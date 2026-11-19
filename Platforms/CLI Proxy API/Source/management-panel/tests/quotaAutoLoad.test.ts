@@ -56,6 +56,43 @@ describe('quota summary', () => {
     ]);
   });
 
+  test('devin daily and weekly windows show remaining percent, daily first', () => {
+    const rows = summarizeQuota(
+      'devin',
+      {
+        status: 'success',
+        windows: [
+          { id: 'weekly', label: 'Weekly limit', remainingPercent: 64, resetAtMs: 9, periodHours: 168 },
+          { id: 'daily', remainingPercent: 87.5, resetAtMs: 5, periodHours: 24 },
+        ],
+        observedAtMs: 1,
+        plan: null,
+        planStartMs: null,
+        planEndMs: null,
+      },
+      t
+    );
+    expect(rows.map((row) => [row.id, row.label, row.remainingPercent, row.resetAtMs])).toEqual([
+      ['daily', 'devin_quota.daily', 87.5, 5],
+      ['weekly', 'Weekly limit', 64, 9],
+    ]);
+  });
+
+  test('devin windows with no observation are dropped', () => {
+    const rows = summarizeQuota(
+      'devin',
+      {
+        status: 'success',
+        windows: [
+          { id: 'daily', remainingPercent: null, resetAtMs: null, periodHours: 24 },
+          { id: 'weekly', remainingPercent: 0, resetAtMs: null, periodHours: 168 },
+        ],
+      },
+      t
+    );
+    expect(rows.map((row) => row.id)).toEqual(['weekly']);
+  });
+
   test('antigravity buckets are remaining fractions, tightest first', () => {
     const rows = summarizeQuota(
       'antigravity',

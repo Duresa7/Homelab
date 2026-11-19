@@ -1,7 +1,7 @@
 # Management Panel Source
 
 **Created:** 2026-11-13  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-19
 
 This is my fork of [Cli-Proxy-API-Management-Center](https://github.com/router-for-me/Cli-Proxy-API-Management-Center), the web panel CLI Proxy API serves at `/management.html`. It starts from upstream tag v1.27.4 (commit `d06a110`) and carries upstream's MIT licence in [LICENSE](LICENSE). What I changed and how I deployed it is in the [2026-11-13 change record](../../Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md).
 
@@ -35,7 +35,7 @@ cd "Platforms/CLI Proxy API/Source/management-panel"
 bun install --frozen-lockfile
 bun run test
 bun run lint
-VERSION=v1.27.4-homelab.1 bun run build
+VERSION=v1.27.4-homelab.2 bun run build
 sha256sum dist/index.html
 ```
 

@@ -1,7 +1,7 @@
 # CLI Proxy API
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-11-18
+**Last updated:** 2026-11-19
 
 I run CLI Proxy API as a Docker Compose service on `docker-main`. It moved there from `ubuntu-dev` on 2026-08-19 after its earlier move from `debian-dev` on 2026-08-13. It is available to internal clients at `https://aiproxy.alphasecunited.com`; UniFi resolves that name to Nginx Proxy Manager, and NPM forwards the request to the service's main HTTP listener.
 
@@ -18,7 +18,7 @@ I run CLI Proxy API as a Docker Compose service on `docker-main`. It moved there
 | Main listener | HTTP on TCP 8317 |
 | Internal URL | `https://aiproxy.alphasecunited.com` |
 | Management page | `https://aiproxy.alphasecunited.com/management.html` |
-| Management panel | My build v1.27.4-homelab.1 from [Source/management-panel](Source/management-panel/README.md), deployed 2026-11-13; SHA-256 `9794fba3d3e26ee0172acdde7adb68a27a73a0014edea7aa8ba77037ec6c78d7` |
+| Management panel | My build v1.27.4-homelab.2 from [Source/management-panel](Source/management-panel/README.md), deployed 2026-11-19; SHA-256 `5104afcbaec78525afa00c5232f6ba8463e288a4201574e1cf23c44d144f8e5b` |
 | Direct fallback | `http://192.168.40.35:8317` |
 | Provider state | 11 files and one subdirectory under `auths/` on 2026-11-13; the service reported six clients from six auth entries on 2026-11-18 |
 
@@ -46,6 +46,7 @@ Compose publishes TCP 8317 plus callback listeners 1455, 8085, 11451, 51121, and
 - [Operations runbook](Documentation/Runbook.md)
 - [Platform backlog](Documentation/TODO.md)
 - [Management panel source](Source/management-panel/README.md)
+- [Devin dashboard quota](Documentation/Change%20Records/Devin%20Dashboard%20Quota%20-%202026-11-19.md)
 - [Management panel redesign](Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md)
 - [Image update 2026-11-18](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md)
 - [Internal HTTPS change record](Documentation/Change%20Records/Internal%20HTTPS%20-%202026-08-10.md)
@@ -61,3 +62,5 @@ The [2026-10-28 update](Documentation/Change%20Records/Image%20Update%20-%202026
 On 2026-11-13 I replaced the stock v1.22.2 panel with my [v1.27.4-homelab.1 build](Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md). It defaults to a dark theme, loads quota on the dashboard and Auth Files pages without a click, and adds a Ctrl+K command palette. Signed in at the production URL, it loaded quota for all six credentials.
 
 The [2026-11-18 update](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md) moved v8.0.77, which Dockhand had applied at 3:00 AM that day, to v8.0.78. Local, internal HTTPS and authenticated checks passed, with 52 models listed.
+
+On 2026-11-19 I deployed [v1.27.4-homelab.2](Documentation/Change%20Records/Devin%20Dashboard%20Quota%20-%202026-11-19.md), which shows Devin's daily and weekly limits on the dashboard instead of "No usage windows".

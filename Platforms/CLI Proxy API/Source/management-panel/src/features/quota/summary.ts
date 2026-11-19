@@ -4,7 +4,7 @@
  * The quota page renders each provider's full body; this only answers "how much
  * is left in each window, and when does it come back" so one row per credential
  * can show every provider the same way. Providers whose quota is not a set of
- * windows (xAI billing, Devin) return no rows and the view links to the full card.
+ * windows (xAI billing) return no rows and the view links to the full card.
  *
  * Pure and React-free. Labels go through the translate function passed in.
  */
@@ -13,6 +13,7 @@ import type {
   AntigravityQuotaState,
   ClaudeQuotaState,
   CodexQuotaState,
+  DevinQuotaState,
   KimiQuotaState,
   MetaQuotaState,
 } from '@/types';
@@ -99,6 +100,21 @@ export function summarizeQuota(
         resetAtMs: finiteOrNull(row.resetAtMs),
         periodHours: finiteOrNull(row.periodHours),
       }));
+      rows.sort(byPeriod);
+      break;
+    }
+    case 'devin': {
+      const windows = (state as DevinQuotaState).windows ?? [];
+      rows = windows
+        .filter((window) => window.remainingPercent !== null || window.resetAtMs !== null)
+        .map((window) => ({
+          id: window.id,
+          label: window.label ?? t(`devin_quota.${window.id}`),
+          remainingPercent:
+            window.remainingPercent === null ? null : clampPercent(window.remainingPercent),
+          resetAtMs: finiteOrNull(window.resetAtMs),
+          periodHours: finiteOrNull(window.periodHours),
+        }));
       rows.sort(byPeriod);
       break;
     }
