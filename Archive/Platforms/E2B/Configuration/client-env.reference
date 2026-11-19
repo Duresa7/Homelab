@@ -2,7 +2,7 @@
 # ~/.bashrc so non-interactive agent shells see it too:
 #   [ -r "$HOME/.config/e2b/env" ] && . "$HOME/.config/e2b/env"
 # Installed on ubuntu-dev on 2026-11-11 with @e2b/cli 2.23.0. Full setup:
-# https://github.com/Duresa7/tools-and-scripts/blob/main/ai-configs/skills/e2b-sandbox/SETUP.md
+# https://github.com/Duresa7/tools-and-scripts/blob/main/archive/ai-configs/skills/e2b-sandbox/SETUP.md
 export E2B_DOMAIN=e2b.alphasecunited.com
 # Header routing through one host. Without it the SDK and CLI send sandbox
 # traffic to <port>-<sandbox id>.e2b.alphasecunited.com, which UniFi local DNS

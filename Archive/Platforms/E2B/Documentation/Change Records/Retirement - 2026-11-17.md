@@ -1,7 +1,7 @@
 # Retirement
 
 **Created:** 2026-11-17  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-19
 
 **Status:** Complete  
 **Date:** 2026-11-17
@@ -21,9 +21,13 @@ I retired the E2B Embed trial eight days before its 2026-11-25 review and destro
 | Proxmox | Saved `/root/113.conf.bak-2026-11-17-destroyed` on `grey-server`, then `qm destroy 113 --purge 1 --destroy-unreferenced-disks 1`. Both logical volumes (`vm-113-disk-0`, 4 MiB; `vm-113-disk-1`, 300 GiB) were removed; no backup job, replication job or HA resource named 113. Grey's `local-lvm` then read 31.32% used. |
 | Records | Moved this platform folder and the [`e2b-01` provisioning record](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md) under `Archive/`, moved the VM's inventory block to [E2B 01 Archived Guest](../../../../Operations/Inventory/Galaxy/E2B%2001%20Archived%20Guest%20-%202026-11-17.md), and updated the living records that described E2B as current. |
 
-## Left in place
+## Left in place on 2026-11-17, and what became of it
 
-- The `e2b-sandbox` agent skill, in the separate `ai-configs` repository, still documents this deployment as its self-hosted target, and `ubuntu-dev`'s `~/.bashrc` sources `~/.config/e2b/env`, which points at the deleted names. Pending my decision.
-- The UniFi client record for `e2b-01` (MAC ending `64:2B`) and its fixed IP `192.168.80.30` go with the UniFi cleanup.
-- `FORBIDDEN_ADDRESSES` in the Prometheus target test still lists `192.168.80.30`; it is a guard, not a target, and stays.
-- The Galaxy diagram still draws `e2b-01`.
+- The `e2b-sandbox` agent skill: on 2026-11-19 I moved it in my `tools-and-scripts` repository from `ai-configs/skills/` to [`archive/ai-configs/skills/e2b-sandbox`](https://github.com/Duresa7/tools-and-scripts/tree/main/archive/ai-configs/skills/e2b-sandbox). I took it off the `ai-configs` skill list and deleted its two links in `~/.claude/skills` and `~/.agents/skills` on `ubuntu-dev`. The links in this folder now point at the archived copy.
+- `ubuntu-dev`'s `~/.config/e2b/env` and the `~/.bashrc` line that loaded it were already gone when I checked on 2026-11-19. I uninstalled `@e2b/cli` 2.23.0 with `npm uninstall -g`, and `e2b` is no longer on the path.
+- The UniFi client record for `e2b-01` and its fixed IP `192.168.80.30` were gone on 2026-11-19. A client search with offline clients included found nothing named `e2b`. The only client at that address is an offline `game-01` history entry, last seen 2026-09-12, with no fixed IP. `Allow NPM to e2b-01 E2B` is not among the controller's 67 policies, and no policy names `192.168.80.30`.
+- The `wazuh-agent-deployment` inventory on `ansible-01`, which the table above did not cover, still listed `e2b-01`. I deleted its three lines on 2026-11-19, and `ansible-inventory --graph` now shows 13 targets without it.
+- `FORBIDDEN_ADDRESSES` in the Prometheus target test still lists `192.168.80.30`. It is a guard, not a target, and stays.
+- The Galaxy diagram still draws `e2b-01`. That is on the diagram item in the root [TODO](../../../../../TODO.md).
+
+On 2026-11-19 nothing else named E2B: no VM 113, `-113-` volume, seed file, backup job, replication job or HA resource on `grey-server`. No `.bak` copies left on `grey-server`, `docker-blue` or `ansible-01`. No Wazuh agent or `client.keys` entry, and no ssh-mcp profile. No UniFi DNS record, and no record or tunnel hostname in Cloudflare.

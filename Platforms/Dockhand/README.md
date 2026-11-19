@@ -1,7 +1,7 @@
 # Dockhand
 
 **Created:** 2026-09-15  
-**Last updated:** 2026-10-31
+**Last updated:** 2026-11-19
 
 I run Dockhand on `docker-main` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16.
 
@@ -48,6 +48,8 @@ The imported files are the source for future Dockhand stack edits. Deploying a p
 ## Homelab Dashboard retirement
 
 I removed the stopped `homelab-dashboard-aio` stack and its imported definition through the authenticated stack API on 2026-09-26, then removed its deployment directory, data, images and unused network. [Retirement](../../Archive/Platforms/Homelab%20Dashboard/Documentation/Change%20Records/Retirement%20-%202026-09-26.md).
+
+On 2026-11-19 I removed the leftover `netbird` stack from `docker-network`, environment 3, through the stack API with files removed. NetBird itself came off the host on 2026-11-12, and the delete preview listed no named volumes. [NetBird retirement follow-up](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md#follow-up---2026-11-19).
 
 ## Executor 2 and ssh-mcp on docker-blue
 

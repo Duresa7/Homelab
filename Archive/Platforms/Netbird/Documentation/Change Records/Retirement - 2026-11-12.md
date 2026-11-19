@@ -1,7 +1,7 @@
 # Retirement
 
 **Created:** 2026-11-12  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-19
 
 **Status:** Complete  
 **Date:** 2026-11-12
@@ -32,6 +32,17 @@ Done between 10:55 PM and 11:15 PM Eastern.
 - The UniFi DNS list and the NPM host list above are the readbacks for those two removals.
 
 No transcript is retained; the table records what each step returned. I created no snapshot and no backup, and I copied no configuration file off a host before editing it. The staging scripts I used for the NPM API call are deleted.
+
+## Follow-up - 2026-11-19
+
+A sweep for anything still naming NetBird found two leftovers this record missed, and I removed both.
+
+| Owner | Change and observed result |
+|---|---|
+| Dockhand | The imported `netbird` stack was still registered on `docker-network`, environment 3. Its delete preview listed no named volumes and the stack directory `/opt/docker/dockhand/stacks/imported/docker_network/netbird`. I deleted it through the authenticated stack API with files removed, which returned `success: true`. Environment 3 now lists `cadvisor`, `hawser` and `nginx-proxy-manager`, `stack_sources` holds no `netbird` row, and the directory is gone. The three containers on `docker-network` stayed up and healthy. The import manifest beside those folders still names `netbird`, as it still names `wud` and `portainer-edge-agent`; it is the 2026-09-15 import index and Dockhand does not read it to list stacks. |
+| Ansible | The 2026-11-12 edit reached the repository but not `ansible-01`, whose `fleet-updates` inventory still listed the `netbird` project for `docker-network`. I deleted that line and the matching validator entry, and set the expected project count to 21. Both files now match the repository by MD5, and the validator returned `Validation passed: 13 OS-update hosts, 6 compose hosts, 21 projects.` I also changed the `cadvisor.yml` comment that said NetBird uses port 8081 to the past tense, in the repository and on `ansible-01`. |
+
+Nothing else names NetBird. On `docker-network`: no package, binary, `wt0` interface, UDP 3478 listener, container, image, volume or `/etc/netbird` or `/var/lib/netbird` directory. No NPM generated config or certificate renewal file. No UniFi DNS record, and none of the 67 firewall policies. No DNS record in any of the five Cloudflare zones and no tunnel hostname. No live Prometheus or Grafana file on `monitor-01`.
 
 ## Open items
 

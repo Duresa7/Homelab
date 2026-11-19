@@ -109,7 +109,7 @@ The smoke test then passed: `smoke: ok sandbox=inwid92403ukcldaw422n port 8080 r
 
 ## 7. Skill
 
-The [e2b-sandbox skill](https://github.com/Duresa7/tools-and-scripts/tree/main/ai-configs/skills/e2b-sandbox) now puts Python packages in a virtual environment, covers the Deno kernel's `node:` and `npm:` imports, starts its SDK template example from `ubuntu:26.04`, and lists `externally-managed-environment`, `apt-key: command not found` and the doubled step memory among build failures (`tools-and-scripts` commit `a4ba2be`).
+The [e2b-sandbox skill](https://github.com/Duresa7/tools-and-scripts/tree/main/archive/ai-configs/skills/e2b-sandbox) now puts Python packages in a virtual environment, covers the Deno kernel's `node:` and `npm:` imports, starts its SDK template example from `ubuntu:26.04`, and lists `externally-managed-environment`, `apt-key: command not found` and the doubled step memory among build failures (`tools-and-scripts` commit `a4ba2be`).
 
 ## Left open
 

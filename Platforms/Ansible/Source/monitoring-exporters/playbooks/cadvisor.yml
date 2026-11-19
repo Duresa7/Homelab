@@ -29,8 +29,8 @@
     # newest is v0.55.1 and only v0.60.5 or newer handles the containerd
     # snapshotter used by this fleet.
     cadvisor_image: "ghcr.io/google/cadvisor:latest"
-    # coolify-proxy uses 8080 on app-01, and the NetBird server uses 8081 on
-    # docker-network. 9101 is free on all nine hosts and sits next to
+    # coolify-proxy uses 8080 on app-01, and NetBird used 8081 on
+    # docker-network until 2026-11-12. 9101 is free on all nine hosts and sits next to
     # node_exporter's 9100, so the fleet publishes cAdvisor there.
     cadvisor_host_port: 9101
     cadvisor_project_dir: /opt/docker/cadvisor

@@ -1,7 +1,7 @@
 # Homelab TODO
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-19
 
 This file is my central backlog and index. It holds active priorities plus links to system backlogs; implementation steps stay in the owning system's TODO. I keep closed work in [Completed Work](COMPLETED.md).
 
@@ -9,7 +9,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [ ] **Decide the Tailscale design, then clean up SSH.** Before installing anything: subnet router placement and SNAT, Tailnet Lock, and how Wazuh will see Tailscale SSH logins. Independent of Tailscale: the three unrestricted keys in `ansible`'s file on `ansible-01`, `ubuntu-dev`'s `dkadi` account and leftover `99-hardening.conf.bak-2026-10-20`, unused root keys on `docker-blue` and `edge-01`, agent forwarding, and the three disabled WireGuard servers. [Network and SSH Access Audit](Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md).
 
-- [ ] **Redraw the diagrams without NetBird.** The overview, Galaxy, lab map, NPM and UniFi diagrams still draw NetBird on `docker-network`. [Retirement record](Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md).
+- [ ] **Redraw the diagrams without NetBird and E2B.** The overview, Galaxy, lab map, NPM and UniFi diagrams still draw NetBird on `docker-network`, and the Galaxy diagram still draws `e2b-01`. The standalone `netbird.svg` and its generator spec and logo can go to `Archive/` in the same pass. [NetBird retirement](Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md), [E2B retirement](Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 
 - [ ] **Let the Docker hosts pull the private Forgejo images.** `alert-bot`, `wazuh-mcp-server`, `unifi-network-mcp` and `teamspeak-monitor` return `unauthorized`, so no update check covers them. [Container image updates](Operations/Maintenance/Container%20Image%20Updates%20-%202026-11-12.md).
 
