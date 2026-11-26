@@ -50,6 +50,10 @@ scrape_configs:
         labels: {host: ubuntu-dev, role: workstation}
       - targets: ["192.168.50.180:9100"]
         labels: {host: docker-admin, role: docker}
+      - targets: ["192.168.85.3:9100"]
+        labels: {host: ts-router-01, role: network}
+      - targets: ["192.168.85.4:9100"]
+        labels: {host: ts-router-02, role: network}
 
   # -------------------------------------------------------------- cadvisor
   # Per-container CPU, memory and restart detection across all nine Docker

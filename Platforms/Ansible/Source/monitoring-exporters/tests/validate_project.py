@@ -44,6 +44,10 @@ EXPECTED_NODE_EXPORTER_HOSTS = {
     "db-13-dev",
     # Added 2026-11-19: the headless Docker admin host on Secure.
     "docker-admin",
+    # Added 2026-11-26: the two Tailscale subnet routers. No Docker, so they
+    # stay out of EXPECTED_CADVISOR_HOSTS.
+    "ts-router-01",
+    "ts-router-02",
 }
 # All eight Docker hosts. The set was docker-main alone from 2026-07-25 to
 # 2026-07-26, while cAdvisor v0.52.1 could not register containers under the

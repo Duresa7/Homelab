@@ -1,11 +1,11 @@
 # Prometheus
 
 **Created:** 2026-07-13  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-26
 
-I run Prometheus and Grafana in Docker on CT 104 `monitor-01` at `192.168.73.2`. On 2026-11-19 I added `docker-admin` at `192.168.50.180` to the `node` and `cadvisor` jobs; the target API then read 49 of 51 targets up, the two down being `app-01`, which is off ([docker-admin Provisioning](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). On 2026-10-05 Prometheus 3.15.0 reported 50 targets, all up, across six jobs: `node` 17, `cadvisor` 8, `blackbox` 22, `proxmox` 1, `nut` 1 and `prometheus` 1. Grafana 13.2.3 holds the 25 alert rules as file provisioning; Prometheus itself holds no rules, and there is no Alertmanager. Grafana routes every alert to the [Discord Alert Bot](../Discord%20Alert%20Bot/README.md) on the same host. On 2026-11-12 I removed the NetBird probe when I [retired NetBird](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md), and Prometheus reported 49 active targets.
+I run Prometheus and Grafana in Docker on CT 104 `monitor-01` at `192.168.73.2`. On 2026-11-26 I added the Tailscale subnet routers `ts-router-01` (`192.168.85.3`) and `ts-router-02` (`192.168.85.4`) to the `node` job; both read `up`, and the target API showed 52 of 54 targets up, the two down being `app-01` ([Full Rollout and Subnet Routers](../Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md#11-node_exporter-and-wazuh)). On 2026-11-19 I added `docker-admin` at `192.168.50.180` to the `node` and `cadvisor` jobs; the target API then read 49 of 51 targets up, the two down being `app-01`, which is off ([docker-admin Provisioning](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). On 2026-10-05 Prometheus 3.15.0 reported 50 targets, all up, across six jobs: `node` 17, `cadvisor` 8, `blackbox` 22, `proxmox` 1, `nut` 1 and `prometheus` 1. Grafana 13.2.3 holds the 25 alert rules as file provisioning; Prometheus itself holds no rules, and there is no Alertmanager. Grafana routes every alert to the [Discord Alert Bot](../Discord%20Alert%20Bot/README.md) on the same host. On 2026-11-12 I removed the NetBird probe when I [retired NetBird](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md), and Prometheus reported 49 active targets.
 
-The 50 targets are `node_exporter` on 17 Linux hosts, cAdvisor on all 8 Docker hosts, the Proxmox API exporter, `blackbox_exporter` probes of 21 internal service names plus the Discord alert bot's health endpoint, UPS-02 over NUT, and Prometheus itself. TeamSpeak voice reachability arrives as node_exporter textfile metrics from `alpha-prod-01` rather than a scrape target, so those four public and local UDP checks add series without changing the target count: see [TeamSpeak Reachability Monitoring - 2026-07-28](../Teamspeak%20Hosting/Documentation/Change%20Records/TeamSpeak%20Reachability%20Monitoring%20-%202026-07-28.md).
+The 54 targets are `node_exporter` on 20 Linux hosts, cAdvisor on all 9 Docker hosts, the Proxmox API exporter, `blackbox_exporter` probes of 21 internal service names plus the Discord alert bot's health endpoint, UPS-02 over NUT, and Prometheus itself. TeamSpeak voice reachability arrives as node_exporter textfile metrics from `alpha-prod-01` rather than a scrape target, so those four public and local UDP checks add series without changing the target count: see [TeamSpeak Reachability Monitoring - 2026-07-28](../Teamspeak%20Hosting/Documentation/Change%20Records/TeamSpeak%20Reachability%20Monitoring%20-%202026-07-28.md).
 
 The [Galaxy Green baseline and monitoring record](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Green%20Baseline%20and%20Monitoring%20-%202026-07-31.md) contains the 2026-07-31 rollout, rollback checks, and live 49-target validation. I use `AG-Proxmox-Nodes` as the destination Network List for `Allow Monitor to Proxmox monitoring`; that dated record explains the membership expansion under its former name.
 
@@ -33,7 +33,7 @@ The [Galaxy Green baseline and monitoring record](../../Infrastructure/Compute/G
 | Live host configuration | `/home/dkadi/monitoring/` on `monitor-01` |
 | Versioned configuration | [Configuration/](Configuration/) |
 | Versions (2026-10-05 on `monitor-01`) | Prometheus 3.15.0, Grafana 13.2.3, PeaNUT 6.0.0, blackbox_exporter 0.28.0, pve-exporter 3.10.1, cAdvisor 0.60.6, node_exporter 1.9.0; all registry-backed monitoring images except the local alert bot follow `:latest` |
-| Fleet exporter versions | node_exporter 1.9.0 on 16 of the 17 hosts, with `ubuntu-dev` on 1.10.2; docker-main now serves 1.9.0 after the [duplicate-exporter repair](Documentation/Troubleshooting/Duplicate%20Exporters%20Contended%20for%20Port%209100%20-%202026-10-07.md), verified 2026-10-07; cAdvisor 0.60.6 on all eight Docker hosts (2026-10-05) |
+| Fleet exporter versions | node_exporter 1.9.0 on 19 of the 20 hosts, with `ubuntu-dev` on 1.10.2; on 2026-11-26 the 18 reachable 1.9.0 hosts reported it, `app-01` being off; docker-main now serves 1.9.0 after the [duplicate-exporter repair](Documentation/Troubleshooting/Duplicate%20Exporters%20Contended%20for%20Port%209100%20-%202026-10-07.md), verified 2026-10-07; cAdvisor 0.60.6 on all eight Docker hosts (2026-10-05) |
 | Retention | 15 days |
 | Scrape intervals | 15s default; 30s for cAdvisor and NUT, 60s for blackbox probes |
 
@@ -68,11 +68,11 @@ cAdvisor follows `ghcr.io/google/cadvisor:latest`: v0.60.6 on all eight hosts si
 
 Until 2026-07-25 the datasource and both imported dashboards existed only inside the `grafana_data` Docker volume. Removing that volume would have destroyed all of it with nothing in git to rebuild from.
 
-`Configuration/grafana/` now holds the datasource definition, the dashboard providers, all 27 dashboards, and 25 Grafana-managed alert rules, mounted read-only into the container. `allowUiUpdates` is off, so the repository stays authoritative.
+`Configuration/grafana/` now holds the datasource definition, the dashboard providers, all 30 dashboards, and 25 Grafana-managed alert rules, mounted read-only into the container. `allowUiUpdates` is off, so the repository stays authoritative.
 
 The 25 rules sit in six groups. Availability, Capacity, Network and Power and hardware cover host, exporter, service, Proxmox node and named guest availability, container restart loops, filesystem, Proxmox storage, memory, CPU, load and disk capacity, service latency, TLS certificate expiry, the GitHub webhook range sync on edge-01, UPS state and hardware temperature. Storage health reads the SMART and NVMe textfiles on the five nodes. Updates carries three notify-only rules for pending security updates, other OS updates and a required reboot, fed by the node_exporter textfile collectors on all 17 hosts. Only those three Updates rules carry a `class` label, `class: updates`; the other 22 carry no `class` label at all, and the Discord alert bot supplies `infrastructure` as the fallback when the label is absent. Grafana holds all 25 as file-provisioned rules with no evaluation error in the folder `AlphaSec United Alerts`, renamed from `Homelab Alerts` on 2026-09-03; the bot prints the folder name in each message footer. Since 2026-09-02 the root notification policy routes every alert to the contact point `discord-bot`, a webhook into the [Discord Alert Bot](../Discord%20Alert%20Bot/README.md) on the same Compose network, which posts to `#bots` as the Anubis AS bot user and colours the message by class; a child route groups the Updates class by rule name and repeats once a year, so an update is announced once and resolved once. The records are [Grafana Alert Rules - 2026-09-01](Documentation/Change%20Records/Grafana%20Alert%20Rules%20-%202026-09-01.md), [Guest, CPU and Load Alert Rules - 2026-09-02](Documentation/Change%20Records/Guest%20CPU%20and%20Load%20Alert%20Rules%20-%202026-09-02.md) [Certificate, Drive Health and Update Alert Rules - 2026-09-02](Documentation/Change%20Records/Certificate,%20Drive%20Health%20and%20Update%20Alert%20Rules%20-%202026-09-02.md) and, for the webhook range rule, [GitHub Webhook Range Sync on edge-01 - 2026-10-15](../../Infrastructure/Network/Cloudflare/Documentation/Change%20Records/GitHub%20Webhook%20Range%20Sync%20on%20edge-01%20-%202026-10-15.md).
 
-Since 2026-08-27 there are two providers, because seventeen node dashboards in the same folder as the overview would bury it, and because the header dropdowns filter by tag. Their paths must not nest: Grafana's file provider walks its path recursively, so a provider pointing at the parent would claim the node dashboards too and the two would fight over the same files on every scan.
+Since 2026-08-27 there are two providers, because twenty node dashboards in the same folder as the overview would bury it, and because the header dropdowns filter by tag. Their paths must not nest: Grafana's file provider walks its path recursively, so a provider pointing at the parent would claim the node dashboards too and the two would fight over the same files on every scan.
 
 The dashboards carry `"editable": true`, which is not a contradiction with `allowUiUpdates: false`. Provisioning still refuses to persist a browser edit; leaving the flag on keeps panel-edit and Explore reachable so a query can be read without hunting for it in git. To iterate, change the generator and re-run it. A hand edit to a file under `dashboards/` is overwritten by the next build.
 
@@ -80,7 +80,7 @@ The datasource file pins `name: prometheus` and `uid: bfgnkdi47u5tsa` on purpose
 
 ## Dashboards
 
-27 dashboards in two Grafana folders, all generated from [Tools/](Tools/README.md) and committed here.
+30 dashboards in two Grafana folders, all generated from [Tools/](Tools/README.md) and committed here. On 2026-11-26 I added node dashboards for `docker-admin`, `ts-router-01` and `ts-router-02`; Grafana's store then held 30 dashboards, and the query assertion found nothing empty on the three new boards.
 
 | Folder | Dashboard | UID | Purpose |
 |---|---|---|---|
@@ -97,20 +97,20 @@ The datasource file pins `name: prometheus` and `uid: bfgnkdi47u5tsa` on purpose
 | Nodes | one per host | `node-<host>` | Status, CPU, memory, filesystems, disk, network, then whatever else that host has |
 
 Every header carries two dashboard-link dropdowns filtered by tag: **Homelab** lists the ten and **Nodes** the
-seventeen, and both keep the current time range. The fleet table, the guest table, the filesystem and drive
+twenty, and both keep the current time range. The fleet table, the guest table, the filesystem and drive
 tables and the scrape target list link their host column to that host's dashboard, so each of those is a route
 into a node board. A host column is not a link everywhere; several tables, among them the failing-check table
 on the overview, print the name on its own.
 
 ### One dashboard per host
 
-Seventeen of the 27 are per-host. Each is a real dashboard with its own UID and its own entry in the folder,
+Twenty of the 30 are per-host. Each is a real dashboard with its own UID and its own entry in the folder,
 not a `$host` filter on a shared one, because a host is a thing you open rather than a variable you set, and
 because a filter can only show what is true of every host. A per-host board can show `grey-server`'s ZFS pool
 and its UPS, `media-01`'s containers and `blue-server`'s NVMe, and omit each of those sections from the hosts
 that lack the capability.
 
-They are generated rather than written for the obvious reason: seventeen hand-kept copies of one layout
+They are generated rather than written for the obvious reason: twenty hand-kept copies of one layout
 diverge the first time one is edited. The layout lives once in `Tools/build_dashboards.py` and the capability
 flags in `Tools/inventory.py` decide which sections each host grows.
 

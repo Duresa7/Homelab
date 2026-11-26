@@ -1,7 +1,7 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-26
 
 This inventory maps the workloads on Galaxy's 19 guests: 13 VMs and six LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
@@ -9,6 +9,8 @@ I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%2
 
 ## Recent changes
 
+- 2026-11-26: Tailscale 1.104.7 with Tailscale SSH now runs on all five nodes and on `docker-main`, `docker-blue`, `media-01`, `ansible-01`, `monitor-01`, `docker-network`, `alpha-prod-01`, `security-01` and `splunk-siem`, plus the two new subnet routers `ts-router-01` and `ts-router-02`. Immich on `docker-main` was down or without its GPU for about six minutes during the change. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
+- 2026-11-26: Tailscale 1.104.7 runs on `docker-admin` and `grey-server` as `tag:server` and on `ubuntu-dev` as `tag:dev`, each with Tailscale SSH on its 100.x address; OpenSSH is unchanged. [Test Phase Rollout](../../../Platforms/Tailscale/Documentation/Change%20Records/Test%20Phase%20Rollout%20-%202026-11-26.md).
 - 2026-11-19: New VM 114 `docker-admin` on `grey-server` is a headless Docker host on Secure with no workload yet: Docker 29.10.0, node_exporter and cAdvisor scraped by Prometheus, and Wazuh agent `023`. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I retired E2B and destroyed `e2b-01`. [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-13: I replaced CLI Proxy API's stock management panel with my own build, v1.27.4-homelab.1, which loads quota on the dashboard by itself. [Management Panel Redesign](../../../Platforms/CLI%20Proxy%20API/Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md).
@@ -76,9 +78,9 @@ All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upg
 | HQ-MGT01 | VM 303 | grey-server | Windows management and hybrid identity (`192.168.65.12`, VLAN 65) | [Windows Admin Center](../../../Platforms/Windows%20Admin%20Center/README.md) 2.7.21.5, HTTPS 443<br>Azure Connected Machine agent 1.67.03504.3207, Connected<br>Entra provisioning agent service running<br>OpenSSH |
 | HQ-WS001 | VM 310 | grey-server | Windows 11 test workstation (`192.168.65.20`, VLAN 65); stopped on 2026-09-24 | Windows 11 Pro 25H2<br>Windows LAPS and the Tier 2 local-administrator policy<br>OpenSSH since 2026-09-19 |
 | kali-pen | VM 102 | grey-server | Penetration-testing VM on VLAN 40; stopped on 2026-09-24 | Kali Linux 2026.2 installer build |
-| docker-admin | VM 114 | grey-server | Headless Docker admin host (`192.168.50.180`, Secure VLAN 50); no workload yet | Ubuntu 26.04.1 LTS, no desktop<br>Docker 29.10.0, Compose 5.8.0, Buildx 0.39.0, containerd 2.4.2<br>Wazuh agent 4.14.10 (`023`)<br>node_exporter 1.9.0 on 9100<br>cAdvisor 0.61.1 on 9101 |
+| docker-admin | VM 114 | grey-server | Headless Docker admin host (`192.168.50.180`, Secure VLAN 50); no workload yet | Ubuntu 26.04.1 LTS, no desktop<br>Docker 29.10.0, Compose 5.8.0, Buildx 0.39.0, containerd 2.4.2<br>Wazuh agent 4.14.10 (`023`)<br>node_exporter 1.9.0 on 9100<br>cAdvisor 0.61.1 on 9101<br>Tailscale 1.104.7 (`tag:server`, Tailscale SSH) |
 | hermes-01 | VM 112 | red-server | Hermes Agent personal assistant (`192.168.80.22`, VLAN 80), Discord bot Horus AS | Debian 13<br>Hermes Agent v0.22.7, stable channel, user units `hermes-gateway.service` and `hermes-dashboard.service` with linger<br>Dashboard on TCP 9119, password login<br>Executor MCP through the `SSH` connection, approvals off<br>Anthropic API, `claude-sonnet-5-5`<br>No monitoring or Wazuh agent |
-| ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md) |
+| ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md)<br>Tailscale 1.104.7 (`tag:dev`, Tailscale SSH, MagicDNS) |
 | ansible-01 | LXC 100 | blue-server | Automation and node provisioning | Ansible 14.2.0 / ansible-core 2.21.2<br>Semaphore 2.19.12<br>Galaxy PXE<br>tftpd-hpa 5.2+20240610-3<br>Wazuh agent 4.14.8 |
 | docker-main | LXC 110 | grey-server | Docker apps | Sure 0.7.5-hotfix.1<br>Immich 3.2.4<br>BookOrbit 3.2.0<br>Forgejo 16.0.5<br>Dockhand 1.0.51<br>CLI Proxy API 8.0.69<br>Ollama 0.35.1 / Qwen 3.5 2B<br>Open WebUI 0.11.4<br>App Portal 0.6.0<br>Internal documentation site, stopped since 2026-09-22<br>Wazuh agent 4.14.8 |
 | monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.15.0<br>Grafana 13.2.3<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |

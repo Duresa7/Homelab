@@ -1,13 +1,13 @@
 # Monitoring Exporters
 
 **Created:** 2026-07-25  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-26
 
 I run three playbooks from `ansible-01` to keep Prometheus exporters installed across the fleet. `node-exporter.yml` puts `node_exporter` 1.9.0 on every running Linux guest that lacked it, `cadvisor.yml` manages cAdvisor on 9 Docker hosts, `textfile-collectors.yml` gives the six hosts on the upstream `node_exporter` binary the textfile collector and its update, reboot and drive scripts. All use the same `ansible` account except for `db-13-dev` and `grey-server`, the same key, and the same inventory style as `fleet-updates` next door. The Semaphore project is declared in `semaphore/task-templates.yml`; it exposes whole-scope and single-host templates for every playbook.
 
 ## Scope
 
-`node_exporter_targets` holds 10 hosts: docker-main, docker-network, docker-blue, media-01, alpha-prod-01, splunk-siem, ansible-01, monitor-01, db-13-dev, and docker-admin. `docker-admin` joined both target groups on 2026-11-19 ([docker-admin Provisioning](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). `db-13-dev` is the decommissioned `debian-dev` (2026-08-14) and connects as `ai-agent`; every other remote target uses the dedicated `ansible` account.
+`node_exporter_targets` holds 12 hosts: docker-main, docker-network, docker-blue, media-01, alpha-prod-01, splunk-siem, ansible-01, monitor-01, db-13-dev, docker-admin, ts-router-01 and ts-router-02. The two Tailscale subnet routers joined on 2026-11-26 and are not cAdvisor targets, since they run no Docker ([Full Rollout and Subnet Routers](../../../Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md#11-node_exporter-and-wazuh)). `docker-admin` joined both target groups on 2026-11-19 ([docker-admin Provisioning](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). `db-13-dev` is the decommissioned `debian-dev` (2026-08-14) and connects as `ai-agent`; every other remote target uses the dedicated `ansible` account.
 
 Command allowlisting is not achievable for any Ansible-managed account, here or elsewhere. Escalation runs `sudo -u root /bin/sh -c '<token>; python3'` with the module fed on stdin, so a sudoers rule permissive enough for a play to succeed is equivalent to full root, and sudoers wildcards on command arguments are unsafe by design. The controls that actually constrain this account are the disabled pty and forwarding on its key and the empty group list. Its key lost its `from="192.168.40.36"` restriction on 2026-11-17, when I decided keys are not locked to source addresses. It deliberately excludes the hosts that already export. The four Proxmox nodes got theirs in the 2026-07-13 baseline cleanup, `edge-01` and `security-01` have had theirs longer, and `app-01` runs a hand-installed `node_exporter.service` binary already bound to 9100. Adding the Debian package there would collide with a working listener, so the playbook leaves it alone and Prometheus just scrapes it.
 

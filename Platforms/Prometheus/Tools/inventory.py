@@ -38,6 +38,8 @@ NODES = [
          pve="purple-server", vmid="qemu/401", docker=True,  apt=True, teamspeak=True),
     dict(host="ubuntu-dev",     role="workstation", ip="192.168.50.179", kind="qemu",
          pve="grey-server",  vmid="qemu/105", docker=False, apt=True),
+    dict(host="docker-admin",   role="docker",     ip="192.168.50.180", kind="qemu",
+         pve="grey-server",  vmid="qemu/114", docker=True,  apt=False),
 
     dict(host="ansible-01",     role="automation", ip="192.168.40.36", kind="lxc",
          pve="blue-server",  vmid="lxc/100",  docker=False, apt=True),
@@ -51,6 +53,10 @@ NODES = [
          pve="red-server",   vmid="lxc/842",  docker=True,  apt=True),
     dict(host="monitor-01",     role="monitoring", ip="192.168.73.2",  kind="lxc",
          pve="blue-server",  vmid="lxc/104",  docker=True,  apt=True, prometheus=True),
+    dict(host="ts-router-01",   role="network",    ip="192.168.85.3",  kind="lxc",
+         pve="blue-server",  vmid="lxc/103",  docker=False, apt=False),
+    dict(host="ts-router-02",   role="network",    ip="192.168.85.4",  kind="lxc",
+         pve="red-server",   vmid="lxc/106",  docker=False, apt=False),
 ]
 
 BY_HOST = {n["host"]: n for n in NODES}
@@ -123,14 +129,14 @@ def fs_used_pct(extra: str = "") -> str:
 # empty rectangle on a dashboard reads as "fine" rather than "not applicable".
 #
 # splunk-siem runs Rocky 10 and has no /proc/pressure. edge-01 has no
-# nf_conntrack module loaded. The systemd collector is enabled on twelve hosts.
+# nf_conntrack module loaded. The systemd collector is enabled on fourteen hosts; the two Tailscale routers joined on 2026-11-26, and docker-admin does not report it.
 # cpufreq and hwmon exist on the five nodes and the six LXC guests, but on an
 # LXC they are the node's, so the node dashboards only draw them on bare metal.
 _NO_PSI = {"splunk-siem"}
 _NO_CONNTRACK = {"edge-01"}
 _SYSTEMD = {"alpha-prod-01", "ansible-01", "blue-server", "docker-blue", "docker-main",
             "docker-network", "green-server", "media-01", "monitor-01",
-            "purple-server", "red-server", "ubuntu-dev"}
+            "purple-server", "red-server", "ts-router-01", "ts-router-02", "ubuntu-dev"}
 
 for _n in NODES:
     _n.setdefault("apt", False)

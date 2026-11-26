@@ -1,7 +1,7 @@
 # Access Paths
 
 **Created:** 2026-09-25  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-26
 
 This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my MCP clients. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
 
@@ -44,6 +44,8 @@ The host list is the [proxy-host inventory](../Platforms/Nginx%20Proxy%20Manager
 
 One VPN exists. NetBird, the second, came out on 2026-11-12 ([retirement record](../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)).
 
+- **Tailscale** (since 2026-11-26): Tailscale SSH by MagicDNS name on all five nodes and every running Linux server except `edge-01`. Two subnet routers on Access-A, `ts-router-01` and `ts-router-02`, carry `192.168.1.0/24` and NPM at `192.168.85.2/32` to my devices, and split DNS sends `alphasecunited.com` to 192.168.1.1, so the internal HTTPS names work from away. [Tailscale](../Platforms/Tailscale/README.md), [Full Rollout and Subnet Routers](../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
+
 - **UniFi `Management Access`**: a WireGuard server on the gateway, `10.6.0.1/24`, UDP 51822, enabled. It sits in the `Vpn` zone, whose default lets it reach the `Internal` zone and the DMZ. Since 2026-11-17 policies sourced from this network admit it to the `AlphaSec-Admin` zone (Secure, VLAN 50, where the admin devices sit), to `AlphaSec-Core` (Personal-A, MONITOR-A and Access-A) through `Allow Management Access to Core`, to `AlphaSec-Mgmt`, `AlphaSec-Servers` and `AlphaSec-Security`, and, since the Network List cleanup the same day, to all of `AlphaSec-Identity` and to Untrusted, so it reaches what the admin devices reach; the [firewall inventory](../Infrastructure/Network/UniFi/Configuration/firewall.md) lists them. It is the only remote-user VPN server: `Temp`, FamilyVPN and Game-Access were deleted on 2026-11-17.
 
 ## Remote control
@@ -67,4 +69,4 @@ Nothing on this path holds a mutation back. No Executor app declares an approval
 ## Open
 
 - Only `coolify-a1.alphsec.com` sits behind Cloudflare Access. Any other `*.alphsec.com` app is public the moment Coolify deploys it.
-- I am assessing Tailscale as the replacement for the `Management Access` WireGuard server. What it would remove, what stays, and what to settle first are in the [Network and SSH Access Audit](../Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md).
+- Tailscale now carries remote access in parallel with the `Management Access` WireGuard server. I retire the WireGuard server once my travelling devices have used the tailnet for a while. What goes with it is in the [Network and SSH Access Audit](../Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md).

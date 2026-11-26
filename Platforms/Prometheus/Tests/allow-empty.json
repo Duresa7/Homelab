@@ -12,6 +12,8 @@
   "Failed units on monitor-01",
   "Failed units on purple-server",
   "Failed units on red-server",
+  "Failed units on ts-router-01",
+  "Failed units on ts-router-02",
   "Failed units on ubuntu-dev",
   "Guest CPU on blue-server \u00b7 top 8",
   "Guest CPU on green-server \u00b7 top 8",

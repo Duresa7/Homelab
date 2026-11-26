@@ -1,0 +1,27 @@
+{
+  "tagOwners": {
+    "tag:server": ["autogroup:admin"],
+    "tag:dev": ["autogroup:admin"],
+    "tag:router": ["autogroup:admin"]
+  },
+  "grants": [
+    // my own devices reach each other (Jedi PC -> aperture)
+    {"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
+    // my devices reach the servers, ubuntu-dev and the subnet router
+    {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:router"], "ip": ["*"]},
+    // my devices reach the routed LAN: UniFi gear and DNS, and NPM for the web apps
+    {"src": ["autogroup:member"], "dst": ["192.168.1.0/24", "192.168.85.2/32"], "ip": ["*"]},
+    // ubuntu-dev reaches the servers and the router on SSH only
+    {"src": ["tag:dev"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]}
+  ],
+  "ssh": [
+    {"action": "accept", "src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:router"], "users": ["root", "autogroup:nonroot"]},
+    {"action": "accept", "src": ["tag:dev"], "dst": ["tag:server", "tag:router"], "users": ["root", "autogroup:nonroot"]}
+  ],
+  "autoApprovers": {
+    "routes": {
+      "192.168.1.0/24": ["tag:router"],
+      "192.168.85.2/32": ["tag:router"]
+    }
+  }
+}

@@ -1,9 +1,9 @@
 # Wazuh
 
 **Created:** 2026-07-13  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-26
 
-I run Wazuh 4.14.10 as an all-in-one install (manager, indexer and dashboard) on VM 200 `security-01` at `192.168.72.2` on Security-A, VLAN 72. On 2026-11-06 `wazuh-control info` reported v4.14.10 and `agent_control -l` listed 15 agents Active, with `app-01` disconnected while its VM is stopped. Every Proxmox node and every running Linux guest carries an agent except `splunk-siem`, which has none. `kali-pen` is stopped and not enrolled, and there are no Windows agents. Alerts forward to Splunk, and Wazuh MCP Server 4.3.0 gives Executor a read-only path to the manager and indexer.
+I run Wazuh 4.14.10 as an all-in-one install (manager, indexer and dashboard) on VM 200 `security-01` at `192.168.72.2` on Security-A, VLAN 72. On 2026-11-06 `wazuh-control info` reported v4.14.10 and `agent_control -l` listed 15 agents Active, with `app-01` disconnected while its VM is stopped. On 2026-11-26 the Tailscale subnet routers enrolled as `024 ts-router-01` and `025 ts-router-02`, after which 18 entries read Active, the manager included ([Full Rollout and Subnet Routers](../Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md#11-node_exporter-and-wazuh)). Every Proxmox node and every running Linux guest carries an agent except `splunk-siem`, which has none. `kali-pen` is stopped and not enrolled, and there are no Windows agents. Alerts forward to Splunk, and Wazuh MCP Server 4.3.0 gives Executor a read-only path to the manager and indexer.
 
 **Owner:** Homelab security monitoring
 

@@ -302,6 +302,28 @@ keyRef = "/keys/id_ed25519"
 role = "admin"
 group = "homelab"
 
+# Tailscale subnet router 01 (Debian 13, CT 103 on blue-server)
+[[profiles]]
+name = "ts_router_01"
+host = "192.168.85.3"
+port = 22
+user = "dkadi"
+auth = "key"
+keyRef = "/keys/ssh-mcp-docker-blue"
+role = "admin"
+group = "homelab"
+
+# Tailscale subnet router 02 (Debian 13, CT 106 on red-server)
+[[profiles]]
+name = "ts_router_02"
+host = "192.168.85.4"
+port = 22
+user = "dkadi"
+auth = "key"
+keyRef = "/keys/ssh-mcp-docker-blue"
+role = "admin"
+group = "homelab"
+
 # Development workstation (VM 105 on grey-server)
 [[profiles]]
 name = "ubuntu_dev"

@@ -1,12 +1,13 @@
 # Galaxy Inventory
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-26
 
 This index points to the living records that hold Galaxy's current state. On 2026-11-11 the cluster held five nodes, 13 VMs, six LXCs and three templates; 13 guests were running and `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. Since 2026-11-11 `green-server` holds `HQ-DC01` and `security-01`, and `red-server` holds `hermes-01` beside `media-01`. `grey-server` gained VM 113 `e2b-01` the same evening; I destroyed it on 2026-11-17, which left 12 VMs, and added VM 114 `docker-admin` on 2026-11-19, which makes 13. No guest is an HA resource and there is no shared storage.
 
 ## Recent changes
 
+- 2026-11-26: Two new LXCs, CT 103 `ts-router-01` on `blue-server` and CT 106 `ts-router-02` on `red-server`, make eight LXCs. All five nodes and every running Linux guest except `edge-01` joined my tailnet. `green-server` reset by itself at 11:50 AM; I set `onboot` on `HQ-DC01` and `security-01` and started them. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-19: I added VM 114 `docker-admin` on Grey, a headless Ubuntu 26.04 Docker host on Secure (VLAN 50) at `192.168.50.180`. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I destroyed VM 113 `e2b-01` and its two volumes on Grey's `local-lvm`, which then read 31.32% used. [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-11: I grew `e2b-01`'s disk on Grey's `local-lvm` from 120 GiB to 300 GiB online. Afterwards `local-lvm` was 67.91% used with 267,103,153 KiB available, and the sum of its thin volumes (830.01 GiB) exceeds the pool. [Extra Templates and Disk Growth](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
