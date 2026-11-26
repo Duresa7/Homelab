@@ -9,6 +9,7 @@ export { useAuthStore } from './useAuthStore';
 export { useLoginTransitionStore } from './useLoginTransitionStore';
 export { useConfigStore } from './useConfigStore';
 export { useModelsStore } from './useModelsStore';
+export { useQuotaLayoutStore } from './useQuotaLayoutStore';
 export {
   captureQuotaCacheGeneration,
   commitIfQuotaCacheCurrent,

@@ -1,0 +1,678 @@
+@use '../../../styles/mixins' as *;
+
+.section {
+  min-width: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  transition: opacity var(--dur-hover) ease;
+
+  &[data-dragging] {
+    opacity: 0.45;
+  }
+
+  // Drop line in the gap above or below the card.
+  &[data-drop='before'] {
+    box-shadow: 0 -5px 0 -2px var(--primary-color);
+  }
+
+  &[data-drop='after'] {
+    box-shadow: 0 5px 0 -2px var(--primary-color);
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  min-height: 56px;
+  padding: 10px 14px 10px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -8px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+}
+
+.count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  background: var(--bg-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.sectionTools {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+
+.hiddenChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px dashed var(--border-color);
+  border-radius: $radius-full;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color var(--dur-hover) ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+.textButton {
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  cursor: pointer;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: $radius-sm;
+  }
+}
+
+.switchKnob {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: $radius-full;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  transition:
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    transition:
+      transform 160ms var(--ease-out-strong),
+      background-color var(--dur-hover) ease;
+  }
+
+  [aria-checked='true'] > & {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+
+    &::after {
+      transform: translateX(12px);
+      background: #fff;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+// ---- table ----
+
+.scroller {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: max-content;
+}
+
+.tr {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  min-height: 78px;
+  padding: 12px 10px 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--dur-hover) ease;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &[data-dragging] {
+    opacity: 0.45;
+  }
+
+  &[data-drop='before'] {
+    box-shadow: inset 0 3px 0 var(--primary-color);
+  }
+
+  &[data-drop='after'] {
+    box-shadow: inset 0 -3px 0 var(--primary-color);
+  }
+
+  &:not(.thead) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--bg-quinary);
+
+        .sticky {
+          background: var(--bg-quinary);
+        }
+      }
+    }
+
+    &:hover .hoverTool,
+    &:focus-within .hoverTool,
+    &:hover .rowGrip,
+    &:focus-within .rowGrip {
+      opacity: 1;
+    }
+  }
+}
+
+.thead {
+  min-height: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg-quinary);
+
+  .sticky {
+    background: var(--bg-quinary);
+  }
+}
+
+// The account column stays in view while the windows scroll sideways.
+.sticky {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  padding-left: 18px;
+  background: var(--bg-primary);
+  transition: background-color var(--dur-hover) ease;
+}
+
+.th {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+
+  &[data-draggable] {
+    cursor: grab;
+  }
+
+  &[data-dragging] {
+    opacity: 0.4;
+  }
+
+  &[data-drop='before']::before,
+  &[data-drop='after']::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--primary-color);
+  }
+
+  &[data-drop='before']::before {
+    left: -14px;
+  }
+
+  &[data-drop='after']::after {
+    right: -14px;
+  }
+
+  &:hover .hoverTool,
+  &:focus-within .hoverTool {
+    opacity: 1;
+  }
+}
+
+.thBalance {
+  color: var(--primary-text);
+}
+
+.grip {
+  width: 20px;
+  height: 24px;
+  touch-action: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: var(--text-quaternary);
+  cursor: grab;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    color: var(--text-primary);
+  }
+}
+
+.thLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.renamedDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-color);
+}
+
+.thTools {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.hoverTool {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--dur-hover) ease,
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease;
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--primary-30);
+  border-radius: $radius-sm;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+// Section and row grips sit in the gutter left of the content they move.
+.sectionGrip {
+  width: 22px;
+  height: 28px;
+  color: var(--text-tertiary);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+  }
+}
+
+.rowGrip {
+  opacity: 0;
+  transition: opacity var(--dur-hover) ease;
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+// ---- account column ----
+
+.accountHead {
+  padding-left: 18px;
+}
+
+.account {
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding-left: 0;
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.accountMain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  @include text-ellipsis;
+}
+
+.email {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  @include text-ellipsis;
+}
+
+.plan {
+  height: 20px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-full;
+  background: var(--primary-10);
+  color: var(--primary-text);
+  font-size: 11.5px;
+  font-weight: 550;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+// ---- cells ----
+
+.cell {
+  --tone: var(--viz-success);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+
+  &[data-tone='low'] {
+    --tone: var(--amber-color);
+  }
+
+  &[data-tone='critical'] {
+    --tone: var(--error-color);
+  }
+
+  &[data-tone='unknown'] {
+    --tone: var(--text-quaternary);
+  }
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+
+  small {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 450;
+    color: var(--text-tertiary);
+  }
+}
+
+.balanceCell .value {
+  color: var(--primary-text);
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 7px;
+  border-radius: $radius-full;
+  background: color-mix(in srgb, var(--tone) 16%, var(--bg-tertiary));
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: $radius-full;
+  background: var(--tone);
+  transition: width 300ms var(--ease-out-strong);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.reset {
+  min-height: 16px;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.missing {
+  font-size: 18px;
+  color: var(--text-quaternary);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+a.note {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-secondary);
+    }
+  }
+}
+
+.error {
+  font-size: 13px;
+  color: var(--failure-badge-text);
+  @include text-ellipsis-multiline(2);
+}
+
+.skeletonCell {
+  display: block;
+  height: 38px;
+  border-radius: $radius-sm;
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 0%,
+    color-mix(in srgb, var(--bg-tertiary) 40%, var(--bg-primary)) 50%,
+    var(--bg-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  animation: quota-table-shimmer 1.2s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes quota-table-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.iconButton {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    color var(--dur-hover) ease,
+    background-color var(--dur-hover) ease,
+    transform var(--dur-press) var(--ease-out-strong);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+.spinning {
+  animation: quota-table-spin 0.7s linear infinite;
+}
+
+@keyframes quota-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

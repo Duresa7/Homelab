@@ -207,7 +207,7 @@ export function DashboardPage() {
       </header>
 
       {/* ---------- Quota: loads on arrival ---------- */}
-      <QuotaOverview files={authFiles} connected={connected} />
+      <QuotaOverview files={authFiles} connected={connected} onFilesChanged={() => void refresh()} />
 
       {/* ---------- KPI strip ---------- */}
       <section className={styles.kpis} aria-label={t('dashboard.stats_aria')}>
