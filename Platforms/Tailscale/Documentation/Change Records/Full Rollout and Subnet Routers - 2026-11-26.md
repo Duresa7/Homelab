@@ -1,7 +1,7 @@
 # Full Rollout and Subnet Routers
 
 **Created:** 2026-11-26  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-30
 
 **Date of work:** 2026-11-26, about 11:50 AM to 12:35 PM, and the router registration and monitoring that afternoon
 
@@ -64,6 +64,8 @@ A hotplug of the corrected lines on the running container failed with `unable to
 ## 5. green-server reset
 
 At 11:50:28 AM `green-server` stopped writing to its journal mid-stream with no shutdown sequence, and it booted again at 11:51:58 AM. This was before I touched any node; the server key was created at 11:53:31 AM. The other four nodes kept their uptimes. Ahsoka Gateway and Anakin AP both reported about 30 minutes of uptime at 12:22 PM, so they restarted around the same time. `green-server` has no UPS.
+
+On 2026-11-30 I confirmed the cause: I had accidentally pulled the power plugs of all three. The incident is [Green Server, Gateway and AP Power Loss](../../../../Security/Incidents/Galaxy/Green%20Server,%20Gateway%20and%20AP%20Power%20Loss%20-%202026-11-26.md).
 
 Its two VMs have no automatic start, so `HQ-DC01` (VM 301, every FSMO role) and `security-01` (VM 200, the Wazuh manager) stayed off. I set `onboot: 1` on both and started them. Through the guest agent, `HQ-DC01` reported `NTDS`, `DNS`, `Netlogon`, `KDC` and `sshd` running. ssh-mcp's connections to it ended in `read ECONNRESET` for the rest of the session, which I did not investigate.
 
@@ -162,9 +164,11 @@ I then added `docker-admin`, `ts-router-01` and `ts-router-02` to the dashboard 
 
 ## Open items
 
-- On Windows the Tailscale client uses subnet routes by default, so Jedi PC now reaches 192.168.1.0/24 and NPM through a router even at home. Turning off **Use Tailscale subnets** on Jedi PC keeps that traffic on the LAN.
+Closed on 2026-11-30: I turned off **Use Tailscale subnets** on Jedi PC, and the reset was an accidental power-plug pull, recorded as an incident. Andor's client is in [Andor Client Install](Andor%20Client%20Install%20-%202026-11-30.md).
+
+
 - `app-01` and `hermes-01` join when I next start them.
-- Why `green-server`, the gateway and the AP restarted around 11:50 AM, and ssh-mcp's `ECONNRESET` to `HQ-DC01`.
+- ssh-mcp's `ECONNRESET` to `HQ-DC01`.
 - Tailnet Lock, the Proxmox web UI over the tailnet, `aperture`, and a Wazuh decoder for Tailscale SSH logins, as listed in the test phase record.
 - Whether the reusable `Executor MCP` auth key from 2026-11-19 stays. It is untagged, not pre-approved, and expires 2027-02-17.
 - The Uptime dashboard still probes the retired `mcp` name; `Tools/uptime.py` in Prometheus needs the `executor` name.

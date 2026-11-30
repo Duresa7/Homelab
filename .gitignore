@@ -954,3 +954,6 @@ admin.env
 !/Platforms/Minecraft/Evidence/World Reset - 2026-10-11/LAN and Public Status.json
 !/Platforms/Minecraft/Evidence/World Reset - 2026-10-11/Reset.json
 !/Platforms/Minecraft/Evidence/World Reset - 2026-10-11/World Verification.json
+
+# Local agent audit notes
+/.audit/

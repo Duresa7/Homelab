@@ -2,26 +2,35 @@
   "tagOwners": {
     "tag:server": ["autogroup:admin"],
     "tag:dev": ["autogroup:admin"],
-    "tag:router": ["autogroup:admin"]
+    "tag:router": ["autogroup:admin"],
+    "tag:andor": ["autogroup:admin"]
   },
   "grants": [
     // my own devices reach each other (Jedi PC -> aperture)
     {"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
-    // my devices reach the servers, ubuntu-dev and the subnet router
-    {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:router"], "ip": ["*"]},
+    // my devices reach the servers, ubuntu-dev, Andor and the subnet routers
+    {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:andor", "tag:router"], "ip": ["*"]},
     // my devices reach the routed LAN: UniFi gear and DNS, and NPM for the web apps
     {"src": ["autogroup:member"], "dst": ["192.168.1.0/24", "192.168.85.2/32"], "ip": ["*"]},
-    // ubuntu-dev reaches the servers and the router on SSH only
-    {"src": ["tag:dev"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]}
+    // ubuntu-dev and Andor reach the servers and the routers on SSH only. Andor is shared
+    // with a standard local account; a Windows Firewall rule on Andor blocks that account
+    // from the tailnet, since Tailscale only sees the machine
+    {"src": ["tag:dev", "tag:andor"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]},
+    // ubuntu-dev reaches the T3 Code server on Andor, directly and through tailscale serve
+    {"src": ["tag:dev"], "dst": ["tag:andor"], "ip": ["tcp:3773", "tcp:443"]}
   ],
   "ssh": [
     {"action": "accept", "src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:router"], "users": ["root", "autogroup:nonroot"]},
-    {"action": "accept", "src": ["tag:dev"], "dst": ["tag:server", "tag:router"], "users": ["root", "autogroup:nonroot"]}
+    {"action": "accept", "src": ["tag:dev", "tag:andor"], "dst": ["tag:server", "tag:router"], "users": ["root", "autogroup:nonroot"]}
   ],
   "autoApprovers": {
     "routes": {
       "192.168.1.0/24": ["tag:router"],
       "192.168.85.2/32": ["tag:router"]
     }
-  }
+  },
+  "tests": [
+    {"src": "tag:dev", "accept": ["tag:andor:3773", "tag:andor:443"], "deny": ["tag:andor:22", "tag:andor:3389"]},
+    {"src": "tag:andor", "accept": ["tag:server:22", "tag:router:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "192.168.1.1:443", "192.168.85.2:443"]}
+  ]
 }
