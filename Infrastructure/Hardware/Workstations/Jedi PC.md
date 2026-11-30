@@ -1,7 +1,7 @@
 # Jedi PC
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-09-25
+**Last updated:** 2026-11-30
 
 Jedi PC is my Windows 11 Pro administration workstation. It has a 16-core Ryzen 9 9950X3D, 32 GB of DDR5, an RTX 5070 Ti, two 2 TB NVMe drives, and a 2.5 Gbps Ethernet adapter.
 
@@ -10,11 +10,13 @@ Jedi PC is my Windows 11 Pro administration workstation. It has a 16-core Ryzen 
 | Property | Value |
 |---|---|
 | Nickname | Jedi PC |
-| Computer Name | `DURESAGAMINGPC` |
-| User | `dkadi` |
+| Computer Name | `Jedi-PC` (read 2026-11-30; earlier `DURESAGAMINGPC`, still the comment on its SSH host key) |
+| User | `dures` (local administrator, read 2026-11-30) |
 | Manufacturer | ASUS |
 | Model | System Product Name (custom build) |
 | System Type | x64-based PC |
+| SSH | Windows OpenSSH (`OpenSSH_for_Windows_9.5`) on the LAN, default shell `cmd.exe`, ED25519 host key `SHA256:/cnGWmshh7AIhBHp2WQ8uRPelNjLk9/inInR8T/QFGk` |
+| ssh-mcp | Profile `jedi_pc` since 2026-11-30: [Jedi PC Profile Added](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Jedi%20PC%20Profile%20Added%20-%202026-11-30.md) |
 
 ## Operating System
 

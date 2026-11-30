@@ -5,7 +5,7 @@
 
 **Implementation date:** 2026-10-11  
 **Status:** Complete  
-**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor-ParrotOS-PC.md)
+**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor.md)
 
 On 2026-10-11 I installed NVIDIA driver 615.71.09 on Andor-ParrotOS-PC for its RTX 3070, using the open kernel modules. After a reboot the card runs on it, and so does the KDE Plasma Wayland desktop.
 

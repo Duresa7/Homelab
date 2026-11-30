@@ -5,7 +5,7 @@
 
 **Implementation date:** 2026-11-15  
 **Status:** Complete  
-**Affected systems:** `ubuntu-dev` (`ai-agent`'s `code-tunnel.service`), [Andor-ParrotOS-PC](../../../../Hardware/Workstations/Andor-ParrotOS-PC.md) (`dkadi`'s `code-tunnel.service`)
+**Affected systems:** `ubuntu-dev` (`ai-agent`'s `code-tunnel.service`), [Andor-ParrotOS-PC](../../../../Hardware/Workstations/Andor.md) (`dkadi`'s `code-tunnel.service`)
 
 On 2026-11-15 neither VS Code Remote Tunnel was reachable. On `ubuntu-dev` the service had been crash-looping since a snap refresh. On Andor-ParrotOS-PC it ran, but it could not read its token and sat waiting for a new GitHub sign-in. I pointed `ubuntu-dev`'s service at a path that survives snap refreshes, moved the token to file storage on both machines, and signed both in again. Both tunnels report `Connected`.
 

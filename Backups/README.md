@@ -1,7 +1,7 @@
 # Backups
 
 **Created:** 2026-08-05  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-25
 
 This folder holds config files I copied off a host before editing them. It exists so a host does not have to keep the copy.
 
@@ -22,6 +22,7 @@ This folder holds config files I copied off a host before editing them. It exist
 | [`edge-01-interfaces-2026-08-07`](edge-01-interfaces-2026-08-07) | edge-01 | 2026-08-07 | [edge-01 move to DMZ](../Infrastructure/Network/UniFi/Documentation/Change%20Records/edge-01%20Move%20to%20DMZ%20VLAN%2030%20-%202026-08-07.md) |
 | [`grey-server-lxc-110.conf-2026-09-06`](grey-server-lxc-110.conf-2026-09-06) | grey-server | 2026-09-06 | [CT 110 phantom volume removal](../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/CT%20110%20Phantom%20Unused%20Volume%20Removed%20-%202026-09-06.md) |
 | [`grey-server-pve-authorized_keys-2026-08-15`](grey-server-pve-authorized_keys-2026-08-15) | grey-server (`/etc/pve/priv/authorized_keys`) | 2026-08-15 | No record names this copy. Its header says it was taken before the 2026-08-15 fleet access key cleanup |
+| [`grey-server-pve-authorized_keys-2026-11-25`](grey-server-pve-authorized_keys-2026-11-25) | grey-server (`/etc/pve/priv/authorized_keys`) | 2026-11-25 | [Parrot key removal](../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md#parrot-key-removal) |
 | [`grey-server-pve-cluster.fw-2026-09-06`](grey-server-pve-cluster.fw-2026-09-06) | grey-server | 2026-09-06 | [docker-blue firewall grant narrowed](../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-blue%20Firewall%20Grant%20Narrowed%20to%20pve_ssh_manager%20-%202026-09-06.md) |
 | [`grey-server-pve-cluster.fw-2026-09-27`](grey-server-pve-cluster.fw-2026-09-27) | grey-server | 2026-09-27 | [Parrot OS-Mac admin access](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Parrot%20OS-Mac%20Admin%20Access%20-%202026-09-27.md) |
 | [`grey-server-pve-cluster.fw-2026-11-17`](grey-server-pve-cluster.fw-2026-11-17) | grey-server | 2026-11-17 | [Trust zone redesign pass 1](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%201%20Completion%20-%202026-11-17.md) |
@@ -35,6 +36,8 @@ This folder holds config files I copied off a host before editing them. It exist
 | [`security-01-sshd-00-ansible-hardening-2026-08-15.conf`](security-01-sshd-00-ansible-hardening-2026-08-15.conf) | security-01 | 2026-08-15 | [Root SSH disabled](../Operations/Maintenance/Root%20SSH%20Disabled%20on%20ansible-01%20and%20security-01%20-%202026-08-15.md) |
 | [`splunk-siem-fstab-2026-08-29`](splunk-siem-fstab-2026-08-29) | splunk-siem | 2026-08-29 | [Root filesystem expansion](../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Root%20Filesystem%20Expansion%20-%202026-08-29.md) |
 | [`ubuntu-dev-99-hardening.conf.bak-2026-10-20`](ubuntu-dev-99-hardening.conf.bak-2026-10-20) | ubuntu-dev | 2026-10-20, taken 2026-11-17 | [Trust zone redesign pass 3](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) |
+| [`ubuntu-dev-ai-agent-authorized_keys-2026-11-25`](ubuntu-dev-ai-agent-authorized_keys-2026-11-25) | ubuntu-dev | 2026-11-25 | [Parrot key removal](../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md#parrot-key-removal) |
+| [`ubuntu-dev-dkadi-authorized_keys-2026-11-25`](ubuntu-dev-dkadi-authorized_keys-2026-11-25) | ubuntu-dev | 2026-11-25 | [Parrot key removal](../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md#parrot-key-removal) |
 
 ## How a file gets here
 

@@ -7,7 +7,7 @@
 **Status:** Complete  
 **Affected systems:** `mcp-ssh-manager` on `docker-blue`, Dockhand's imported definition on `docker-main`, and the `dkadi` account on Andor-ParrotOS-PC
 
-On 2026-10-11 I added Andor-ParrotOS-PC to SSH Manager as `andor_parrot_os_pc`. The server list went from 24 entries to 25. The desktop runs Parrot on ObiPC's hardware for now, and I treat it as a separate machine from ObiPC: [Andor-ParrotOS-PC](../../../../Infrastructure/Hardware/Workstations/Andor-ParrotOS-PC.md). Its admin access and own SSH key are in [Andor-ParrotOS-PC Admin Access](../../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
+On 2026-10-11 I added Andor-ParrotOS-PC to SSH Manager as `andor_parrot_os_pc`. The server list went from 24 entries to 25. The desktop runs Parrot on ObiPC's hardware for now, and I treat it as a separate machine from ObiPC: [Andor-ParrotOS-PC](../../../../Infrastructure/Hardware/Workstations/Andor.md). Its admin access and own SSH key are in [Andor-ParrotOS-PC Admin Access](../../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
 
 ## The device
 

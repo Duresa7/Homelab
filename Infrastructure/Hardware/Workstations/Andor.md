@@ -1,9 +1,24 @@
-# Andor-ParrotOS-PC
+# Andor
 
 **Created:** 2026-10-11  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-11-30
 
 Andor-ParrotOS-PC is my Parrot Security desktop for security work, on Secure, VLAN 50. It has the same admin access as Jedi PC. It runs on the same physical hardware as [ObiPC](ObiPC.md): an 8-core Ryzen 7 7700X, 32 GB of DDR5, an RTX 3070, a 1 TB and a 500 GB NVMe drive, and a 2.5 Gbps Ethernet adapter. On 2026-10-11 I removed ObiPC's Windows 11 install and installed Parrot Security 7.4. This is temporary. I treat Andor-ParrotOS-PC and ObiPC as two separate machines, and ObiPC's records stay as they are. I read everything below from the machine over SSH that evening.
+
+## Windows 11 Pro since 2026-11-25
+
+On 2026-11-25 I replaced Parrot with Windows 11 Pro. The machine is now named `Andor`, and so is its UniFi client; this page was `Andor-ParrotOS-PC.md` until then. It stays my admin workstation on Secure, VLAN 50, at `192.168.50.102`, the same address, because the Ethernet adapter did not change. It is a workgroup machine, not joined to `ad.alphasecunited.com`, and it does not replace ObiPC in the directory: the `OBIPC` computer object, its LAPS password and its records stay as they are.
+
+| Property | Value |
+|---|---|
+| Name | `Andor` |
+| OS | Microsoft Windows 11 Pro |
+| Account | `dures`, local, in the Administrators group |
+| SSH | Windows OpenSSH (`OpenSSH_for_Windows_9.5`), ED25519 host key `SHA256:t0Jn4fwGcRWoW4pPhKrip1uyZyiHx5KbJtomxe/UNLY`. `administrators_authorized_keys` holds `ssh-mcp@docker-blue`, `ai-agent@ubuntu-dev`, `jedi-pc` and `mac-air3-dkadi` |
+| ssh-mcp | Profile `andor`: [Andor Profile Moved to Windows](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md) |
+| Tailscale | 1.104.7 since 2026-11-30, tagged `tag:andor`, `100.91.148.97`, unattended. Same tailnet reach as ubuntu-dev, SSH to the servers and routers; the firewall rule `Tailnet-Block-Standard-Account` keeps the second, standard local account off the tailnet: [Andor Client Install](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md) |
+
+Before the reinstall I copied the files worth keeping from Parrot to `ubuntu-dev` and put the `andor-parrotos-pc` SSH key pair, the GPG key and two API credentials in my password manager. The rest of this page describes the Parrot install as it stood until 2026-11-25. The hardware rows still hold; the operating system, driver, desktop, SSH and tunnel rows do not.
 
 ## System Overview
 
@@ -85,8 +100,8 @@ Two USB drives (a Samsung Type-C 1100 and a SanDisk 3.2Gen1, both exFAT) were at
 
 ## Management and access
 
-- **ssh-mcp:** profile `andor_parrot_os_pc`, key login as `dkadi` with password-backed sudo, with ssh-mcp's own key since 2026-11-17. It moved over from SSH Manager on 2026-10-31, while the machine was off: [Deployment and SSH Manager Replacement](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Deployment%20and%20SSH%20Manager%20Replacement%20-%202026-10-31.md). The original enrollment is [Andor-ParrotOS-PC SSH Manager Enrollment](../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Manager%20Enrollment%20-%202026-10-11.md).
-- **Its own key:** ED25519 `andor-parrotos-pc`, `SHA256:EkErC2I8oBnZLf7PK2339LfRK9jCrbUXzAL49c8ZMRA`, managed as identity `andor-parrotos-pc` on the same 16 hosts as Jedi PC. Like Jedi PC's key, it is also in `ai-agent`'s `authorized_keys` on `ubuntu-dev`, which I set up by hand. It carries no source restriction: pass 3 locked it to `192.168.50.0/24` and `10.6.0.0/24` on 2026-11-17, and I removed the lock that evening ([SSH Key Source Locks Removed](../../Network/UniFi/Documentation/Change%20Records/SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)). The UniFi and Proxmox grants that match Jedi PC's are in [Andor-ParrotOS-PC Admin Access](../../Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
+- **ssh-mcp (Parrot, until 2026-11-25):** profile `andor_parrot_os_pc`, now `andor` on Windows, key login as `dkadi` with password-backed sudo, with ssh-mcp's own key since 2026-11-17. It moved over from SSH Manager on 2026-10-31, while the machine was off: [Deployment and SSH Manager Replacement](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Deployment%20and%20SSH%20Manager%20Replacement%20-%202026-10-31.md). The original enrollment is [Andor-ParrotOS-PC SSH Manager Enrollment](../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Manager%20Enrollment%20-%202026-10-11.md).
+- **Its own key (removed 2026-11-25):** the key left with the Parrot disk, and I removed it from 16 hosts and `ubuntu-dev` that day: [Andor Profile Moved to Windows](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md#parrot-key-removal). Until then: ED25519 `andor-parrotos-pc`, `SHA256:EkErC2I8oBnZLf7PK2339LfRK9jCrbUXzAL49c8ZMRA`, managed as identity `andor-parrotos-pc` on the same 16 hosts as Jedi PC. Like Jedi PC's key, it is also in `ai-agent`'s `authorized_keys` on `ubuntu-dev`, which I set up by hand. It carries no source restriction: pass 3 locked it to `192.168.50.0/24` and `10.6.0.0/24` on 2026-11-17, and I removed the lock that evening ([SSH Key Source Locks Removed](../../Network/UniFi/Documentation/Change%20Records/SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)). The UniFi and Proxmox grants that match Jedi PC's are in [Andor-ParrotOS-PC Admin Access](../../Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
 - **SSH:** key-only since 2026-10-12. Root login is off, and `dkadi` accepts `mac-air3-dkadi`, `jedi-pc`, `parrot-os-mac`, `ssh-mcp@docker-blue` and `ai-agent@ubuntu-dev`, none of them locked to a source address. Pass 3 removed `ai-agent@ubuntu-dev` and locked the rest on 2026-11-17; that evening I added it back and removed the locks ([SSH Key Source Locks Removed](../../Network/UniFi/Documentation/Change%20Records/SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md)): [Andor-ParrotOS-PC SSH Lockdown](../Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Lockdown%20-%202026-10-12.md).
 - **VS Code Remote Tunnel:** `andor-pc`, run by `dkadi`'s `code-tunnel.service` user unit with lingering on. Since 2026-11-15 it keeps its GitHub token in `~/.vscode/cli/token.json` rather than the keyring, which autologin leaves locked: [VS Code Tunnel Repair](../../Compute/Galaxy/Documentation/Change%20Records/VS%20Code%20Tunnel%20Repair%20on%20ubuntu-dev%20and%20Andor-ParrotOS-PC%20-%202026-11-15.md).
 - **Password:** `dkadi` uses the standard account password, at the console and for `sudo`. SSH no longer accepts it.

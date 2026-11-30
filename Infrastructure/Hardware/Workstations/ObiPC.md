@@ -1,7 +1,7 @@
 # ObiPC
 
 **Created:** 2026-09-11  
-**Last updated:** 2026-10-31
+**Last updated:** 2026-11-25
 
 ObiPC is the first physical end-user workstation on the `ad.alphasecunited.com` domain. It has an 8-core Ryzen 7 7700X, 32 GB of DDR5, an RTX 3070, a 1 TB and a 500 GB NVMe drive, and a 2.5 Gbps Ethernet adapter. Read from the machine over SSH on 2026-09-11. The operating system was reinstalled on 2026-09-18 after a corruption I did not diagnose; the hardware rows below still hold, and the rows the reinstall changed say so.
 
@@ -74,11 +74,11 @@ Both modules report the same slot label to Windows; the second row is the second
 | Ethernet | Realtek Gaming 2.5GbE Family Controller | 2.5 Gbps | Up, the domain-facing connection |
 | Wi-Fi | Realtek 8852BE Wireless LAN WiFi 6 | none | Disconnected |
 
-## Shared hardware with Andor-ParrotOS-PC
+## Shared hardware with Andor
 
-Since 2026-10-11 this hardware has been running Parrot Security as [Andor-ParrotOS-PC](Andor-ParrotOS-PC.md), for a while. ObiPC's Windows install is off the disk until then. I treat the two as separate machines, and everything on this page about ObiPC still applies to it.
+From 2026-10-11 this hardware ran Parrot Security as Andor-ParrotOS-PC, and since 2026-11-25 it runs Windows 11 Pro as [Andor](Andor.md), my admin desktop on Secure. Andor is a workgroup machine, not ObiPC: the `OBIPC` computer object, its LAPS password, the `obipc` ssh-mcp profile and everything on this page about ObiPC stay as they are.
 
-**Before Windows goes back on this hardware,** I remove Andor-ParrotOS-PC's admin grants. UniFi grants some of them by the Ethernet adapter's MAC, which ObiPC shares, so without that step ObiPC's end-user Windows would get Jedi PC-level access to Proxmox, the DMZ, Personal-A and the UniFi console. The checklist is [Before ObiPC's Windows returns](../../Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md#before-obipcs-windows-returns).
+**If ObiPC's end-user Windows ever goes back on this hardware,** I remove Andor's admin grants first. UniFi grants some of them by the Ethernet adapter's MAC, so without that step ObiPC's end-user Windows would get Jedi PC-level access. The checklist is [Before ObiPC's Windows returns](../../Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md#before-obipcs-windows-returns).
 
 ## Management
 

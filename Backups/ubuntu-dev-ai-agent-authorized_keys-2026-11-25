@@ -1,0 +1,17 @@
+# ubuntu-dev ai-agent authorized_keys, as it stood before the 2026-11-25 edit
+#
+# Source: ubuntu-dev, /home/ai-agent/.ssh/authorized_keys
+# Taken:  2026-11-25, before removing the andor-parrotos-pc key (Parrot disk reinstalled with Windows)
+# State:  5 lines, 5 key lines, 5 unique keys, mode 600 ai-agent.
+#
+# REDACTED. Every key blob is replaced by a redaction token; options and labels are kept.
+# This is a structural record of what the file held and in what order. It is not
+# restorable material, by design.
+#
+# The edit removed line 4 (andor-parrotos-pc) and kept every other line.
+#
+ssh-ed25519 <REDACTED-KEY-01> mac-air3-dkadi
+ssh-ed25519 <REDACTED-KEY-02> jedi-pc
+ssh-ed25519 <REDACTED-KEY-03> ansible-control
+ssh-ed25519 <REDACTED-KEY-04> andor-parrotos-pc
+ssh-ed25519 <REDACTED-KEY-05> ssh-mcp@docker-blue

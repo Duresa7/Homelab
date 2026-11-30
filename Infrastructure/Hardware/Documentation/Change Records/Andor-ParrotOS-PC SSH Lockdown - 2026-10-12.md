@@ -5,7 +5,7 @@
 
 **Implementation date:** 2026-10-12  
 **Status:** Complete  
-**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor-ParrotOS-PC.md): `sshd` and `dkadi`'s `authorized_keys`
+**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor.md): `sshd` and `dkadi`'s `authorized_keys`
 
 On 2026-10-12 I made SSH into Andor-ParrotOS-PC key-only. I installed my standard keys for `dkadi` and applied the `sshd` settings from my Linux host baseline. Root SSH is off, password and keyboard-interactive logins are refused, and the SSH Manager still connects and reaches root.
 

@@ -1,7 +1,7 @@
 # Physical Hardware
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-25
 
 Specifications and power for my physical equipment: five Galaxy nodes, two workstations, two UPS units and the drives. Guest and service inventories are under [Operations/Inventory](../../Operations/Inventory/Galaxy/Galaxy%20Inventory.md).
 
@@ -11,7 +11,7 @@ Specifications and power for my physical equipment: five Galaxy nodes, two works
 | [Component inventory](Components/README.md) | Individual components, slotted or spare, one folder per type, with raw `smartctl` captures for the drives |
 | [Jedi PC](Workstations/Jedi%20PC.md) | Windows 11 Pro administration workstation on Secure, VLAN 50 |
 | [ObiPC](Workstations/ObiPC.md) | Physical end-user workstation on the domain, joined 2026-09-11, rebuilt 2026-09-18 |
-| [Andor-ParrotOS-PC](Workstations/Andor-ParrotOS-PC.md) | Parrot Security desktop for security work, on Secure, VLAN 50, with Jedi PC's access. It runs on ObiPC's hardware for now, since 2026-10-11, and is tracked as a separate machine |
+| [Andor](Workstations/Andor.md) | Windows 11 Pro admin desktop since 2026-11-25, on Secure, VLAN 50, with Jedi PC's access; a workgroup machine, not a domain member. It ran Parrot Security as Andor-ParrotOS-PC from 2026-10-11, on ObiPC's hardware, and is tracked as a separate machine from ObiPC |
 | [Power equipment](Power.md) | UPS models, inventory identifiers, connected loads and NUT monitoring |
 
 ## Dated records

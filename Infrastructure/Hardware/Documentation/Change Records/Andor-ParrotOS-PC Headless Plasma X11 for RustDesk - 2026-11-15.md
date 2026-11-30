@@ -5,7 +5,7 @@
 
 **Implementation date:** 2026-11-15  
 **Status:** Complete; the emulated monitor was replaced by a dummy HDMI plug on 2026-11-17  
-**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor-ParrotOS-PC.md): LightDM, the seat0 X server, `dkadi`'s saved session
+**Affected systems:** [Andor-ParrotOS-PC](../../Workstations/Andor.md): LightDM, the seat0 X server, `dkadi`'s saved session
 
 On 2026-11-15 I took the monitor off Andor-ParrotOS-PC, and RustDesk stopped working because it had no screen to capture. I switched the autologin session from Plasma Wayland to Plasma X11 and had the RTX 3070 report a 1920x1080 monitor from a generated EDID. The desktop now runs at 1920x1080 with nothing plugged in, and RustDesk's server runs inside that X11 session.
 

@@ -35,12 +35,12 @@ keyRef = "/keys/ssh-mcp-docker-blue"
 role = "admin"
 group = "homelab"
 
-# Andor-ParrotOS-PC, wired Parrot Security 7.4 desktop, Secure VLAN 50
+# Andor, wired Windows 11 Pro desktop (formerly Andor-ParrotOS-PC), Secure VLAN 50, workgroup (Windows OpenSSH)
 [[profiles]]
-name = "andor_parrot_os_pc"
+name = "andor"
 host = "192.168.50.102"
 port = 22
-user = "dkadi"
+user = "dures"
 auth = "key"
 keyRef = "/keys/ssh-mcp-docker-blue"
 role = "admin"
@@ -198,6 +198,17 @@ port = 22
 user = "Administrator"
 auth = "key"
 keyRef = "/keys/id_ed25519"
+role = "admin"
+group = "homelab"
+
+# Jedi PC, my main Windows 11 Pro desktop, Secure VLAN 50, workgroup; its default SSH shell is cmd.exe (Windows OpenSSH)
+[[profiles]]
+name = "jedi_pc"
+host = "192.168.50.241"
+port = 22
+user = "dures"
+auth = "key"
+keyRef = "/keys/ssh-mcp-docker-blue"
 role = "admin"
 group = "homelab"
 

@@ -1,0 +1,25 @@
+# Proxmox cluster root authorized_keys, as it stood before the 2026-11-25 edit
+#
+# Source: grey-server, /etc/pve/priv/authorized_keys
+# Taken:  2026-11-25, before removing the andor-parrotos-pc key (Parrot disk reinstalled with Windows)
+# State:  13 lines, 13 key lines, 13 unique keys, mode 600 root:www-data. Cluster-backed by pmxcfs; all five nodes read the same content.
+#
+# REDACTED. Every key blob is replaced by a redaction token; options and labels are kept.
+# This is a structural record of what the file held and in what order. It is not
+# restorable material, by design.
+#
+# The edit removed line 11 (andor-parrotos-pc) and kept every other line.
+#
+ssh-rsa <REDACTED-KEY-01> root@purple-server
+ssh-rsa <REDACTED-KEY-02> root@blue-server
+ssh-rsa <REDACTED-KEY-03> root@red-server
+ssh-ed25519 <REDACTED-KEY-04> ansible-control
+ssh-rsa <REDACTED-KEY-05> root@green-server
+ssh-ed25519 <REDACTED-KEY-06> galaxy-pxe-join
+ssh-rsa <REDACTED-KEY-07> root@grey-server
+ssh-ed25519 <REDACTED-KEY-08> jedi-pc
+ssh-ed25519 <REDACTED-KEY-09> mac-air3-dkadi
+ssh-ed25519 <REDACTED-KEY-10> parrot-os-mac
+ssh-ed25519 <REDACTED-KEY-11> andor-parrotos-pc
+ssh-ed25519 <REDACTED-KEY-12> ssh-mcp@docker-blue
+ssh-ed25519 <REDACTED-KEY-13> ai-agent@ubuntu-dev

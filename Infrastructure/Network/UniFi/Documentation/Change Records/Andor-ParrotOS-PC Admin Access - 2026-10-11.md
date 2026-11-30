@@ -11,7 +11,7 @@ On 2026-10-11 I gave Andor-ParrotOS-PC the same admin access as Jedi PC: its own
 
 ## The device
 
-Andor-ParrotOS-PC is Parrot Security 7.4 on ObiPC's hardware, installed in place of ObiPC's Windows 11 domain build for a while. I treat it as a separate machine from ObiPC, and ObiPC's records and objects stay as they are. Its record is [Andor-ParrotOS-PC](../../../../Hardware/Workstations/Andor-ParrotOS-PC.md).
+Andor-ParrotOS-PC is Parrot Security 7.4 on ObiPC's hardware, installed in place of ObiPC's Windows 11 domain build for a while. I treat it as a separate machine from ObiPC, and ObiPC's records and objects stay as they are. Its record is [Andor-ParrotOS-PC](../../../../Hardware/Workstations/Andor.md).
 
 | Item | Value |
 |---|---|
