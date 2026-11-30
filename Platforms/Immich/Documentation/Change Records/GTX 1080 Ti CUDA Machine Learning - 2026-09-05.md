@@ -1,7 +1,7 @@
 # GTX 1080 Ti CUDA Machine Learning
 
 **Created:** 2026-09-05  
-**Last updated:** 2026-09-06
+**Last updated:** 2026-11-23
 
 **Date:** 2026-09-05  
 **Status:** Complete; both re-index jobs ran on 2026-09-06
@@ -69,11 +69,4 @@ I ran Smart Search in All mode and OCR in All mode from the admin UI on 2026-09-
 
 ## Remaining Work
 
-Smart search is empty until the new embeddings exist, and text results stay on the old OCR model until its job runs. From **Administration, Jobs** I still need to run, in this order:
-
-1. **Smart Search: All**. Rebuilds the 1152-dimension CLIP index for every asset.
-2. **OCR: All**. Re-reads text with the server model.
-
-Face detection stays on `buffalo_l`, the model every existing face embedding already came from, so no face job is needed.
-
-Duplicate detection re-runs from the new CLIP embeddings as they land. Until step 1 completes, a search returns nothing, which is expected and not a fault.
+None. Both re-index jobs above ran on 2026-09-06. On 2026-11-23 I replaced `PP-OCRv5_server` with `PP-OCRv6_medium`, because the server model's GPU memory use was what kept failing jobs. [v3.4.2 Update and OCR GPU Memory Fix](v3.4.2%20Update%20and%20OCR%20GPU%20Memory%20Fix%20-%202026-11-23.md).
