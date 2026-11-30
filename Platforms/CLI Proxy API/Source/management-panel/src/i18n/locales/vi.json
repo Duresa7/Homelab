@@ -2517,7 +2517,15 @@
     "balance_of_limit": "trên {{limit}} tháng này",
     "not_reported": "Không có dữ liệu",
     "move_card": "Di chuyển thẻ {{name}} (kéo, hoặc dùng phím mũi tên lên và xuống)",
-    "move_row": "Di chuyển {{name}} (kéo, hoặc dùng phím mũi tên lên và xuống)"
+    "move_row": "Di chuyển {{name}} (kéo, hoặc dùng phím mũi tên lên và xuống)",
+    "models_title": "Mô hình",
+    "models_hint": "Nhấp vào mô hình để sao chép tên",
+    "models_all": "Tất cả tài khoản",
+    "models_shared": "Mọi tài khoản",
+    "models_also": "{{names}} có thêm",
+    "models_loading": "Đang tải mô hình…",
+    "models_none": "Không có danh sách mô hình từ {{names}}",
+    "models_copied": "Đã sao chép {{name}}"
   },
   "command_palette": {
     "title": "Bảng lệnh",

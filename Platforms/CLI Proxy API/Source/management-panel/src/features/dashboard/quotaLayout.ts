@@ -209,3 +209,52 @@ export function quotaBalanceCells(
   }
   return [];
 }
+
+export interface ModelSetGroup<T> {
+  /** The accounts that have exactly these extra models, in row order. */
+  members: T[];
+  models: string[];
+}
+
+export interface ModelSummary<T> {
+  /** Models every loaded account has, in the order the first account lists them. */
+  shared: string[];
+  /** What some accounts have beyond `shared`, one group per distinct set. */
+  extras: ModelSetGroup<T>[];
+  /** Accounts whose list is still loading or failed. */
+  missing: T[];
+}
+
+/**
+ * Splits per-account model lists into what every account shares and what each
+ * account adds, so a card lists the common models once. Accounts with the
+ * same additions are grouped together. `models` is null while unknown.
+ */
+export function summarizeModels<T>(
+  accounts: readonly T[],
+  models: (account: T) => readonly string[] | null
+): ModelSummary<T> {
+  const loaded: { account: T; list: readonly string[] }[] = [];
+  const missing: T[] = [];
+  for (const account of accounts) {
+    const list = models(account);
+    if (list) loaded.push({ account, list });
+    else missing.push(account);
+  }
+  if (loaded.length === 0) return { shared: [], extras: [], missing };
+
+  const sets = loaded.map(({ list }) => new Set(list));
+  const shared = [...new Set(loaded[0].list)].filter((id) => sets.every((set) => set.has(id)));
+  const sharedSet = new Set(shared);
+
+  const extras = new Map<string, ModelSetGroup<T>>();
+  for (const { account, list } of loaded) {
+    const own = [...new Set(list)].filter((id) => !sharedSet.has(id));
+    if (own.length === 0) continue;
+    const signature = [...own].sort().join('\n');
+    const group = extras.get(signature);
+    if (group) group.members.push(account);
+    else extras.set(signature, { members: [account], models: own });
+  }
+  return { shared, extras: [...extras.values()], missing };
+}

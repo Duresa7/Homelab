@@ -5,6 +5,7 @@ import {
   orderIds,
   quotaBalanceCells,
   quotaColumnRows,
+  summarizeModels,
 } from '@/features/dashboard/quotaLayout';
 
 const en: Record<string, string> = {
@@ -142,5 +143,39 @@ describe('dashboard balances', () => {
 
   test('providers without balances report none', () => {
     expect(quotaBalanceCells('antigravity', antigravity, t)).toEqual([]);
+  });
+});
+
+describe('summarizeModels', () => {
+  const lists: Record<string, string[] | null> = {
+    main: ['opus-5-5', 'gemini-4-argon', 'gemini-3.8-flash', 'gpt-oss'],
+    alt: ['opus-5-5', 'gemini-4-argon', 'gemini-3.8-flash', 'gpt-oss'],
+    blue: ['opus-4-6', 'gemini-3.8-flash', 'gpt-oss'],
+    off: null,
+  };
+  const of = (name: string) => lists[name];
+
+  test('lists shared models once and groups accounts with the same additions', () => {
+    const summary = summarizeModels(['main', 'alt', 'blue', 'off'], of);
+    expect(summary.shared).toEqual(['gemini-3.8-flash', 'gpt-oss']);
+    expect(summary.extras).toEqual([
+      { members: ['main', 'alt'], models: ['opus-5-5', 'gemini-4-argon'] },
+      { members: ['blue'], models: ['opus-4-6'] },
+    ]);
+    expect(summary.missing).toEqual(['off']);
+  });
+
+  test('identical accounts have no extras', () => {
+    const summary = summarizeModels(['main', 'alt'], of);
+    expect(summary.shared).toEqual(lists.main!);
+    expect(summary.extras).toEqual([]);
+  });
+
+  test('a single account shares its whole list', () => {
+    expect(summarizeModels(['blue'], of).shared).toEqual(lists.blue!);
+  });
+
+  test('nothing loaded yet', () => {
+    expect(summarizeModels(['off'], of)).toEqual({ shared: [], extras: [], missing: ['off'] });
   });
 });

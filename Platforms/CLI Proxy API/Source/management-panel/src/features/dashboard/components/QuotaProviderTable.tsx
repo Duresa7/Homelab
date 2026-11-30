@@ -7,12 +7,15 @@
  * also moves with the arrow keys. Column headers rename and hide; balance
  * columns are switched on from the card header. An account's nickname is the
  * credential's Note, saved on the server, with the email kept underneath.
+ * The card ends with the models its credentials serve: the ones every account
+ * has, then what particular accounts add.
  */
 
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  IconChevronDown,
   IconEye,
   IconEyeOff,
   IconGripVertical,
@@ -26,10 +29,13 @@ import { columnKey } from '@/stores/useQuotaLayoutStore';
 import { getAuthFileIcon } from '@/features/authFiles/constants';
 import type { QuotaProviderType } from '@/features/quota/providers/types';
 import { formatCountdown, remainingTone } from '@/features/quota/summary';
+import { copyToClipboard } from '@/utils/clipboard';
+import type { CredentialModel, CredentialModels } from '../hooks/useCredentialModels';
 import { useDragReorder } from '../hooks/useDragReorder';
 import {
   QUOTA_BALANCES,
   orderIds,
+  summarizeModels,
   type QuotaBalanceCell,
   type QuotaColumnRow,
 } from '../quotaLayout';
@@ -67,11 +73,20 @@ interface Props {
   connected: boolean;
   /** The dashboard's card list, so this card can be dragged among the others. */
   sections: Reorder;
+  /** A credential's model list by auth file name. */
+  modelsOf: (fileName: string) => CredentialModels;
   /** Reload the credential list after a nickname is saved. */
   onFilesChanged: () => void;
 }
 
-export function QuotaProviderTable({ group, nowMs, connected, sections, onFilesChanged }: Props) {
+export function QuotaProviderTable({
+  group,
+  nowMs,
+  connected,
+  sections,
+  modelsOf,
+  onFilesChanged,
+}: Props) {
   const { t } = useTranslation();
   const resolvedTheme = useThemeStore((state) => state.resolvedTheme);
   const { provider } = group;
@@ -270,6 +285,123 @@ export function QuotaProviderTable({ group, nowMs, connected, sections, onFilesC
           ))}
         </div>
       </div>
+
+      <ModelsFooter provider={provider} rows={rows} modelsOf={modelsOf} />
+    </div>
+  );
+}
+
+const MODELS_OPEN_LIMIT = 30;
+
+const accountLabel = (row: QuotaTableRow) => row.note.trim() || row.email;
+
+function ModelsFooter({
+  provider,
+  rows,
+  modelsOf,
+}: {
+  provider: string;
+  rows: QuotaTableRow[];
+  modelsOf: (fileName: string) => CredentialModels;
+}) {
+  const { t } = useTranslation();
+  const showNotification = useNotificationStore((state) => state.showNotification);
+  const savedOpen = useQuotaLayoutStore((state) => state.modelsOpen[provider]);
+  const setModelsOpen = useQuotaLayoutStore((state) => state.setModelsOpen);
+
+  const active = rows.filter((row) => row.status !== 'disabled');
+  const details = new Map<string, CredentialModel>();
+  const lists = new Map<string, string[] | null>();
+  let loading = false;
+  for (const row of active) {
+    const models = modelsOf(row.fileName);
+    if (models === undefined) loading = true;
+    if (models) for (const model of models) if (!details.has(model.id)) details.set(model.id, model);
+    lists.set(row.key, models && models.length > 0 ? models.map((model) => model.id) : null);
+  }
+  const summary = summarizeModels(active, (row) => lists.get(row.key) ?? null);
+  const failed = summary.missing.filter((row) => modelsOf(row.fileName) !== undefined);
+  if (active.length === 0) return null;
+  // Long lists (Devin serves 60+) start folded so the card stays short.
+  const collapsed = !(savedOpen ?? details.size <= MODELS_OPEN_LIMIT);
+
+  const lines: { key: string; label: string; models: string[] }[] = [];
+  if (summary.shared.length > 0) {
+    lines.push({
+      key: 'shared',
+      label:
+        active.length === 1
+          ? accountLabel(active[0])
+          : summary.extras.length === 0 && summary.missing.length === 0
+            ? t('quota_summary.models_all')
+            : t('quota_summary.models_shared'),
+      models: summary.shared,
+    });
+  }
+  for (const extra of summary.extras) {
+    lines.push({
+      key: extra.members.map((row) => row.key).join('|'),
+      label: extra.members.map(accountLabel).join(', '),
+      models: extra.models,
+    });
+  }
+
+  const copy = (id: string) => {
+    void copyToClipboard(id).then((ok) => {
+      if (ok) showNotification(t('quota_summary.models_copied', { name: id }), 'success');
+    });
+  };
+
+  return (
+    <div className={styles.models}>
+      <button
+        type="button"
+        className={styles.modelsToggle}
+        aria-expanded={!collapsed}
+        onClick={() => setModelsOpen(provider, collapsed)}
+      >
+        <IconChevronDown size={14} className={collapsed ? styles.chevronClosed : undefined} />
+        {t('quota_summary.models_title')}
+        <span className={styles.count}>{details.size}</span>
+        {!collapsed && details.size > 0 ? (
+          <span className={styles.modelsHint}>{t('quota_summary.models_hint')}</span>
+        ) : null}
+      </button>
+      {collapsed ? null : (
+        <div className={styles.modelsBody}>
+          {lines.map((line) => (
+            <div key={line.key} className={styles.modelsLine}>
+              <span className={styles.modelsLabel}>
+                {line.key === 'shared' || active.length === 1
+                  ? line.label
+                  : t('quota_summary.models_also', { names: line.label })}
+              </span>
+              <span className={styles.modelChips}>
+                {line.models.map((id) => {
+                  const name = details.get(id)?.displayName;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={styles.modelChip}
+                      title={name ? `${name} · ${id}` : id}
+                      onClick={() => copy(id)}
+                    >
+                      {id}
+                    </button>
+                  );
+                })}
+              </span>
+            </div>
+          ))}
+          {loading ? <span className={styles.modelsNote}>{t('quota_summary.models_loading')}</span> : null}
+          {failed.length > 0 ? (
+            <span className={styles.modelsNote}>
+              {t('quota_summary.models_none', { names: failed.map(accountLabel).join(', ') })}
+            </span>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 }

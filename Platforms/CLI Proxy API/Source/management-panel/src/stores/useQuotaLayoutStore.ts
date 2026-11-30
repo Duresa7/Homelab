@@ -29,6 +29,8 @@ interface QuotaLayoutState {
   balances: Record<string, boolean>;
   /** Compact default column names ("Gemini 5-hour") instead of the provider's full ones. */
   shortNames: boolean;
+  /** provider -> models footer open; unset follows the card's default. */
+  modelsOpen: Record<string, boolean>;
 
   moveSection: (ids: string[], id: string, beforeId: string | null) => void;
   moveRow: (provider: string, ids: string[], id: string, beforeId: string | null) => void;
@@ -37,6 +39,7 @@ interface QuotaLayoutState {
   toggleColumn: (provider: string, id: string) => void;
   toggleBalance: (provider: string, id: QuotaBalanceId) => void;
   setShortNames: (value: boolean) => void;
+  setModelsOpen: (provider: string, open: boolean) => void;
   resetProvider: (provider: string) => void;
 }
 
@@ -61,6 +64,7 @@ const LAYOUT_DEFAULTS = {
   hidden: {} as Record<string, boolean>,
   balances: {} as Record<string, boolean>,
   shortNames: true,
+  modelsOpen: {} as Record<string, boolean>,
 };
 
 export const useQuotaLayoutStore = create<QuotaLayoutState>()(
@@ -95,6 +99,8 @@ export const useQuotaLayoutStore = create<QuotaLayoutState>()(
           return { balances };
         }),
       setShortNames: (value) => set({ shortNames: value }),
+      setModelsOpen: (provider, open) =>
+        set((state) => ({ modelsOpen: { ...state.modelsOpen, [provider]: open } })),
       resetProvider: (provider) =>
         set((state) => {
           const order = { ...state.order };
@@ -127,6 +133,7 @@ export const useQuotaLayoutStore = create<QuotaLayoutState>()(
         hidden,
         balances,
         shortNames,
+        modelsOpen,
       }) => ({
         sectionOrder,
         rowOrder,
@@ -135,6 +142,7 @@ export const useQuotaLayoutStore = create<QuotaLayoutState>()(
         hidden,
         balances,
         shortNames,
+        modelsOpen,
       }),
     }
   )

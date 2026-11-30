@@ -18,7 +18,7 @@ I run CLI Proxy API as a Docker Compose service on `docker-main`. It moved there
 | Main listener | HTTP on TCP 8317 |
 | Internal URL | `https://aiproxy.alphasecunited.com` |
 | Management page | `https://aiproxy.alphasecunited.com/management.html` |
-| Management panel | My build v1.27.4-homelab.4 from [Source/management-panel](Source/management-panel/README.md), deployed 2026-11-26; SHA-256 `54caa794b939ea071002fa9748c665a6110facec9ac89f394bd998c71a0d9a21` |
+| Management panel | My build v1.27.4-homelab.5 from [Source/management-panel](Source/management-panel/README.md), deployed 2026-11-26; SHA-256 `d86a54da7f46ba6fc12814480fba5a0e11b982ae97f7b5591ccbee0f4070ad18` |
 | Direct fallback | `http://192.168.40.35:8317` |
 | Provider state | 11 files and one subdirectory under `auths/` on 2026-11-13; the service reported six clients from six auth entries on 2026-11-18 |
 
@@ -66,4 +66,4 @@ The [2026-11-18 update](Documentation/Change%20Records/Image%20Update%20-%202026
 
 On 2026-11-19 I deployed [v1.27.4-homelab.2](Documentation/Change%20Records/Devin%20Dashboard%20Quota%20-%202026-11-19.md), which shows Devin's daily and weekly limits on the dashboard instead of "No usage windows".
 
-On 2026-11-26 I deployed [v1.27.4-homelab.4](Documentation/Change%20Records/Dashboard%20Quota%20Tables%20-%202026-11-26.md). The dashboard quota is now one table per provider, with cards, rows and columns I can reorder, renamable and hideable columns, optional Codex and Claude balance columns, and account nicknames taken from each credential's Note.
+On 2026-11-26 I deployed [v1.27.4-homelab.4](Documentation/Change%20Records/Dashboard%20Quota%20Tables%20-%202026-11-26.md). The dashboard quota is now one table per provider, with cards, rows and columns I can reorder, renamable and hideable columns, optional Codex and Claude balance columns, and account nicknames taken from each credential's Note. Later the same day v1.27.4-homelab.5 added a models list under each card, showing the models every account serves and what particular accounts add.

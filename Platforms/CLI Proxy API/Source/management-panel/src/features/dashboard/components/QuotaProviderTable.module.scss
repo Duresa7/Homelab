@@ -676,3 +676,123 @@ a.note {
     transform: rotate(360deg);
   }
 }
+
+// Models the card's credentials serve, under the table.
+.models {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modelsToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+    transition: transform var(--dur-hover) ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset var(--ring);
+  }
+}
+
+.chevronClosed {
+  transform: rotate(-90deg);
+}
+
+.modelsHint {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.modelsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 18px 16px;
+}
+
+.modelsLine {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  gap: 6px 16px;
+  align-items: start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.modelsLabel {
+  padding-top: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.modelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.modelChip {
+  height: 26px;
+  max-width: 100%;
+  padding: 0 9px;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: $font-mono;
+  font-size: 12px;
+  cursor: copy;
+  @include text-ellipsis;
+  transition:
+    color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--text-primary);
+      border-color: var(--primary-color);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+  }
+}
+
+.modelsNote {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}

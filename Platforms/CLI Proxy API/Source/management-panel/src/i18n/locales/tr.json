@@ -2511,7 +2511,15 @@
     "balance_of_limit": "bu ay {{limit}} sınırından",
     "not_reported": "Bildirilmedi",
     "move_card": "{{name}} kartını taşı (sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın)",
-    "move_row": "{{name}} öğesini taşı (sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın)"
+    "move_row": "{{name}} öğesini taşı (sürükleyin veya yukarı ve aşağı ok tuşlarını kullanın)",
+    "models_title": "Modeller",
+    "models_hint": "Adını kopyalamak için bir modele tıklayın",
+    "models_all": "Tüm hesaplar",
+    "models_shared": "Her hesapta",
+    "models_also": "{{names}} ayrıca",
+    "models_loading": "Modeller yükleniyor…",
+    "models_none": "{{names}} model listesi vermedi",
+    "models_copied": "{{name}} kopyalandı"
   },
   "command_palette": {
     "title": "Komut paleti",

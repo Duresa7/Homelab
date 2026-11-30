@@ -2511,7 +2511,15 @@
     "balance_of_limit": "of {{limit}} this month",
     "not_reported": "Not reported",
     "move_card": "Move the {{name}} card (drag it, or press the up and down arrow keys)",
-    "move_row": "Move {{name}} (drag it, or press the up and down arrow keys)"
+    "move_row": "Move {{name}} (drag it, or press the up and down arrow keys)",
+    "models_title": "Models",
+    "models_hint": "Click a model to copy its name",
+    "models_all": "All accounts",
+    "models_shared": "Every account",
+    "models_also": "{{names}} also",
+    "models_loading": "Loading models…",
+    "models_none": "No model list from {{names}}",
+    "models_copied": "Copied {{name}}"
   },
   "command_palette": {
     "title": "Command palette",

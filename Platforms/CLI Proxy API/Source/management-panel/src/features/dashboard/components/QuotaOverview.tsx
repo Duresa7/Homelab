@@ -6,7 +6,8 @@
  * QUOTA_STALE_MS (see useQuotaAutoLoad). Shares the quota store with the quota
  * page, so either page shows what the other already loaded. Card, row and
  * column order, column names, hidden columns and balance columns come from
- * useQuotaLayoutStore (see quotaLayout.ts); account nicknames are notes.
+ * useQuotaLayoutStore (see quotaLayout.ts); account nicknames are notes. Each
+ * card ends with the models its credentials serve (useCredentialModels).
  */
 
 import { useCallback, useMemo } from 'react';
@@ -25,6 +26,7 @@ import type { QuotaProviderType } from '@/features/quota/providers/types';
 import { useQuotaActions } from '@/features/quota/hooks/useQuotaActions';
 import { useQuotaAutoLoad } from '@/features/quota/hooks/useQuotaAutoLoad';
 import { useQuotaBatchLoader } from '@/features/quota/hooks/useQuotaBatchLoader';
+import { useCredentialModels } from '../hooks/useCredentialModels';
 import { useDragReorder } from '../hooks/useDragReorder';
 import { orderIds, quotaBalanceCells, quotaColumnRows } from '../quotaLayout';
 import { QuotaProviderTable, type QuotaTableGroup, type QuotaTableRow } from './QuotaProviderTable';
@@ -111,6 +113,12 @@ export function QuotaOverview({ files, connected, onFilesChanged }: QuotaOvervie
       }) as unknown as Record<QuotaProviderType, Record<string, QuotaCardState>>,
     [antigravityQuota, claudeQuota, codexQuota, devinQuota, kimiQuota, metaQuota, pluginQuota, xaiQuota]
   );
+
+  const modelNames = useMemo(
+    () => entries.filter((entry) => !entry.file.disabled).map((entry) => entry.file.name),
+    [entries]
+  );
+  const modelsOf = useCredentialModels(modelNames, connected && files !== null);
 
   const { batchLoading, loadQuota } = useQuotaBatchLoader();
   const { refreshQuota } = useQuotaActions(!connected);
@@ -230,6 +238,7 @@ export function QuotaOverview({ files, connected, onFilesChanged }: QuotaOvervie
             nowMs={now}
             connected={connected}
             sections={sections}
+            modelsOf={modelsOf}
             onFilesChanged={onFilesChanged}
           />
         ))

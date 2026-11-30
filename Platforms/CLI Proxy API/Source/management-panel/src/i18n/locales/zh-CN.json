@@ -2510,7 +2510,15 @@
     "balance_of_limit": "本月上限 {{limit}}",
     "not_reported": "未提供",
     "move_card": "移动「{{name}}」卡片（拖动，或按上下方向键）",
-    "move_row": "移动「{{name}}」（拖动，或按上下方向键）"
+    "move_row": "移动「{{name}}」（拖动，或按上下方向键）",
+    "models_title": "模型",
+    "models_hint": "点击模型可复制名称",
+    "models_all": "所有账号",
+    "models_shared": "每个账号",
+    "models_also": "{{names}} 另有",
+    "models_loading": "正在加载模型…",
+    "models_none": "{{names}} 未返回模型列表",
+    "models_copied": "已复制 {{name}}"
   },
   "command_palette": {
     "title": "命令面板",

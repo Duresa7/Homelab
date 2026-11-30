@@ -2511,7 +2511,15 @@
     "balance_of_limit": "이번 달 한도 {{limit}}",
     "not_reported": "제공되지 않음",
     "move_card": "{{name}} 카드 이동 (끌거나 위/아래 화살표 키)",
-    "move_row": "{{name}} 이동 (끌거나 위/아래 화살표 키)"
+    "move_row": "{{name}} 이동 (끌거나 위/아래 화살표 키)",
+    "models_title": "모델",
+    "models_hint": "모델을 클릭하면 이름이 복사됩니다",
+    "models_all": "모든 계정",
+    "models_shared": "모든 계정 공통",
+    "models_also": "{{names}} 추가",
+    "models_loading": "모델 불러오는 중…",
+    "models_none": "{{names}}에서 모델 목록을 받지 못했습니다",
+    "models_copied": "{{name}} 복사됨"
   },
   "command_palette": {
     "title": "명령 팔레트",
