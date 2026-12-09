@@ -1,9 +1,9 @@
 # UniFi Local DNS
 
 **Created:** 2026-07-11  
-**Last updated:** 2026-11-16
+**Last updated:** 2026-12-09
 
-The UniFi gateway answers these names for the LAN. Public authoritative DNS stays in Cloudflare and holds none of them. 28 records point at Nginx Proxy Manager on `docker-network` (`192.168.85.2`), five name the Galaxy nodes on MGMT-A, and one names Windows Admin Center on `HQ-MGT01`.
+The UniFi gateway answers these names for the LAN. Public authoritative DNS stays in Cloudflare and holds none of them. 22 records point at Nginx Proxy Manager on `docker-network` (`192.168.85.2`), five name the Galaxy nodes on MGMT-A, and one names Windows Admin Center on `HQ-MGT01`.
 
 **Last verified against the controller:** 2026-11-16, on UniFi Network 11.0.102. `unifi_list_dns_records` returned 34 static records, and every one matched this table on name, type, value, TTL and enabled state. The table had still carried `netbird`, deleted on 2026-11-12, which was the 35th row. Network 11 re-keyed the 30 records created before the upgrade to UUIDs, so the Record ID column now holds the new IDs and the 24-character IDs in older change records no longer match. The four E2B records already had UUIDs and kept them.
 
@@ -11,6 +11,7 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 
 ## Recent changes
 
+- 2026-12-09: I deleted `executor.alphasecunited.com` and `book-digest.executor.apps.alphasecunited.com` through the Network API after retiring the self-hosted Executor; the controller then listed 28 records. [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - 2026-11-17: I deleted `e2b`, `api.e2b`, `sandbox.e2b` and `desktop.e2b.alphasecunited.com` when I retired E2B; the controller then listed 30 records. [E2B Retirement](../../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-16: Readback after the Network 11.0.102 upgrade. I removed the stale `netbird` row and replaced the re-keyed record IDs. No record changed on the controller.
 
@@ -56,8 +57,6 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 | `prometheus.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `7f58d7e8-de44-40e8-85df-5db552588ba6` | Prometheus through NPM |
 | `ts3-manager.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `fc88af5c-c1bb-4d64-a7f9-68bf1a7edf8c` | TS3 Manager through NPM |
 | `aiproxy.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ae0c9def-f37a-40d1-b585-8646b83aefae` | CLI Proxy API on `docker-main` through NPM |
-| `executor.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ae82693b-2b63-410c-b503-840202fa5a48` | Executor 2 on `docker-blue` through NPM proxy host 37 |
-| `book-digest.executor.apps.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `6a63bc53-ceda-4d8e-b97b-f207e9b3ddc6` | Executor 2 app page through NPM wildcard proxy host 38 |
 | `openwebui.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `610d81e6-c42b-4898-853a-8ade4e03c98f` | Open WebUI on `docker-main` through NPM proxy host 28 |
 | `dockhand.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `02405eb4-b5c3-470e-9a9b-473152083d24` | Dockhand on `docker-main` through NPM proxy host 31 |
 | `mesh.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `e96d050f-1da6-426c-affd-53206617734c` | MeshCentral on `docker-blue` through NPM proxy host 29 |

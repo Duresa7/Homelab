@@ -1,7 +1,7 @@
 # UniFi Firewall Policies
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-09
 
 Ahsoka Gateway runs UniFi's zone-based firewall. The controller holds 67 user-defined policies, all enabled: 61 allows and six blocks. On 2026-11-19 I created `Allow monitor-01 to docker-admin exporters` for the new `docker-admin` VM ([docker-admin Provisioning](../../../Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)). Before that, on 2026-11-17, I deleted `Allow monitor-01 to Windows Exporter`, which opened TCP 9182 that nothing served or scraped. Before that, the same day, I merged seven pairs of policies into one each, gave the Management Access VPN the rest of the Admin zone's reach, and put the shared address sets onto Network Lists ([Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md)). Earlier that day, after checking every zone from both sides, I deleted the 64 disabled ones left by the trust zone redesign, the `ubuntu-dev` move and the E2B retirement, and renamed the ten `… (Core)` policies to their plain names, which the deleted originals had held ([Trust Zone Cleanup](../Documentation/Change%20Records/Trust%20Zone%20Cleanup%20-%202026-11-17.md)). On 2026-11-16 a full list returned exactly 90 user-defined names, and with generated policies included it returned 383: my 90, 143 zone-pair defaults, 70 response companions and 80 other predefined policies. I have not recounted the generated policies since. Generated policies are not listed here; the zone defaults are summarised in [zone defaults](zone.md#zone-defaults).
 
@@ -11,6 +11,7 @@ Ahsoka Gateway runs UniFi's zone-based firewall. The controller holds 67 user-de
 
 ## Recent changes
 
+- 2026-12-09: I deleted `Allow docker-blue to security-01 3000` through the Network API, after retiring the Wazuh MCP Server it served. The API then listed 67 user-defined policies. [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - 2026-11-26: New `Allow Tailscale routers to Management`, ALLOW all from `AlphaSec-Core` 192.168.85.3 and 192.168.85.4 to `Internal` 192.168.1.0/24, index 10001, so the two Tailscale subnet routers reach the switches and the AP. [Full Rollout and Subnet Routers](../../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-19: Created `Allow monitor-01 to docker-admin exporters` (`ebe8b0a0-c75d-4a94-9738-017884eb54fa`), TCP IPv4 from `192.168.73.2` in `AlphaSec-Core` to `192.168.50.180` ports 9100 and 9101 in `AlphaSec-Admin`, logging and return traffic on, index 10002. Prometheus reads both docker-admin targets as `up` through it. 66 policies became 67. [docker-admin Provisioning](../../../Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: Deleted `Allow monitor-01 to Windows Exporter` (`b9a77a31-6e87-461e-a169-79cf2aeddbcd`) and its port list `PG-Windows-Exporter`. Prometheus had no target on TCP 9182 and the port timed out on HQ-DC01 even from `AlphaSec-Admin`. 67 policies became 66. [Network List Cleanup](../Documentation/Change%20Records/Network%20List%20Cleanup%20-%202026-11-17.md).
@@ -94,7 +95,6 @@ Every custom policy uses the `Always` schedule. The Source and Destination colum
 | `Allow NPM to Security web UIs` | Yes | ALLOW | 10001 | TCP | `AlphaSec-Core` / 192.168.85.2 | `AlphaSec-Security` / `AG-Security-Hosts` / 443, 8000 |
 | `Allow monitor-01 to Security exporters` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Security` / `AG-Security-Hosts` / `PG-Node-Exporter` |
 | `Allow Automation to Security SSH` | Yes | ALLOW | 10004 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Security` / Any / 22 |
-| `Allow docker-blue to security-01 3000` | Yes | ALLOW | 10005 | TCP | `AlphaSec-Core` / 192.168.40.39 | `AlphaSec-Security` / 192.168.72.2 / 3000 |
 | `Allow monitor-01 to Proxmox monitoring` | Yes | ALLOW | 10000 | TCP | `AlphaSec-Core` / 192.168.73.2 | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 9100, 8006, 3493 |
 | `Allow Automation to Proxmox SSH` | Yes | ALLOW | 10002 | TCP | `AlphaSec-Core` / `AG-Automation-Hosts` | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 22 |
 | `Allow ansible-01 to Proxmox GUI` | Yes | ALLOW | 10003 | TCP | `AlphaSec-Core` / 192.168.40.36 | `AlphaSec-Mgmt` / `AG-Proxmox-Nodes` / 8006 |
