@@ -28,11 +28,11 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [x] **Sign in the agent clients on ubuntu-dev to Executor 2.** Both Claude Code profiles, all three Codex profiles, Copilot CLI and Antigravity signed in on 2026-10-31, and I connected my other two PCs myself. [Clients](Platforms/Executor/README.md#clients).
 
-- [x] **Connect the Sure account in Executor 2.** Moot since 2026-12-09: I retired the self-hosted Executor, and Sure is not in Executor Cloud. [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
+- [x] **Connect the Sure account in Executor 2.** Moot since 2026-12-09: I retired the self-hosted Executor, and Sure is not in Executor Cloud. [Open items](Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
-- [x] **Clean up Dockhand on `docker_blue`.** Done 2026-10-31: the stale `executor` stack is removed and `executor-v2` and `ssh-mcp` are adopted. [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
+- [x] **Clean up Dockhand on `docker_blue`.** Done 2026-10-31: the stale `executor` stack is removed and `executor-v2` and `ssh-mcp` are adopted. [Open items](Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
-- [x] **Fix the live Homarr Executor tile.** Done 2026-10-31: it links to `https://executor.alphasecunited.com`, matching the [tracked shortcut](Archive/Platforms/Homarr/Configuration/App-Shortcuts.json). [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
+- [x] **Fix the live Homarr Executor tile.** Done 2026-10-31: it links to `https://executor.alphasecunited.com`, matching the [tracked shortcut](Archive/Platforms/Homarr/Configuration/App-Shortcuts.json). [Open items](Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
 - [x] **Delete the `mcp-ssh-manager:stable` image from my Forgejo registry.** Done 2026-10-31, with the other leftovers of the old setup. [Open items](Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md#open-items).
 
@@ -79,7 +79,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [ ] **Work out how to fill a login in the T3 Code preview browser without the password appearing in any captured output.** On 2026-09-06 that gap stopped me signing in to the Executor console from the preview, and the fallback was to sign in by hand. Options to evaluate: a browser extension inside the preview browser, a bridge that drives the browser from the shell so the value never crosses into captured output, or a session-cookie handoff, which only moves the exposure from the password to the cookie. [Executor](Platforms/Executor/README.md).
 
-- [x] **Decide whether to maintain a custom Executor build or request a configurable upstream timeout.** Moot since 2026-10-31: Executor 2 replaced 1.6.10 and gives a `call` or `execute` 5 minutes, and ssh-mcp runs a command for up to 240 seconds. [Executor 2 Migration](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md), [1.6.10 timeout record](Platforms/Executor/Documentation/Troubleshooting/Active%20Work%20Timeout%20in%201.6.10%20-%202026-09-21.md).
+- [x] **Decide whether to maintain a custom Executor build or request a configurable upstream timeout.** Moot since 2026-10-31: Executor 2 replaced 1.6.10 and gives a `call` or `execute` 5 minutes, and ssh-mcp runs a command for up to 240 seconds. [Executor 2 Migration](Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md), [1.6.10 timeout record](Archive/Platforms/Executor/Documentation/Troubleshooting/Active%20Work%20Timeout%20in%201.6.10%20-%202026-09-21.md).
 
 ## Active Priorities
 

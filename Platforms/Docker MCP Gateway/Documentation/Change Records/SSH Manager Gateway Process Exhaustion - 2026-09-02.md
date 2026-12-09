@@ -52,4 +52,4 @@ The managed SSH Manager container now lives as long as the gateway. The README's
 
 - [SSH Manager MCP integration](SSH%20Manager%20MCP%20Integration%20-%202026-08-31.md)
 - [SSH Manager fleet reach completion](SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md)
-- [Executor integration separation](../../../Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
+- [Executor integration separation](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)

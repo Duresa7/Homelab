@@ -62,4 +62,4 @@ Two upstream behaviours are worth watching. A gateway release that shares one ma
 - [SSH Manager gateway process exhaustion](SSH%20Manager%20Gateway%20Process%20Exhaustion%20-%202026-09-02.md)
 - [Docker MCP Gateway v2 compatibility rollback](v2%20Compatibility%20Rollback%20-%202026-09-03.md)
 - [SSH Manager MCP integration](SSH%20Manager%20MCP%20Integration%20-%202026-08-31.md)
-- [Executor integration separation](../../../Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
+- [Executor integration separation](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)

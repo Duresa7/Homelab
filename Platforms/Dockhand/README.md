@@ -53,7 +53,7 @@ On 2026-11-19 I removed the leftover `netbird` stack from `docker-network`, envi
 
 ## Executor 2 and ssh-mcp on docker-blue
 
-On 2026-10-31 I removed the stale `executor` stack from `docker-blue`, environment 2, through the stack API with files removed and volumes kept; Executor 1 had already been removed from the host. I adopted `executor-v2` and `ssh-mcp` from normalized definitions under `imported/docker_blue/`, written root-only at mode 0600 straight from `docker-blue` so their resolved secrets never left the two hosts. Both containers kept running throughout. [Executor 2 Migration](../Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
+On 2026-10-31 I removed the stale `executor` stack from `docker-blue`, environment 2, through the stack API with files removed and volumes kept; Executor 1 had already been removed from the host. I adopted `executor-v2` and `ssh-mcp` from normalized definitions under `imported/docker_blue/`, written root-only at mode 0600 straight from `docker-blue` so their resolved secrets never left the two hosts. Both containers kept running throughout. [Executor 2 Migration](../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
 
 On 2026-12-09 I removed four stacks left by retired services through the stack API, with files removed and volumes kept: `docker-mcp-gateway`, `executor-v2` and `ssh-mcp` on `docker-blue`, and `wazuh-mcp-server` on `security-01`. Each preview listed no named volumes. [Retired MCP Leftovers Cleanup](../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 

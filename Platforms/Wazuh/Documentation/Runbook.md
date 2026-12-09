@@ -5,7 +5,7 @@
 
 ## Manager Health
 
-Run these as `ssh dkadi@192.168.72.2` (`security-01`) from `ubuntu-dev`; ssh-mcp, whose `security_01` profile this step used, was retired on 2026-12-06. Expected units are enabled/active and expected listeners are TCP 1514, 1515, 443, and 55000:
+Run these as `ssh dkadi@192.168.72.2` (`security-01`) from `ubuntu-dev`. Expected units are enabled/active and expected listeners are TCP 1514, 1515, 443, and 55000:
 
 ```bash
 systemctl is-active wazuh-manager wazuh-indexer wazuh-dashboard
@@ -39,7 +39,7 @@ Grey, Purple, Blue, Red, and Green set `WAZUH_AGENT_GROUP=default,proxmox`. Veri
 
 ## MCP Server
 
-I retired the Wazuh MCP Server on 2026-12-09, so its checks and rebuild steps are gone from this runbook: [MCP Server Retirement](Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md). Nothing on `security-01` should listen on port 3000. The build is kept in [Configuration/MCP Server](../Configuration/MCP%20Server/README.md), and the removed steps are in this file's history.
+I retired the Wazuh MCP Server on 2026-12-09, so its checks and rebuild steps are gone from this runbook: [MCP Server Retirement](../../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md). Nothing on `security-01` should listen on port 3000. The build is kept in [Configuration/MCP Server](../../../Archive/Platforms/Wazuh/Configuration/MCP%20Server/README.md), and the removed steps are in this file's history.
 
 ## Remove an Obsolete Agent
 

@@ -5,7 +5,7 @@
 
 **Historical since 2026-12-09.** I retired the self-hosted Executor 2 these steps cover and deleted `/opt/docker/executor-v2`; agents now use the `executor` CLI signed in to Executor Cloud. [Retirement and Move to Executor Cloud](Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). The rest of this file describes the server as it ran.
 
-These steps cover Executor 2 on `docker-blue` (`192.168.40.39`). The current state is on the [platform front page](../README.md). Executor 1's procedures went with it on 2026-10-31 and are in this file's history.
+These steps cover Executor 2 on `docker-blue` (`192.168.40.39`). Its records are listed on the [archived platform page](../README.md). Executor 1's procedures went with it on 2026-10-31 and are in this file's history.
 
 ## Deployment Layout
 

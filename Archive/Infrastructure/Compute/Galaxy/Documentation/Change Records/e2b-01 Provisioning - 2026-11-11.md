@@ -58,7 +58,7 @@ The three account playbooks read a mode-`0600` vars file staged from my password
 
 ## 3. ssh-mcp
 
-I added profile `e2b_01` to [config.toml](../../../../../../Platforms/SSH%20MCP/Configuration/config.toml) as `dkadi` with the shared key. I took the host's three public keys from its own key files through the QEMU guest agent rather than `ssh-keyscan`, replaced the stale `192.168.80.30` lines in `/opt/docker/ssh-mcp/known_hosts`, and appended `SSH_MCP_E2B_01_SUDO_PASSWORD` to `ssh-mcp.env` from a `0600` file staged from my password manager and shredded after use. The install script reported `profiles: 26`, `pins: 26`, `sudo passwords: 12`, and I recreated the container through Ansible on `docker-blue`, outside ssh-mcp. `privileged-command` through `e2b_01` returned `0`, `root` and `e2b-01`.
+I added profile `e2b_01` to [config.toml](../../../../../Platforms/SSH%20MCP/Configuration/config.toml) as `dkadi` with the shared key. I took the host's three public keys from its own key files through the QEMU guest agent rather than `ssh-keyscan`, replaced the stale `192.168.80.30` lines in `/opt/docker/ssh-mcp/known_hosts`, and appended `SSH_MCP_E2B_01_SUDO_PASSWORD` to `ssh-mcp.env` from a `0600` file staged from my password manager and shredded after use. The install script reported `profiles: 26`, `pins: 26`, `sudo passwords: 12`, and I recreated the container through Ansible on `docker-blue`, outside ssh-mcp. `privileged-command` through `e2b_01` returned `0`, `root` and `e2b-01`.
 
 ## 4. Gateway intrusion prevention blocked SSH
 

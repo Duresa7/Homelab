@@ -16,13 +16,13 @@ I run Wazuh 4.14.10 as an all-in-one install (manager, indexer and dashboard) on
 | Detection | File integrity monitoring per group ([widened 2026-08-29](Documentation/Change%20Records/File%20Integrity%20Monitoring%20Widening%20-%202026-08-29.md)), local rule 100200 against a weekly MalwareBazaar hash list, and the VirusTotal integration ([Malware Detection - 2026-08-29](Documentation/Change%20Records/Malware%20Detection%20-%202026-08-29.md)) |
 | Indexer retention | ISM policy `wazuh-retention-15d` deletes `wazuh-alerts-*`, `wazuh-archives-*`, `wazuh-monitoring-*` and `wazuh-statistics-*` indices 15 days after creation ([Indexer 15-Day Retention - 2026-11-12](Documentation/Change%20Records/Indexer%2015-Day%20Retention%20-%202026-11-12.md)); `wazuh-states-*` is not covered |
 | Splunk forwarding | A Universal Forwarder on `security-01` ships `/var/ossec/logs/alerts/alerts.json` to `splunk-siem` `192.168.72.3:9997`, index `wazuh`, 30-day retention ([Alert Forwarding to Splunk - 2026-08-29](Documentation/Change%20Records/Alert%20Forwarding%20to%20Splunk%20-%202026-08-29.md)); four Wazuh saved searches in Splunk post to Discord |
-| MCP | None. Wazuh MCP Server 4.3.0 and its `wazuh-mcp-api` and `wazuh-mcp-indexer` accounts were removed on 2026-12-09 ([MCP Server Retirement - 2026-12-09](Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md)) |
+| MCP | None. Wazuh MCP Server 4.3.0 and its `wazuh-mcp-api` and `wazuh-mcp-indexer` accounts were removed on 2026-12-09 ([MCP Server Retirement - 2026-12-09](../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md)) |
 
 On 2026-09-11 the weekly hash refresh terminated the manager's processes. I restored the manager, and the refresh now restarts it through systemd. The [incident record](../../Security/Incidents/Wazuh/Manager%20Processes%20Terminated%20by%20Hash%20Refresh%20-%202026-09-11.md) holds the cause, verification and monitoring follow-up.
 
 ## Layout
 
-- `Configuration/`: reference to the live endpoints, paths, agent state, agent group fragments, detection rules, the indexer retention policy, the Splunk forwarder files and the retired MCP deployment.
+- `Configuration/`: reference to the live endpoints, paths, agent state, agent group fragments, detection rules, the indexer retention policy and the Splunk forwarder files.
 - `Source/agent-deployment/`: idempotent Ansible deployment for the Linux fleet.
 - `Scripts/`: the weekly known-bad hash list refresh and its systemd timer.
 - `Documentation/Runbook.md`: health checks, enrollment and recovery.
@@ -37,7 +37,7 @@ On 2026-09-11 the weekly hash refresh terminated the manager's processes. I rest
 | Depends on | What for |
 |---|---|
 | Galaxy, `grey-server` | VM 200 compute and `ssd-lvm1` storage, VLAN tag 72, QEMU guest agent, VM firewall |
-| UniFi | Gateway and DNS `192.168.72.1`; zone policies that allow agents to TCP 1514 and 1515, NPM `192.168.85.2` to the dashboard on 443, and `Allow docker-blue to security-01 3000`, left from the retired MCP server and still to be deleted. No WAN-inbound policy or port forward exists for Wazuh |
+| UniFi | Gateway and DNS `192.168.72.1`; zone policies that allow agents to TCP 1514 and 1515, and NPM `192.168.85.2` to the dashboard on 443. No WAN-inbound policy or port forward exists for Wazuh |
 | Internet egress | Wazuh package repository (disabled on agents after install), abuse.ch MalwareBazaar for the weekly hash list, the VirusTotal API |
 | `splunk-siem` | Receiving port 9997 for the forwarded alerts |
 | Nginx Proxy Manager | `wazuh.alphasecunited.com` with the wildcard certificate |
@@ -57,4 +57,4 @@ NPM presents the Let's Encrypt wildcard certificate to internal dashboard client
 
 Enrollment history is in [Endpoint Agent Removal - 2026-07-13](Documentation/Change%20Records/Endpoint%20Agent%20Removal%20-%202026-07-13.md), [Endpoint Re-enrollment - 2026-07-13](Documentation/Change%20Records/Endpoint%20Re-enrollment%20-%202026-07-13.md), [Agent Fleet Deployment - 2026-08-03](Documentation/Change%20Records/Agent%20Fleet%20Deployment%20-%202026-08-03.md) and [docker-main Agent Re-enrollment - 2026-09-06](Documentation/Change%20Records/docker-main%20Agent%20Re-enrollment%20-%202026-09-06.md). I removed the Kasm identity 012 on 2026-08-19, `debian-dev` identity 019 on 2026-08-14 and `game-01` identity 018 on 2026-09-12.
 
-The retired Executor integration and its two upstream compatibility patches are documented in [MCP Server and Executor Integration - 2026-09-03](Documentation/Change%20Records/MCP%20Server%20and%20Executor%20Integration%20-%202026-09-03.md); its removal is in [MCP Server Retirement - 2026-12-09](Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
+The retired Executor integration and its two upstream compatibility patches are documented in [MCP Server and Executor Integration - 2026-09-03](../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20and%20Executor%20Integration%20-%202026-09-03.md); its removal is in [MCP Server Retirement - 2026-12-09](../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).

@@ -1,7 +1,7 @@
 # Archive
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-09
 
 I keep retired records under their original category, so the old owner and date stay obvious. Current records stay with their owner; this directory is not a holding area for files that lack a clear location.
 
@@ -9,6 +9,9 @@ I keep retired records under their original category, so the old owner and date 
 
 | System | Retained records |
 |---|---|
+| Self-hosted Executor | [Platform README](Platforms/Executor/README.md), [retirement and move to Executor Cloud](Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md), change and troubleshooting records for Executor 1 and 2, the runbook, Compose reference and [backup](Backups/docker-blue-executor-v2-docker-compose-2026-11-02.yml), the bearer app scripts and the [rolling image incident](Security/Incidents/Executor/Rolling%20Image%20Lost%20Data%20Directory%20Access%20-%202026-10-05.md); `/opt/docker/executor-v2` on `docker-blue`, NPM hosts 37 and 38, certificate 2, its DNS records, uptime probe, fleet-update entry and agent client entries removed on 2026-12-09. [Executor Cloud](../Platforms/Executor/README.md) replaced it |
+| Wazuh MCP Server | [Configuration and Compose project](Platforms/Wazuh/Configuration/MCP%20Server/README.md), [Executor integration](Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20and%20Executor%20Integration%20-%202026-09-03.md) and [retirement record](Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md); the container, image, project folder, its Manager and Indexer accounts, its firewall policy and its Forgejo image removed on 2026-12-09. [Wazuh](../Platforms/Wazuh/README.md) itself stays |
+| ssh-mcp | [Platform README](Platforms/SSH%20MCP/README.md), [retirement record](Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md), deployment and profile records, the runbook, Compose, Dockerfile and configuration, scripts and the fleet smoke test; the container, its keys, the Executor `ssh` app and its key on every host removed on 2026-12-06. Agents now use plain `ssh` from `ubuntu-dev` |
 | E2B | [Platform README](Platforms/E2B/README.md), [retirement record](Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md), deployment, template and scripts, the [`e2b-01` provisioning record](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md) and the [archived guest](Operations/Inventory/Galaxy/E2B%2001%20Archived%20Guest%20-%202026-11-17.md); VM 113, NPM hosts 39 to 42, certificate 3, four DNS names, Wazuh agent `022`, the ssh-mcp profile and the Ansible entries removed on 2026-11-17 |
 | NetBird | [Platform README](Platforms/Netbird/README.md), [retirement record](Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md), deployment and change records, and the [walkthrough](Guides/NetBird.md); the control plane on `docker-network`, its data, the routing-peer client, proxy host 1, the DNS name, the uptime probe and the fleet-update entry removed on 2026-11-12 |
 | Homarr | [Platform README](Platforms/Homarr/README.md), [retirement record](Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md), deployment and integration records, and [placement research](Infrastructure/Compute/Galaxy/Documentation/Homarr%20Placement%20Research%20-%202026-09-27.md); deployment, data, proxy host, DNS name, firewall access, Proxmox account, Gluetun control API and stored credentials removed on 2026-11-01 |

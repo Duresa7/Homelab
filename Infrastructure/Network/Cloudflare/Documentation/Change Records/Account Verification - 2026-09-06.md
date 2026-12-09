@@ -21,7 +21,7 @@ I verified the Cloudflare account twice on 2026-09-06. In the morning the only E
 
 ## Account readback
 
-In the evening I read the account itself through the new `Cloudflare Account MCP` Executor integration, which wraps the REST API, and everything above held. The [Executor change record](../../../../../Platforms/Executor/Documentation/Change%20Records/Cloudflare%20Account%20MCP%20Integration%20-%202026-09-06.md) covers how that connection came to exist.
+In the evening I read the account itself through the new `Cloudflare Account MCP` Executor integration, which wraps the REST API, and everything above held. The [Executor change record](../../../../../Archive/Platforms/Executor/Documentation/Change%20Records/Cloudflare%20Account%20MCP%20Integration%20-%202026-09-06.md) covers how that connection came to exist.
 
 - The account holds exactly the four zones, all active on the Free plan and all on the same two nameservers. Record counts: `alphasecunited.com` 21, `alphsec.com` 2, `duresakadi.com` 2, `duresakadi.me` 11. `duresakadi.me` is the one paused zone: Cloudflare still answers its DNS, but the proxy is bypassed, so its four apex addresses and `www` are served DNS-only regardless of the orange cloud on each record.
 - `alphsec.com` holds only the two proxied CNAMEs into the tunnel, `coolify-a1.alphsec.com` and `*.alphsec.com`, matching [edge-01](../../Configuration/edge-01.md).

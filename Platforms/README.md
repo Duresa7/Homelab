@@ -23,7 +23,7 @@ This directory holds my deployed applications and services, one folder per platf
 | [Docker MCP Gateway](Docker%20MCP%20Gateway/README.md) | Retired 2026-12-06 | The v0.43.3 gateway and UniFi Network MCP that ran on `docker-blue` |
 | [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages the Docker hosts through six Hawser agents |
 | [Hermes Agent](Hermes%20Agent/README.md) | hermes-01, stopped and being discontinued | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
-| [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord` and `book-digest` apps, since 2026-12-09; the self-hosted Executor 2 on `docker-blue` is retired |
+| [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord`, `book-digest` and `unifi` apps, since 2026-12-09 |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |
 | [Immich](Immich/README.md) | docker-main | Immich 3.4.2, photo library with NVENC transcoding on the GTX 1080 Ti |
 | [Media Stack](Media%20Stack/README.md) | media-01 | Jellyfin 12.2.0, Seerr 3.5.0, Sonarr, Radarr, Prowlarr, FlareSolverr and qBittorrent behind Gluetun |
@@ -38,7 +38,6 @@ This directory holds my deployed applications and services, one folder per platf
 | [RustDesk](RustDesk/README.md) | docker-blue | Self-hosted remote desktop, `hbbs` and `hbbr` 1.1.16 |
 | [Samba](Samba/README.md) | ubuntu-dev | File server for my own machines |
 | [Splunk](Splunk/README.md) | splunk-siem | Splunk Enterprise 10.4.0 with Enterprise Security 8.5.1 and SC4S |
-| [SSH MCP](SSH%20MCP/README.md) | Retired 2026-12-06 | ssh-mcp 2.22.0, the agents' SSH path through Executor; agents now use `ssh dkadi@<host>` from `ubuntu-dev` |
 | [Sure](Sure/README.md) | docker-main | Sure 0.7.5-hotfix.1 personal finance tracker at `sure.alphasecunited.com`, deployed 2026-10-05 |
 | [Tailscale](Tailscale/README.md) | Hosted tailnet; clients on every node and running Linux server, routers `ts-router-01` and `ts-router-02` | Remote-access overlay since 2026-11-26: Tailscale SSH 1.104.7 by MagicDNS name, subnet routes to UniFi gear and NPM |
 | [TeamSpeak Hosting](Teamspeak%20Hosting/README.md) | alpha-prod-01 | Two TeamSpeak 3 Server 3.13.8 instances published through Playit, with TS3 Manager |

@@ -3,13 +3,13 @@
 **Created:** 2026-07-22  
 **Last updated:** 2026-12-09
 
-On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. Their UniFi DNS records are still in place until I delete them.
+On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. Their UniFi DNS records are still in place until I delete them.
 
 On 2026-11-12 I deleted NetBird's host 1, `netbird.alphasecunited.com`, when I [retired NetBird](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md). The active host count is 28, the rows below, and the database holds 14 soft-deleted rows.
 
 On 2026-11-11 I added hosts 39 to 42 and certificate 3 for the E2B Embed trial on `e2b-01`; on 2026-11-17 I deleted all four and the certificate when I retired E2B ([Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md)). The API then listed 24 hosts, the rows below.
 
-On 2026-11-02 I added host 38, `*.executor.apps.alphasecunited.com`, for Executor 2's app pages, with its own certificate 2. The active host count is 25: the 24 rows below plus NetBird (ID 1). The database holds 38 rows, 13 of them soft-deleted. UniFi local DNS has no wildcard, so each app page has its own A record: [app page domain](../../Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md).
+On 2026-11-02 I added host 38, `*.executor.apps.alphasecunited.com`, for Executor 2's app pages, with its own certificate 2. The active host count is 25: the 24 rows below plus NetBird (ID 1). The database holds 38 rows, 13 of them soft-deleted. UniFi local DNS has no wildcard, so each app page has its own A record: [app page domain](../../../Archive/Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md).
 
 On 2026-11-01 I deleted Homarr's host 34, `dashboard.alphasecunited.com`, when I [retired Homarr](../../../Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md). The active host count is 24: the 23 rows below plus NetBird (ID 1). The database holds 37 rows, 13 of them soft-deleted. UniFi holds 24 local A records pointing at `192.168.85.2`, one per live host.
 
@@ -48,7 +48,7 @@ NPM administration stays at `http://192.168.85.2:81` without a domain name.
 
 The implementation and rollback record is [Internal HTTPS Service Onboarding - 2026-07-22](../Documentation/Change%20Records/Internal%20HTTPS%20Service%20Onboarding%20-%202026-07-22.md).
 
-I replaced host 27 with host 37 on 2026-10-31: [Executor 2 Migration - 2026-10-31](../../Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
+I replaced host 27 with host 37 on 2026-10-31: [Executor 2 Migration - 2026-10-31](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
 
 I added App Portal as proxy host 32 on 2026-09-19: [Internal HTTPS, ObiPC Enrollment and the First Self-Update - 2026-09-19](../../App%20Portal/Documentation/Change%20Records/Internal%20HTTPS%2C%20ObiPC%20Enrollment%20and%20the%20First%20Self-Update%20-%202026-09-19.md).
 

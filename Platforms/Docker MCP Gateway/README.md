@@ -5,7 +5,7 @@
 
 **Retired on 2026-12-06.** The gateway, the UniFi server and the Executor `unifi` app are gone: [UniFi MCP Retirement](Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md). The rest of this page describes the service as it ran.
 
-I ran a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network MCP. Until 2026-10-31 a second endpoint served SSH Manager MCP; [ssh-mcp](../SSH%20MCP/README.md) replaced it and I removed SSH Manager and its gateway: [SSH Manager Retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
+I ran a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network MCP. Until 2026-10-31 a second endpoint served SSH Manager MCP; [ssh-mcp](../../Archive/Platforms/SSH%20MCP/README.md) replaced it and I removed SSH Manager and its gateway: [SSH Manager Retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
 
 ## Current State
 
@@ -66,8 +66,8 @@ Routine checks and image updates are in the [Runbook](Documentation/Runbook.md).
 - [Archived SSH Manager configuration](../../Archive/Platforms/Docker%20MCP%20Gateway/)
 - [Dockhand registry and agent cutover](../Dockhand/Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md), which moved both server images to Forgejo
 - [Troubleshooting index](Documentation/Troubleshooting/README.md)
-- [Executor integration](../Executor/Documentation/Change%20Records/Docker%20MCP%20Gateway%20Integration%20-%202026-08-31.md), and since 2026-10-31 the [Executor 2 `unifi` app](../Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md)
-- [Executor integration separation](../Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
+- [Executor integration](../../Archive/Platforms/Executor/Documentation/Change%20Records/Docker%20MCP%20Gateway%20Integration%20-%202026-08-31.md), and since 2026-10-31 the [Executor 2 `unifi` app](../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md)
+- [Executor integration separation](../../Archive/Platforms/Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
 
 ## Upstream
 

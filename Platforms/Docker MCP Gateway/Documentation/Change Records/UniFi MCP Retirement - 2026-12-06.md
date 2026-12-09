@@ -9,11 +9,11 @@
 
 ## Outcome
 
-I retired the UniFi MCP. Nothing in the lab reaches the UniFi controller through an MCP any more; changes to UniFi go through the controller's own interface. The gateway served UniFi alone since SSH Manager left it on 2026-10-31, so the whole stack went. ssh-mcp was retired the same day: [ssh-mcp Retirement](../../../SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md).
+I retired the UniFi MCP. Nothing in the lab reaches the UniFi controller through an MCP any more; changes to UniFi go through the controller's own interface. The gateway served UniFi alone since SSH Manager left it on 2026-10-31, so the whole stack went. ssh-mcp was retired the same day: [ssh-mcp Retirement](../../../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md).
 
 ## 1. Executor app
 
-`tools.executor.apps.get` on `app_955ef9be-057a-4db3-820a-b1bdcdf7cd3b` returned slug `unifi` with the `192.168.40.39:8811` endpoint. `tools.executor.apps.remove` returned that ID, and a `search` for `unifi list networks` afterwards listed no `tools.unifi` paths. I removed the `unifi` entry from [bearer-apps.config.mjs](../../../Executor/Scripts/bearer-apps.config.mjs) so a redeploy does not recreate it.
+`tools.executor.apps.get` on `app_955ef9be-057a-4db3-820a-b1bdcdf7cd3b` returned slug `unifi` with the `192.168.40.39:8811` endpoint. `tools.executor.apps.remove` returned that ID, and a `search` for `unifi list networks` afterwards listed no `tools.unifi` paths. I removed the `unifi` entry from [bearer-apps.config.mjs](../../../../Archive/Platforms/Executor/Scripts/bearer-apps.config.mjs) so a redeploy does not recreate it.
 
 ## 2. Service
 

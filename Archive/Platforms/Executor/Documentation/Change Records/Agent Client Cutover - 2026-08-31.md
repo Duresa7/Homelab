@@ -46,4 +46,4 @@ Codex, the default Claude Code profile, and Claude Alt now use Executor as their
 - [Codex Model Context Protocol](https://developers.openai.com/codex/extend/mcp)
 - [Claude Code MCP](https://code.claude.com/docs/en/mcp)
 - [MCP integration separation](MCP%20Integration%20Separation%20-%202026-08-31.md)
-- [SSH Manager fleet reach completion](../../../Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md)
+- [SSH Manager fleet reach completion](../../../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md)

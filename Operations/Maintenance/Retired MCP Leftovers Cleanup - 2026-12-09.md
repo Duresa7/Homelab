@@ -9,7 +9,7 @@
 
 ## Outcome
 
-Nothing those four services used is left in UniFi, Dockhand or Forgejo, and their stored credentials are archived. The retirement records are [ssh-mcp](../../Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md), [UniFi MCP](../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md), [Executor](../../Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md) and [Wazuh MCP Server](../../Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
+Nothing those four services used is left in UniFi, Dockhand or Forgejo, and their stored credentials are archived. The retirement records are [ssh-mcp](../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md), [UniFi MCP](../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md), [Executor](../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md) and [Wazuh MCP Server](../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
 
 ## 1. UniFi
 

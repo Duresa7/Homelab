@@ -70,7 +70,7 @@ I also removed `parrot-os-mac` from the two root files that held it, deleting ex
 
 On `ubuntu-dev` I appended Andor's key as `andor` to `ai-agent`'s `authorized_keys`, so Andor reaches the workstation the way Jedi PC does. `ssh-keygen -lf` lists `mac-air3-dkadi`, `jedi-pc`, `ansible-control`, `ssh-mcp@docker-blue` and `andor`. Andor had no known-hosts entry for `ubuntu-dev`, so its first login asks to accept the host key.
 
-I retired ssh-mcp later the same day and removed its key from every file above: [ssh-mcp Retirement](../../../SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md).
+I retired ssh-mcp later the same day and removed its key from every file above: [ssh-mcp Retirement](../../../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md).
 
 ## Open
 

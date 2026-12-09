@@ -57,7 +57,7 @@ Onboarding through `ssh-key-automation` added the key to nine guests and `docker
 
 From `docker-blue`, `ssh -i keys/ssh-mcp-docker-blue -o IdentitiesOnly=yes` logged in to all 18 running targets. Then I switched `keyRef` on those 18 profiles in `config/config.toml`. My first `awk` also stripped the quotes from all 26 `name` lines. The diff count (44 lines, not 18) showed it before ssh-mcp read the file, so I regenerated it from the backup. The second diff was exactly the 18 `keyRef` lines, and `tomllib` parsed 26 profiles with 18 on the new key. A detached `docker restart ssh-mcp` followed. `/health` answered `configured: true`, and all 18 profiles returned the expected account. The 8 others failed exactly as before: `app_01`, `hermes_01`, `e2b_01`, `hq_dc02`, `hq_mgt01` and `obipc` with no route, `macbook_pro` and `surface_pro` with timeouts. The sshd logs on `grey-server`, `media-01`, `ubuntu-dev`, Andor-ParrotOS-PC and `ansible-01` show the logins as `SHA256:5fpN5o…` from `192.168.40.39`.
 
-The tracked [config.toml](../../../../../Platforms/SSH%20MCP/Configuration/config.toml) and `/opt/docker/ssh-mcp/config.unpinned.toml` got the same 18-line change and match by MD5 (`0929627e…`), so a reinstall keeps it. Backups on the host: `config/config.toml.bak-2026-11-17-pass3`, `config.unpinned.toml.bak-2026-11-17-pass3`.
+The tracked [config.toml](../../../../../Archive/Platforms/SSH%20MCP/Configuration/config.toml) and `/opt/docker/ssh-mcp/config.unpinned.toml` got the same 18-line change and match by MD5 (`0929627e…`), so a reinstall keeps it. Backups on the host: `config/config.toml.bak-2026-11-17-pass3`, `config.unpinned.toml.bak-2026-11-17-pass3`.
 
 ## Step 4: the `ubuntu-dev` key
 

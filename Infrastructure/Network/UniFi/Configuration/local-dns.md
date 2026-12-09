@@ -19,11 +19,11 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 
 - 2026-11-11: I added `e2b.alphasecunited.com` (`fa4e90f0-8ec5-4ab1-89af-7428e900102a`), `api.e2b.alphasecunited.com` (`0f41c33c-c3da-4416-80f0-974d524a74c1`) and `sandbox.e2b.alphasecunited.com` (`7e423abc-2a58-4e08-bff5-18674fe56a32`) for the E2B Embed trial, A records to `192.168.85.2`. Each resolves there from `ubuntu-dev`. E2B clients also need `E2B_SANDBOX_URL`, because the SDK otherwise addresses `<port>-<sandbox id>.e2b.alphasecunited.com` and these records cannot hold a wildcard. [Embed Trial Deployment](../../../../Archive/Platforms/E2B/Documentation/Change%20Records/Embed%20Trial%20Deployment%20-%202026-11-11.md).
 
-- 2026-11-02: I added `book-digest.executor.apps.alphasecunited.com`, record `6ae87f44e2482aecb9604963`, the first Executor 2 app page. It resolves to `192.168.85.2`, where NPM wildcard host 38 forwards it to Executor. [App page domain](../../../../Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md).
+- 2026-11-02: I added `book-digest.executor.apps.alphasecunited.com`, record `6ae87f44e2482aecb9604963`, the first Executor 2 app page. It resolves to `192.168.85.2`, where NPM wildcard host 38 forwards it to Executor. [App page domain](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md).
 
 - 2026-11-01: I deleted `dashboard.alphasecunited.com`, record `6ab90b1425574794b9328224`, when I retired Homarr. Neither the gateway at `192.168.1.1` nor `1.1.1.1` answers for the name. [Retirement](../../../../Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md).
 
-- 2026-10-31: I added `executor.alphasecunited.com` for Executor 2 through NPM, record `6ae628c8e2482aecb95a2c9b`, and deleted Executor 1's `mcp.alphasecunited.com`, record `6a94416df9e5db24858d3005`. The gateway resolver at `192.168.40.1` no longer answers for the old name. [Executor 2 Migration](../../../../Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
+- 2026-10-31: I added `executor.alphasecunited.com` for Executor 2 through NPM, record `6ae628c8e2482aecb95a2c9b`, and deleted Executor 1's `mcp.alphasecunited.com`, record `6a94416df9e5db24858d3005`. The gateway resolver at `192.168.40.1` no longer answers for the old name. [Executor 2 Migration](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
 
 - 2026-10-05: I added `sure.alphasecunited.com` for Sure through NPM, record `6ac3e46b25574794b94ddd9b`. Before the change the controller listed 30 records with 24 pointing at NPM. [Sure deployment](../../../../Platforms/Sure/Documentation/Change%20Records/Deployment%20-%202026-10-05.md).
 
@@ -75,15 +75,15 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 | 2026-11-12 | `netbird` removed | [NetBird Retirement](../../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md) |
 | 2026-11-11 | `desktop.e2b` added | [Extra Templates and Disk Growth](../../../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md) |
 | 2026-11-11 | `e2b`, `api.e2b` and `sandbox.e2b` added | [Embed Trial Deployment](../../../../Archive/Platforms/E2B/Documentation/Change%20Records/Embed%20Trial%20Deployment%20-%202026-11-11.md) |
-| 2026-11-02 | `book-digest.executor.apps` added | [App page domain](../../../../Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md) |
-| 2026-10-31 | `executor` added; `mcp` removed | [Executor 2 Migration](../../../../Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md) |
+| 2026-11-02 | `book-digest.executor.apps` added | [App page domain](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/App%20Page%20Domain%20-%202026-11-02.md) |
+| 2026-10-31 | `executor` added; `mcp` removed | [Executor 2 Migration](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md) |
 | 2026-09-21 | `weebarr` added; absent by 2026-09-24 | [Weebarr Deployment](../../../../Archive/Platforms/Weebarr/Documentation/Change%20Records/Deployment%20-%202026-09-21.md) |
 | 2026-09-15 | Dockge record replaced by `dockhand` | [Dockge Replacement](../../../../Platforms/Dockhand/Documentation/Change%20Records/Dockge%20Replacement%20-%202026-09-15.md) |
 | 2026-09-13 | `mesh` added | [MeshCentral Internal HTTPS](../../../../Platforms/MeshCentral/Documentation/Change%20Records/Internal%20HTTPS%20Through%20Nginx%20Proxy%20Manager%20-%202026-09-13.md) |
 | 2026-09-12 | `hq-mgt01.ad` added | [WAC Deployment](../../../../Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md) |
 | 2026-09-12 | `games` and `wings` removed | [Game 01 Retirement](../../../../Archive/Platforms/Game%20Servers/Documentation/Change%20Records/Game%2001%20Retirement%20-%202026-09-12.md) |
 | 2026-09-04 | `openwebui` added | [Open WebUI Internal HTTPS](../../../../Platforms/Nginx%20Proxy%20Manager/Documentation/Change%20Records/Open%20WebUI%20Internal%20HTTPS%20-%202026-09-05.md) |
-| 2026-08-30 | `mcp` added | [Executor Initial Deployment](../../../../Platforms/Executor/Documentation/Change%20Records/Initial%20Deployment%20-%202026-08-30.md) |
+| 2026-08-30 | `mcp` added | [Executor Initial Deployment](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/Initial%20Deployment%20-%202026-08-30.md) |
 | 2026-08-19 | Kasm record deleted | [Kasm Workspaces Decommission](../../../../Archive/Platforms/Kasm%20Workspaces/Documentation/Change%20Records/Kasm%20Workspaces%20Decommission%20-%202026-08-19.md) |
 | 2026-08-10 | `aiproxy` added | [CLI Proxy API Internal HTTPS](../../../../Platforms/CLI%20Proxy%20API/Documentation/Change%20Records/Internal%20HTTPS%20-%202026-08-10.md) |
 | 2026-07-28 | `ts3-manager` added | [TS3 Manager Internal HTTPS](../../../../Platforms/Nginx%20Proxy%20Manager/Documentation/Change%20Records/TS3%20Manager%20Internal%20HTTPS%20-%202026-07-28.md) |

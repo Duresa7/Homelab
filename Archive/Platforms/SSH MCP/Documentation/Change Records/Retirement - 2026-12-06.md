@@ -9,7 +9,7 @@
 
 ## Outcome
 
-I retired ssh-mcp. Agent work on the lab now runs from `ubuntu-dev` as `ssh dkadi@<host>`, with passwordless sudo, which I set up the same day across every Linux node and guest: [dkadi Passwordless Sudo and Node Accounts](../../../Ansible/Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md). ssh-mcp's stored sudo passwords had been the only thing that got agent work to root on most guests, and with `NOPASSWD` in place they no longer did anything.
+I retired ssh-mcp. Agent work on the lab now runs from `ubuntu-dev` as `ssh dkadi@<host>`, with passwordless sudo, which I set up the same day across every Linux node and guest: [dkadi Passwordless Sudo and Node Accounts](../../../../../Platforms/Ansible/Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md). ssh-mcp's stored sudo passwords had been the only thing that got agent work to root on most guests, and with `NOPASSWD` in place they no longer did anything.
 
 ## 1. Key removal
 
@@ -43,5 +43,5 @@ From `ubuntu-dev` after all three steps, `ssh dkadi@<host>` with `sudo -k -n id 
 
 ## Open
 
-- Done 2026-12-09: `SSH MCP Bearer Token - docker-blue` is archived, the Executor app account went with the self-hosted Executor, and Dockhand's leftover `ssh-mcp` stack is removed. [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+- Done 2026-12-09: `SSH MCP Bearer Token - docker-blue` is archived, the Executor app account went with the self-hosted Executor, and Dockhand's leftover `ssh-mcp` stack is removed. [Retired MCP Leftovers Cleanup](../../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - Hermes Agent's `homelab-ops` skill on `hermes-01` still names ssh-mcp profiles. hermes-01 is being discontinued.

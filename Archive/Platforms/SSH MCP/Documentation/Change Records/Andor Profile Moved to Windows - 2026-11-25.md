@@ -40,7 +40,7 @@ At 6:20 PM I renamed the UniFi client from `Andor-ParrotOS-PC` to `Andor` with `
 
 ## Hardware record
 
-I renamed `Infrastructure/Hardware/Workstations/Andor-ParrotOS-PC.md` to [Andor.md](../../../../Infrastructure/Hardware/Workstations/Andor.md) with `git mv`, changed its title, and fixed the nine links to it in eight records. The dated records keep `Andor-ParrotOS-PC` in their titles and filenames, because that was the machine's name when they happened.
+I renamed `Infrastructure/Hardware/Workstations/Andor-ParrotOS-PC.md` to [Andor.md](../../../../../Infrastructure/Hardware/Workstations/Andor.md) with `git mv`, changed its title, and fixed the nine links to it in eight records. The dated records keep `Andor-ParrotOS-PC` in their titles and filenames, because that was the machine's name when they happened.
 
 ## Parrot key removal
 
@@ -53,7 +53,7 @@ The `andor-parrotos-pc` key lived only on the Parrot disk. I kept a copy of the 
 5. **Audit after.** The same audit read `current_key: missing` on all 16 reachable hosts.
 6. **Identity.** I moved `identities/andor-parrotos-pc.yml` to `identities/Archive/andor-parrotos-pc.retired-20261125.yml`, next to the earlier `fedora-dev.invalid-20260725.yml`, and kept the one-off playbook as `~/remove-andor-2026-11-25.yml` on `ansible-01`. Logs: `~/andor-key-audit-2026-11-25.log`, `~/andor-key-remove-2026-11-25.log` and `~/andor-key-audit-after-2026-11-25.log`.
 
-The redacted pre-edit copies are [grey-server-pve-authorized_keys-2026-11-25](../../../../Backups/grey-server-pve-authorized_keys-2026-11-25), [ubuntu-dev-ai-agent-authorized_keys-2026-11-25](../../../../Backups/ubuntu-dev-ai-agent-authorized_keys-2026-11-25) and [ubuntu-dev-dkadi-authorized_keys-2026-11-25](../../../../Backups/ubuntu-dev-dkadi-authorized_keys-2026-11-25). Every key blob in them is a token. The host copies are deleted.
+The redacted pre-edit copies are [grey-server-pve-authorized_keys-2026-11-25](../../../../../Backups/grey-server-pve-authorized_keys-2026-11-25), [ubuntu-dev-ai-agent-authorized_keys-2026-11-25](../../../../../Backups/ubuntu-dev-ai-agent-authorized_keys-2026-11-25) and [ubuntu-dev-dkadi-authorized_keys-2026-11-25](../../../../../Backups/ubuntu-dev-dkadi-authorized_keys-2026-11-25). Every key blob in them is a token. The host copies are deleted.
 
 ## Open
 

@@ -77,7 +77,7 @@ The three account plays read a mode-`0600` vars file in `~/staging` on `ansible-
 
 ## 6. ssh-mcp
 
-The live `config.unpinned.toml`, `Dockerfile` and `docker-compose.yml` on `docker-blue` matched the tracked files by SHA-256. I added profile `docker_admin` to [config.toml](../../../../../Platforms/SSH%20MCP/Configuration/config.toml) as `dkadi` with ssh-mcp's own key `/keys/ssh-mcp-docker-blue`, and no sudo password because `dkadi` needs none. I appended the host's three public keys, taken through the guest agent, to `/opt/docker/ssh-mcp/known_hosts`, ran the install script (`profiles: 26`, `pins: 26`, `sudo passwords: 12`) and sent `HUP`. The log printed `Profiles: added docker_admin.` The same three keys went into `ansible`'s `known_hosts` on `ansible-01` and `ai-agent`'s on `ubuntu-dev`.
+The live `config.unpinned.toml`, `Dockerfile` and `docker-compose.yml` on `docker-blue` matched the tracked files by SHA-256. I added profile `docker_admin` to [config.toml](../../../../../Archive/Platforms/SSH%20MCP/Configuration/config.toml) as `dkadi` with ssh-mcp's own key `/keys/ssh-mcp-docker-blue`, and no sudo password because `dkadi` needs none. I appended the host's three public keys, taken through the guest agent, to `/opt/docker/ssh-mcp/known_hosts`, ran the install script (`profiles: 26`, `pins: 26`, `sudo passwords: 12`) and sent `HUP`. The log printed `Profiles: added docker_admin.` The same three keys went into `ansible`'s `known_hosts` on `ansible-01` and `ai-agent`'s on `ubuntu-dev`.
 
 Host key fingerprints: ED25519 `SHA256:RzPb3jrfuRLc…`, ECDSA `SHA256:V6hKaiEoDXIJ…`, RSA `SHA256:kNhEeaBCbm5W…`.
 

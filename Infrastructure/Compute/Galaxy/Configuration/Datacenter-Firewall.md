@@ -47,7 +47,7 @@
 |---|---|
 | 192.168.40.39 | docker-blue |
 
-This set and its TCP 22 rule are the only Proxmox-side grant `docker-blue` holds. Since 2026-10-31 they carry [ssh-mcp](../../../../Platforms/SSH%20MCP/README.md), which replaced SSH Manager on the same host and reached all five nodes through them that day. The set name and the rule comment still say SSH Manager. Until 2026-09-06 the address was also a `pve_admins` member, which admitted it to 8006 and 3128 as well; I removed that membership the same day, so `docker-blue` reaches the nodes on port 22 and nothing else. The set had been on the file since 2026-08-31 without appearing in this record.
+This set and its TCP 22 rule are the only Proxmox-side grant `docker-blue` holds. Since 2026-10-31 they carry [ssh-mcp](../../../../Archive/Platforms/SSH%20MCP/README.md), which replaced SSH Manager on the same host and reached all five nodes through them that day. The set name and the rule comment still say SSH Manager. Until 2026-09-06 the address was also a `pve_admins` member, which admitted it to 8006 and 3128 as well; I removed that membership the same day, so `docker-blue` reaches the nodes on port 22 and nothing else. The set had been on the file since 2026-08-31 without appearing in this record.
 
 ## Security Group: `pve_mgmt`
 

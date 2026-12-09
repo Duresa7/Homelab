@@ -3,7 +3,7 @@
 **Created:** 2026-09-25  
 **Last updated:** 2026-10-31
 
-These are the operating steps for the gateway endpoint on `docker-blue` (`192.168.40.39`). SSH Manager's procedures went with it on 2026-10-31; [ssh-mcp's runbook](../../SSH%20MCP/Documentation/Runbook.md) covers SSH now. The current state is on the [platform front page](../README.md). Until 2026-09-25 these steps sat in that README.
+These are the operating steps for the gateway endpoint on `docker-blue` (`192.168.40.39`). SSH Manager's procedures went with it on 2026-10-31; [ssh-mcp's runbook](../../../Archive/Platforms/SSH%20MCP/Documentation/Runbook.md) covers SSH now. The current state is on the [platform front page](../README.md). Until 2026-09-25 these steps sat in that README.
 
 ## Routine Checks
 

@@ -5,7 +5,7 @@
 
 **Date of change:** 2026-11-30, around 5:00 PM Eastern
 
-I added an ssh-mcp profile for [Jedi PC](../../../../Infrastructure/Hardware/Workstations/Jedi%20PC.md), my main Windows 11 Pro desktop on Secure, VLAN 50, at `192.168.50.241`. Jedi PC is a workgroup machine. I also removed the retired `andor-parrotos-pc` key from it, which the 2026-11-25 removal had missed because that sweep covered only the Ansible-managed hosts and `ubuntu-dev`.
+I added an ssh-mcp profile for [Jedi PC](../../../../../Infrastructure/Hardware/Workstations/Jedi%20PC.md), my main Windows 11 Pro desktop on Secure, VLAN 50, at `192.168.50.241`. Jedi PC is a workgroup machine. I also removed the retired `andor-parrotos-pc` key from it, which the 2026-11-25 removal had missed because that sweep covered only the Ansible-managed hosts and `ubuntu-dev`.
 
 ## Profile
 

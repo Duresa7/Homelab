@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-09
 
 **Change date:** 2026-12-09  
-**Status:** Complete on `docker-blue`, NPM, `monitor-01`, `ansible-01` and `ubuntu-dev`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
+**Status:** Complete on `docker-blue`, NPM, `monitor-01`, `ansible-01` and `ubuntu-dev`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
 **Scope:** the self-hosted Executor 2 server on `docker-blue`, its NPM proxy hosts, certificate and monitoring, its MCP client entries on `ubuntu-dev`, and the Executor CLI that replaces them
 
 ## Outcome
@@ -53,12 +53,12 @@ Through the NPM API I deleted proxy host 37 (`executor.alphasecunited.com`), pro
 
 ## 5. Monitoring
 
-- **Prometheus:** I removed the `https://executor.alphasecunited.com/` blackbox target from [prometheus.yml](../../../Prometheus/Configuration/prometheus-config/prometheus.yml), installed it on `monitor-01` and sent `HUP`. The target API listed 52 active targets, all up, none for Executor.
-- **Grafana:** the Uptime dashboard still had an Executor row that probed Executor 1's old `mcp.alphasecunited.com`. I removed `'mcp': 'Executor'` from [uptime.py](../../../Prometheus/Tools/uptime.py) and rebuilt. The Uptime dashboard dropped from 26 service checks to 25, and Homelab Overview and Services Uptime now count 19 HTTP services instead of 20. I installed the three files on `monitor-01`.
+- **Prometheus:** I removed the `https://executor.alphasecunited.com/` blackbox target from [prometheus.yml](../../../../../Platforms/Prometheus/Configuration/prometheus-config/prometheus.yml), installed it on `monitor-01` and sent `HUP`. The target API listed 52 active targets, all up, none for Executor.
+- **Grafana:** the Uptime dashboard still had an Executor row that probed Executor 1's old `mcp.alphasecunited.com`. I removed `'mcp': 'Executor'` from [uptime.py](../../../../../Platforms/Prometheus/Tools/uptime.py) and rebuilt. The Uptime dashboard dropped from 26 service checks to 25, and Homelab Overview and Services Uptime now count 19 HTTP services instead of 20. I installed the three files on `monitor-01`.
 
 ## 6. Fleet updates
 
-The `fleet-updates` inventory listed `executor-v2` as a Compose project on `docker-blue`, so the next update run would have failed on the missing directory. I removed it from [hosts.yml](../../../Ansible/Source/fleet-updates/inventory/hosts.yml) and [validate_project.py](../../../Ansible/Source/fleet-updates/tests/validate_project.py), and lowered the expected count from 20 to 19. The live copies on `ansible-01` matched the repository before the edit. After I installed both files, the validator reported `Validation passed: 13 OS-update hosts, 6 compose hosts, 19 projects.` in both places.
+The `fleet-updates` inventory listed `executor-v2` as a Compose project on `docker-blue`, so the next update run would have failed on the missing directory. I removed it from [hosts.yml](../../../../../Platforms/Ansible/Source/fleet-updates/inventory/hosts.yml) and [validate_project.py](../../../../../Platforms/Ansible/Source/fleet-updates/tests/validate_project.py), and lowered the expected count from 20 to 19. The live copies on `ansible-01` matched the repository before the edit. After I installed both files, the validator reported `Validation passed: 13 OS-update hosts, 6 compose hosts, 19 projects.` in both places.
 
 ## Open items
 
