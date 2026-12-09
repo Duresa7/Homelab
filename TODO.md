@@ -1,24 +1,24 @@
 # Homelab TODO
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-09
 
 This file is my central backlog and index. It holds active priorities plus links to system backlogs; implementation steps stay in the owning system's TODO. I keep closed work in [Completed Work](COMPLETED.md).
 
 ## Inbox
 
-- [ ] **Finish the Tailscale rollout.** Live on all five nodes, the running Linux servers and two subnet routers since 2026-11-26. Andor joined as `tag:andor`, running unattended, on 2026-11-30 ([Andor Client Install](Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md)). Left: join `app-01` and `hermes-01` when started; Tailnet Lock, the Proxmox web UI over the tailnet, `aperture`, a Wazuh decoder for Tailscale SSH logins; retire the WireGuard server. [Open items](Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md#open-items).
+- [ ] **Finish the Tailscale rollout.** Live on all five nodes, the running Linux servers and two subnet routers since 2026-11-26. Andor joined as `tag:andor`, running unattended, on 2026-11-30 ([Andor Client Install](Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md)). Left: join `app-01`; Tailnet Lock, the Proxmox web UI over the tailnet, `aperture`, a Wazuh decoder for Tailscale SSH logins; retire the WireGuard server. [Open items](Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md#open-items).
 
 - [ ] **Clean up SSH.** Independent of Tailscale: the three unrestricted keys in `ansible`'s file on `ansible-01`, `ubuntu-dev`'s `dkadi` account and leftover `99-hardening.conf.bak-2026-10-20`, unused root keys on `docker-blue` and `edge-01`, agent forwarding, and the three disabled WireGuard servers. [Network and SSH Access Audit](Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md).
 
 - [ ] **Redraw the diagrams without NetBird and E2B.** The overview, Galaxy, lab map, NPM and UniFi diagrams still draw NetBird on `docker-network`, and the Galaxy diagram still draws `e2b-01`. The standalone `netbird.svg` and its generator spec and logo can go to `Archive/` in the same pass. [NetBird retirement](Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md), [E2B retirement](Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 
-- [ ] **Let the Docker hosts pull the private Forgejo images.** `alert-bot`, `wazuh-mcp-server`, `unifi-network-mcp` and `teamspeak-monitor` return `unauthorized`, so no update check covers them. [Container image updates](Operations/Maintenance/Container%20Image%20Updates%20-%202026-11-12.md).
+- [ ] **Let the Docker hosts pull the private Forgejo images.** `alert-bot` and `teamspeak-monitor` return `unauthorized`, so no update check covers them. [Container image updates](Operations/Maintenance/Container%20Image%20Updates%20-%202026-11-12.md).
 
 
 - [ ] **Put `green-server` on a UPS.** Since 2026-11-11 it runs `HQ-DC01`, which holds every FSMO role, and `security-01`, and it is the one node of Grey, Green and Red with no battery behind it; `UPS-02` read 19% load on 2026-08-31. Also decide `onboot` for both guests and whether `HQ-DC02` runs permanently. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md#open-items).
 
-- [ ] **Finish the `win11-dev` leftovers.** Forget its client in the UniFi UI to drop the `192.168.40.117` reservation; delete or repoint `WINDOWS_RUNNER` on `Duresa7/app-portal` and remove the offline `windows-x64-1` runner; copy the tracked `homelab-ops` skill to `hermes-01` when it next runs. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md#open-items).
+- [ ] **Finish the `win11-dev` leftovers.** Forget its client in the UniFi UI to drop the `192.168.40.117` reservation; delete or repoint `WINDOWS_RUNNER` on `Duresa7/app-portal` and remove the offline `windows-x64-1` runner. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md#open-items).
 
 - [ ] **Decide what happens to `HQ-WS001`'s BitLocker.** Its C: is fully encrypted with protection off, no key protectors and no recovery key in AD, so the key sits in the clear on the disk. Either add a TPM protector and escrow the recovery key to AD, or turn the encryption off. [Guest Disk Shrink findings](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Disk%20Shrink%20-%202026-11-11.md#findings-outside-this-change).
 
@@ -28,7 +28,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [x] **Sign in the agent clients on ubuntu-dev to Executor 2.** Both Claude Code profiles, all three Codex profiles, Copilot CLI and Antigravity signed in on 2026-10-31, and I connected my other two PCs myself. [Clients](Platforms/Executor/README.md#clients).
 
-- [ ] **Connect the Sure account in Executor 2.** The app shows no tools until I sign in from its **Accounts** tab. [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
+- [x] **Connect the Sure account in Executor 2.** Moot since 2026-12-09: I retired the self-hosted Executor, and Sure is not in Executor Cloud. [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
 - [x] **Clean up Dockhand on `docker_blue`.** Done 2026-10-31: the stale `executor` stack is removed and `executor-v2` and `ssh-mcp` are adopted. [Open items](Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
@@ -44,7 +44,8 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [ ] **Add a NIC watchdog on Purple, Green and Red.** Bounce `nic0` when the gateway stops answering, so a transmit hang recovers in about a minute instead of waiting for the power button. [Galaxy checklist](Infrastructure/Compute/Galaxy/Documentation/TODO.md#i219-transmit-hang-prevention).
 
-- [ ] **Andor follow-ups.** Since 2026-11-25 the desktop is `Andor`, Windows 11 Pro, my admin workstation on Secure at `192.168.50.102` and not a domain member; ObiPC's records and objects stay. Its UniFi client, hardware record and ssh-mcp profile are renamed, and the Parrot key is off every reachable host. Left: remove the key from `app-01` and `hermes-01`, and update `homelab-ops` on `hermes-01` to the `andor` profile, when each runs. [Andor Profile Moved to Windows](Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md#open).
+- [x] **Clean up after the retired MCPs and self-hosted Executor.** Done 2026-12-09: UniFi DNS records and policy, four Dockhand stacks, two Forgejo images, eight password-manager items, the `executor-mcp` Cloudflare token, and the old UniFi MCP's local controller login and API key. [Retired MCP Leftovers Cleanup](Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+- [ ] **dkadi passwordless sudo follow-ups.** Give `kali-pen` the same when it runs; register the new `dkadi` key files on the nodes and `docker-main`, and `andor` and `titus-macbook-air` identities, in `ssh-key-automation`; add `titus-macbook-air` to HQ-DC02 and HQ-MGT01 when they are next on ([Titus MacBook Air](Infrastructure/Hardware/Workstations/Titus%20MacBook%20Air.md)); regenerate `Assets/Diagrams/linux-baseline.svg`, which still shows the rootpw model the guide dropped on 2026-12-06. [Change record](Platforms/Ansible/Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md).
 
 - [ ] **Confirm the Minecraft Java username for operator access.** Both official lookups returned not found for `mobivalgod`; I need the exact Java profile name before granting permissions. [Lookup result](Platforms/Minecraft/Documentation/Change%20Records/Memory%20and%20Operator%20Update%20-%202026-10-11.md#operator-request).
 
@@ -56,7 +57,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [ ] **Plan automatic UPS shutdown.** UPS-02 telemetry works, but battery-triggered shutdown is unconfigured. I masked the unused monitors on Red and Grey during the [service repair](Platforms/PeaNUT/Documentation/Troubleshooting/Unused%20NUT%20Services%20Started%20at%20Boot%20-%202026-10-07.md); configure and validate shutdown before unmasking them.
 
-- [ ] **Decide on the three upgrades still held back from the 2026-10-05 fleet update:** Nginx Proxy Manager 2.16.0, App Portal 0.10.0 and Docker MCP Gateway 0.44.1. The fourth, Homarr 2.2.0, went away when I [retired Homarr](Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md) on 2026-11-01. [Fleet update](Operations/Maintenance/Fleet%20Update%20-%202026-10-05.md#decisions-i-made-and-what-i-held-back).
+- [ ] **Decide on the two upgrades still held back from the 2026-10-05 fleet update:** Nginx Proxy Manager 2.16.0 and App Portal 0.10.0. Docker MCP Gateway 0.44.1 went away with the UniFi MCP on 2026-12-06, and Homarr 2.2.0 went away when I [retired Homarr](Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md) on 2026-11-01. [Fleet update](Operations/Maintenance/Fleet%20Update%20-%202026-10-05.md#decisions-i-made-and-what-i-held-back).
 
 - [ ] **Confirm the 2026-09-26 3:00 AM Dockhand run leaves NPM alone, then plan the 2.16.0 upgrade.** A scheduled update stopped NPM on 2026-09-25 and cut off the Dockhand connection that would have replaced it. NPM is now pinned and labelled out of updates. [Incident](Security/Incidents/Nginx%20Proxy%20Manager/Scheduled%20Update%20Stranded%20the%20Proxy%20-%202026-09-25.md), [upgrade step](Platforms/Nginx%20Proxy%20Manager/Documentation/TODO.md#manual-upgrades).
 
