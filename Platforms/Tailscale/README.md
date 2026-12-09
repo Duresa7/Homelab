@@ -1,7 +1,7 @@
 # Tailscale
 
 **Created:** 2026-11-26  
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 Tailscale is my remote-access overlay. Devices join one tailnet, the hosted coordination server hands each one keys, its peer list and the policy, and traffic then runs device to device over WireGuard, falling back to Tailscale's DERP relays only when no direct path exists. I use it for Tailscale SSH: from any of my devices I type `ssh root@grey-server` and the policy file, not an SSH key, decides whether the login is allowed. Two subnet routers carry the gear that cannot run Tailscale.
 
@@ -47,7 +47,7 @@ Read from the API on 2026-11-26.
 | splunk-siem | VM 109, Rocky 10.2 | `tag:server` | 100.73.24.74 | 192.168.72.3 |
 | ts-router-01 | CT 103 on blue-server | `tag:router` | 100.76.15.116 | 192.168.85.3 |
 | ts-router-02 | CT 106 on red-server | `tag:router` | 100.86.169.78 | 192.168.85.4 |
-| Andor | Windows 11 admin desktop, shared, unattended | `tag:andor` | 100.91.148.97 | 192.168.50.102 |
+| Andor | Windows 11 admin desktop, shared, up only while I am signed in | `tag:andor` | 100.91.148.97 | 192.168.50.102 |
 
 Tagged machines have key expiry disabled, which Tailscale sets for them. `app-01` and `hermes-01` are not on the tailnet yet because they were powered off. `edge-01`, the AD servers and the household networks stay off on purpose. I add the Pixel and the MacBook Air M3 myself, with key expiry on for both because they travel. Andor joined on 2026-11-30 as `tag:andor`, not as one of my devices, because a second local account uses it: [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md).
 
@@ -62,7 +62,7 @@ Tagged machines have key expiry disabled, which Tailscale sets for them. `app-01
 | ubuntu-dev (`tag:dev`) and Andor (`tag:andor`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
 | ubuntu-dev | `tag:andor` on TCP 3773 and 443 only, the T3 Code server there, directly and through `tailscale serve` | n/a | n/a |
 
-Since 2026-11-30 Andor has the same reach as ubuntu-dev. Tailscale only knows the machine, and Andor runs unattended with a second, standard local account on it, so a Windows Firewall rule on Andor, `Tailnet-Block-Standard-Account`, blocks that account's outbound connections to `100.64.0.0/10` and `fd7a:115c:a1e0::/48`. The account is not an administrator, so it cannot remove the rule. [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#same-reach-as-ubuntu-dev) has the test.
+Since 2026-11-30 Andor has the same reach as ubuntu-dev. Tailscale only knows the machine, and a second, standard local account uses Andor, so a Windows Firewall rule on Andor, `Tailnet-Block-Standard-Account`, blocks that account's outbound connections to `100.64.0.0/10` and `fd7a:115c:a1e0::/48`. The account is not an administrator, so it cannot remove the rule. [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#same-reach-as-ubuntu-dev) has the test.
 
 Every SSH rule is `accept`, with no browser re-check. ubuntu-dev runs my agents, and an agent cannot answer a `check` prompt; for my own devices I chose `accept` as well. With key expiry off on Jedi PC, nothing on the tailnet side re-confirms that machine. Jedi PC stays my own device rather than a tagged one, and takes no inbound SSH from `tag:dev`.
 
@@ -77,9 +77,9 @@ Tailscale SSH answers only on each host's 100.x address. OpenSSH, its keys, ssh-
 | Servers | `--ssh --accept-dns=false --accept-routes=false` |
 | ubuntu-dev | `--ssh --accept-dns=true --accept-routes=false` |
 | Routers | `--advertise-routes=192.168.1.0/24,192.168.85.2/32 --ssh --accept-dns=false --accept-routes=false` |
-| Andor | `--unattended --advertise-tags=tag:andor --hostname=andor --accept-routes=false` |
+| Andor | `--advertise-tags=tag:andor --hostname=andor --accept-routes=false`, unattended off |
 
-Route acceptance stays off on every Linux host so a machine on the LAN keeps its own subnet off the tailnet. On Windows the client uses subnet routes by default. Jedi PC and Andor are always at home, so **Use Tailscale subnets** is off on both: by hand on Jedi PC, and on Andor through the `UseTailscaleSubnets` machine policy. Andor runs unattended, so it stays on the tailnet whoever is signed in to Windows; its tag grants it nothing outbound, and machine policies keep the other account from changing the client. The policy list is in [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#rejoined-as-a-tagged-machine).
+Route acceptance stays off on every Linux host so a machine on the LAN keeps its own subnet off the tailnet. On Windows the client uses subnet routes by default. Jedi PC and Andor are always at home, so **Use Tailscale subnets** is off on both: by hand on Jedi PC, and on Andor through the `UseTailscaleSubnets` machine policy. Since 2026-12-01 Andor is on the tailnet only while I am signed in to Windows as `dures`. The tray app starts from my own Startup folder, the other account is denied read and execute on `C:\Program Files\Tailscale`, and machine policies keep the client's settings out of reach: [Andor Client Limited to My Account](Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). The full policy list is in [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#rejoined-as-a-tagged-machine).
 
 LXCs need `/dev/net/tun`. `media-01` already had it as `dev1`. `ansible-01`, `monitor-01`, `docker-network`, `docker-blue` and both routers have it as `dev0`, and `docker-main` as `dev7`, because `dev0` to `dev6` there are the GTX 1080 Ti.
 
@@ -101,6 +101,8 @@ Wazuh reads sshd's lines today and has no decoder for this one. Getting it into 
 
 ## Records
 
+- [Andor Client Limited to My Account - 2026-12-01](Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md)
+- [Andor Client Install - 2026-11-30](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md)
 - [Full Rollout and Subnet Routers - 2026-11-26](Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md)
 - [Test Phase Rollout - 2026-11-26](Documentation/Change%20Records/Test%20Phase%20Rollout%20-%202026-11-26.md)
 - [Network and SSH Access Audit - 2026-11-13](../../Security/Assessments/Network%20and%20SSH%20Access%20Audit%20-%202026-11-13.md)

@@ -1,7 +1,7 @@
 # Andor
 
 **Created:** 2026-10-11  
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 Andor-ParrotOS-PC is my Parrot Security desktop for security work, on Secure, VLAN 50. It has the same admin access as Jedi PC. It runs on the same physical hardware as [ObiPC](ObiPC.md): an 8-core Ryzen 7 7700X, 32 GB of DDR5, an RTX 3070, a 1 TB and a 500 GB NVMe drive, and a 2.5 Gbps Ethernet adapter. On 2026-10-11 I removed ObiPC's Windows 11 install and installed Parrot Security 7.4. This is temporary. I treat Andor-ParrotOS-PC and ObiPC as two separate machines, and ObiPC's records stay as they are. I read everything below from the machine over SSH that evening.
 
@@ -16,7 +16,7 @@ On 2026-11-25 I replaced Parrot with Windows 11 Pro. The machine is now named `A
 | Account | `dures`, local, in the Administrators group |
 | SSH | Windows OpenSSH (`OpenSSH_for_Windows_9.5`), ED25519 host key `SHA256:t0Jn4fwGcRWoW4pPhKrip1uyZyiHx5KbJtomxe/UNLY`. `administrators_authorized_keys` holds `ssh-mcp@docker-blue`, `ai-agent@ubuntu-dev`, `jedi-pc` and `mac-air3-dkadi` |
 | ssh-mcp | Profile `andor`: [Andor Profile Moved to Windows](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md) |
-| Tailscale | 1.104.7 since 2026-11-30, tagged `tag:andor`, `100.91.148.97`, unattended. Same tailnet reach as ubuntu-dev, SSH to the servers and routers; the firewall rule `Tailnet-Block-Standard-Account` keeps the second, standard local account off the tailnet: [Andor Client Install](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md) |
+| Tailscale | 1.104.7 since 2026-11-30, tagged `tag:andor`, `100.91.148.97`. Since 2026-12-01 it is up only while `dures` is signed in, and the standard account cannot see or start the client: [Andor Client Limited to My Account](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). Same tailnet reach as ubuntu-dev, SSH to the servers and routers; the firewall rule `Tailnet-Block-Standard-Account` keeps the second, standard local account off the tailnet: [Andor Client Install](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md) |
 
 Before the reinstall I copied the files worth keeping from Parrot to `ubuntu-dev` and put the `andor-parrotos-pc` SSH key pair, the GPG key and two API credentials in my password manager. The rest of this page describes the Parrot install as it stood until 2026-11-25. The hardware rows still hold; the operating system, driver, desktop, SSH and tunnel rows do not.
 

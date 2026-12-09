@@ -5,7 +5,7 @@
 
 **Date of work:** 2026-11-30, about 12:40 PM
 
-I installed the Tailscale client on [Andor](../../../../Infrastructure/Hardware/Workstations/Andor.md), my Windows 11 Pro admin desktop on Secure at `192.168.50.102`. I first meant it to join as one of my own devices, like Jedi PC, up only while I am signed in to Windows. Later the same day I rejoined it as `tag:andor`, running unattended, so the T3 Code server I run there stays reachable whoever is signed in, and the other account still gets nothing from the tailnet: [Rejoined as a tagged machine](#rejoined-as-a-tagged-machine).
+I installed the Tailscale client on [Andor](../../../../Infrastructure/Hardware/Workstations/Andor.md), my Windows 11 Pro admin desktop on Secure at `192.168.50.102`. I first meant it to join as one of my own devices, like Jedi PC, up only while I am signed in to Windows. Later the same day I rejoined it as `tag:andor`, running unattended, so the T3 Code server I run there stays reachable whoever is signed in, and the other account still gets nothing from the tailnet: [Rejoined as a tagged machine](#rejoined-as-a-tagged-machine). On 2026-12-01 I turned unattended mode off again and hid the client from the other account: [Andor Client Limited to My Account](Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md).
 
 ## Why the client is locked down
 
@@ -85,4 +85,4 @@ From ubuntu-dev, the first request returned HTTP 200 with certificate verificati
 
 ## Open items
 
-- With unattended mode on, the client belongs to the service rather than a tray session, so the other account's tray app should no longer be able to take it. I still need to check that the next time that account signs in first.
+- Closed on 2026-12-01: unattended mode is off again, and the other account can no longer start the tray app at all. [Andor Client Limited to My Account](Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md).
