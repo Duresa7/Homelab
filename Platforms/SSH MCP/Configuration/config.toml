@@ -64,7 +64,7 @@ host = "192.168.80.10"
 port = 22
 user = "dkadi"
 auth = "key"
-keyRef = "/keys/id_ed25519"
+keyRef = "/keys/ssh-mcp-docker-blue"
 role = "admin"
 group = "homelab"
 

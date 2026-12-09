@@ -1,9 +1,11 @@
 # Docker MCP Gateway
 
 **Created:** 2026-08-30  
-**Last updated:** 2026-11-16
+**Last updated:** 2026-12-06
 
-I run a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network MCP. Until 2026-10-31 a second endpoint served SSH Manager MCP; [ssh-mcp](../SSH%20MCP/README.md) replaced it and I removed SSH Manager and its gateway: [SSH Manager Retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
+**Retired on 2026-12-06.** The gateway, the UniFi server and the Executor `unifi` app are gone: [UniFi MCP Retirement](Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md). The rest of this page describes the service as it ran.
+
+I ran a Docker MCP Gateway endpoint on `docker-blue` in front of UniFi Network MCP. Until 2026-10-31 a second endpoint served SSH Manager MCP; [ssh-mcp](../SSH%20MCP/README.md) replaced it and I removed SSH Manager and its gateway: [SSH Manager Retirement](Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
 
 ## Current State
 
@@ -38,6 +40,7 @@ Routine checks and image updates are in the [Runbook](Documentation/Runbook.md).
 
 ## Records
 
+- [UniFi MCP Retirement - 2026-12-06](Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md)
 - [Access Paths](../../Architecture/Access-Paths.md): agent access alongside the other paths into the lab
 
 - [Runbook](Documentation/Runbook.md)
