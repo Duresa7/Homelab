@@ -1,7 +1,7 @@
 # Host Access Baseline
 
 **Created:** 2026-08-15  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-06
 
 I use this project to own accounts and sudo policy on the Linux guests. Semaphore can launch these files, but the same commands work directly through Ansible.
 
@@ -67,6 +67,8 @@ ansible-playbook playbooks/ai-agent-account.yml \
 ```
 
 Leave `ai_agent_password` unset to create a key-only account with a locked password. That is the supported outcome when no console credential is available, not a failure.
+
+**`sudoers-dkadi-nopasswd.yml` gives `dkadi` passwordless sudo,** adopted 2026-12-06 when ssh-mcp's stored sudo passwords stopped being the route to root. It writes `/etc/sudoers.d/90-dkadi` through `visudo -cf`, one host at a time, proves `sudo -k -n id -un` as `dkadi` returns `root`, and reconfirms `ansible`. It targets `ai_agent_targets` by default and touches no other account. That makes the `dkadi_nopasswd_targets` group and the paragraph about six password-gated hosts above historical: [change record](../../Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md).
 
 **`sudoers-nopasswd.yml` is superseded and refuses to run.** It writes NOPASSWD grants for `dkadi` and `ai-agent`, which the 2026-08-15 decision reverses: `dkadi` is password-gated, with a sudo prompt that asks for root's password by way of `Defaults rootpw`, and `ai-agent` holds no sudo at all on the guests as of 2026-09-07. The play is kept as the record of what was planned, and it asserts on its first task unless `sudoers_nopasswd_acknowledged=true` is passed. Do not pass it without re-reading the fleet access priority in the root [TODO](../../../../TODO.md).
 

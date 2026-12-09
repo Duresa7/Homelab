@@ -23,6 +23,10 @@
 # already published and this rule does not retract it.
 /Security/Hardening/
 
+# The SSH access list names every host, account, sudo grant and admin key in
+# one place. It stays on local disk.
+/Operations/Inventory/SSH Access.md
+
 # Intentionally private platform content. The Windows Servers platform was
 # retired on 2026-07-27 and its README moved to the archive on 2026-09-06; the
 # private plan, change record, and evidence beside it stay unpublished.

@@ -1,0 +1,72 @@
+---
+# Gives dkadi passwordless sudo on every Linux guest, adopted 2026-12-06.
+#
+# This reverses the 2026-08-15 decision that gated dkadi behind root's
+# password. ssh-mcp is being retired, and it was what answered that prompt for
+# automation; key-only SSH as dkadi plus NOPASSWD is the replacement. ai-agent
+# is not touched here and keeps whatever it has (nothing on a three-account
+# guest). 00-rootpw stays in place: it still governs any account that does
+# authenticate, and NOPASSWD skips authentication for dkadi alone.
+#
+# The drop-in matches the 90-dkadi file media-01, docker-admin and ubuntu-dev
+# already carried before this play existed.
+- name: Grant dkadi passwordless sudo
+  hosts: "{{ target | default('ai_agent_targets') }}"
+  gather_facts: false
+  become: true
+  # One host at a time, and stop on the first failure. A broken sudoers file is
+  # the one mistake here that can lock an account out of root.
+  serial: "{{ host_access_serial | default(1) }}"
+  any_errors_fatal: true
+  vars:
+    dkadi_user: dkadi
+    dkadi_dropin: /etc/sudoers.d/90-dkadi
+  tasks:
+    - name: Confirm the sudoers configuration parses before any change
+      ansible.builtin.command:
+        argv: [visudo, -c]
+      changed_when: false
+      check_mode: false
+
+    - name: Confirm dkadi exists here
+      ansible.builtin.command:
+        argv: [id, -un, "{{ dkadi_user }}"]
+      changed_when: false
+      check_mode: false
+
+    # copy with validate runs visudo -cf on a temp file and moves it into place
+    # only when that passes.
+    - name: Write the dkadi NOPASSWD drop-in
+      ansible.builtin.copy:
+        dest: "{{ dkadi_dropin }}"
+        content: |
+          # Managed by host-access-baseline (playbooks/sudoers-dkadi-nopasswd.yml).
+          dkadi ALL=(ALL:ALL) NOPASSWD: ALL
+        owner: root
+        group: root
+        mode: "0440"
+        validate: visudo -cf %s
+
+    - name: Confirm the whole sudoers configuration still parses
+      ansible.builtin.command:
+        argv: [visudo, -c]
+      changed_when: false
+      check_mode: false
+
+    # -k drops any cached credential and -n refuses to prompt, so success here
+    # means no password was needed.
+    - name: Prove dkadi reaches root without a password
+      when: not ansible_check_mode
+      ansible.builtin.command:
+        argv: [runuser, -u, "{{ dkadi_user }}", --, sudo, -k, -n, --, id, -un]
+      register: dkadi_probe
+      changed_when: false
+      failed_when: dkadi_probe.rc != 0 or dkadi_probe.stdout != 'root'
+
+    # The route back in if a sudoers change is ever wrong.
+    - name: Confirm the ansible account still holds passwordless sudo
+      when: not ansible_check_mode
+      become: false
+      ansible.builtin.command:
+        argv: [sudo, -n, "true"]
+      changed_when: false

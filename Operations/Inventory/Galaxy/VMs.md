@@ -1,12 +1,13 @@
 # Galaxy VMs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-06
 
 Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 2026-11-17 and VM 114 `docker-admin` was created on 2026-11-19. On 2026-11-11 seven VMs were running; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
 
 ## Recent changes
 
+- 2026-12-06: I started VM 116 `app-01` on Purple with `qm start 116`. `qm status` read `running` and `qm agent 116 ping` answered. `onboot` stays `0`. Inside, `dkadi`'s `authorized_keys` holds `mac-air3-dkadi`, `jedi-pc`, `ai-agent@ubuntu-dev` and `parrot-os-mac`, and `sudo -n true` answered `a password is required`.
 - 2026-11-19: I created VM 114 `docker-admin` on Grey from the Ubuntu 26.04 cloud image with a NoCloud seed: 4 vCPU, a fixed 6 GiB, 100 GiB on `local-lvm`, Secure (VLAN 50) at `192.168.50.180`, `onboot=1`. It is a headless Docker host with the Linux host baseline, a `dkadi` `NOPASSWD` exception, Docker 29.10.0, node_exporter, cAdvisor and the Wazuh agent. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I destroyed VM 113 `e2b-01` with `qm destroy 113 --purge 1 --destroy-unreferenced-disks 1`, which removed `vm-113-disk-0` and `vm-113-disk-1` from Grey's `local-lvm`. Its detail block moved to [E2B 01 Archived Guest](../../../Archive/Operations/Inventory/Galaxy/E2B%2001%20Archived%20Guest%20-%202026-11-17.md). [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-17: VM 105 `ubuntu-dev` moved from Personal-A (VLAN 40, `192.168.40.179`) to Secure (VLAN 50, `192.168.50.179`). I added `net1` on VLAN 50, ran both addresses side by side while its dependants moved, then deleted `net0`; the guest now has one NIC, `ens19`. [ubuntu-dev Move to Secure](../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md).
@@ -48,7 +49,7 @@ Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 202
 | 109 | splunk-siem | grey-server | running | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
 | 114 | docker-admin | grey-server | running | Ubuntu 26.04.1 LTS, no desktop | 4 | 6 GiB | 100G | 192.168.50.180/24 | 192.168.50.1 | 50 | disabled |
 | 112 | hermes-01 | red-server | stopped | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 60G | 192.168.80.22/24 | 192.168.80.1 | 80 | disabled |
-| 116 | app-01 | purple-server | stopped | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
+| 116 | app-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
 | 121 | edge-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB maximum / 2 GiB minimum | 30G | 192.168.30.10/24 | 192.168.30.1 | 30 | disabled |
 | 200 | security-01 | green-server | running | Ubuntu 24.04.4 LTS | 4 | 8 GiB | 64G | 192.168.72.2/24 | 192.168.72.1 | 72 | disabled |
 | 301 | HQ-DC01 | green-server | running | Windows Server 2025 Standard | 4 | 4 GiB | 48G | 192.168.65.10/24 | 192.168.65.1 | 65 | disabled |
@@ -154,7 +155,7 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 
 ### VM 116 - app-01
 
-I stopped this VM on 2026-10-09 and set `onboot: 0` while I deployed Minecraft on Alpha. Its disks, services and resource settings remain installed. [Deployment and verification](../../../Platforms/Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
+I stopped this VM on 2026-10-09 and set `onboot: 0`, and started it again on 2026-12-06 with `onboot` left at `0` while I deployed Minecraft on Alpha. Its disks, services and resource settings remain installed. [Deployment and verification](../../../Platforms/Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
 
 On 2026-10-11 I silenced its Grafana alerts until 2026-10-25 so the planned downtime stops posting `Host is down`; expire the two silences when it returns to service. [Silence record](../../../Platforms/Prometheus/Documentation/Change%20Records/app-01%20Maintenance%20Silence%20-%202026-10-11.md).
 
