@@ -26,6 +26,7 @@
 # The SSH access list names every host, account, sudo grant and admin key in
 # one place. It stays on local disk.
 /Operations/Inventory/SSH Access.md
+/Platforms/Executor/Apps/ssh-access/
 
 # Intentionally private platform content. The Windows Servers platform was
 # retired on 2026-07-27 and its README moved to the archive on 2026-09-06; the
