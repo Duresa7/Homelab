@@ -1,7 +1,7 @@
 # Wazuh Configuration Reference
 
 **Created:** 2026-07-13  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-09
 
 On 2026-09-24 `agent_control -l` listed 15 remote agents plus the manager, all active: IDs `004` to `011`, `013` to `017`, `020` and `021`. I removed disconnected `game-01` agent 018 on 2026-09-12. Earlier counts below remain dated observations.
 
@@ -23,6 +23,8 @@ I record endpoints, paths, package versions and agent state here. Every version 
 | Dashboard config | `/etc/wazuh-dashboard` (`wazuh-dashboard`, mode 0750) |
 
 ## MCP Server
+
+**Retired on 2026-12-09.** I deleted the container, its image and `/opt/docker/wazuh-mcp-server`, the Manager API user `wazuh-mcp-api`, and the Indexer user `wazuh-mcp-indexer` with its `wazuh_mcp_readonly` role and role mapping. Nothing listens on port 3000, and the manager, indexer and dashboard are unchanged: [MCP Server Retirement](../Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md). The table and notes below describe it as it ran; the [MCP Server](MCP%20Server/) folder stays as a record of the build.
 
 | Item | Value |
 |---|---|

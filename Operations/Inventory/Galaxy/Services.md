@@ -1,7 +1,7 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-09
 
 This inventory maps the workloads on Galaxy's 19 guests: 13 VMs and six LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
@@ -9,6 +9,9 @@ I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%2
 
 ## Recent changes
 
+- 2026-12-09: I retired the self-hosted Executor 2 on `docker-blue`: the `executor-v2` container, `/opt/docker/executor-v2`, NPM proxy hosts 37 and 38 and certificate 2 are gone, and NPM holds 22 proxy hosts. Agents on `ubuntu-dev` use the `executor` CLI signed in to Executor Cloud instead. [Retirement and Move to Executor Cloud](../../../Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).
+- 2026-12-09: I retired the Wazuh MCP Server on `security-01`, with its `wazuh-mcp-api` and `wazuh-mcp-indexer` accounts. Nothing listens on port 3000; the Wazuh manager, indexer and dashboard are unchanged. [Wazuh MCP Server Retirement](../../../Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
+- 2026-12-06: I retired ssh-mcp and the Docker MCP Gateway with its UniFi Network MCP on `docker-blue`. Agent SSH work runs from `ubuntu-dev` as `dkadi` with passwordless sudo. [ssh-mcp Retirement](../../../Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md), [UniFi MCP Retirement](../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md).
 - 2026-11-26: Tailscale 1.104.7 with Tailscale SSH now runs on all five nodes and on `docker-main`, `docker-blue`, `media-01`, `ansible-01`, `monitor-01`, `docker-network`, `alpha-prod-01`, `security-01` and `splunk-siem`, plus the two new subnet routers `ts-router-01` and `ts-router-02`. Immich on `docker-main` was down or without its GPU for about six minutes during the change. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-26: Tailscale 1.104.7 runs on `docker-admin` and `grey-server` as `tag:server` and on `ubuntu-dev` as `tag:dev`, each with Tailscale SSH on its 100.x address; OpenSSH is unchanged. [Test Phase Rollout](../../../Platforms/Tailscale/Documentation/Change%20Records/Test%20Phase%20Rollout%20-%202026-11-26.md).
 - 2026-11-23: I updated Immich to v3.4.2, moved its machine learning to the `v2` model revision, and changed OCR from `PP-OCRv5_server` to `PP-OCRv6_medium`. The old OCR model's GPU memory arena filled the 1080 Ti during upload bursts. [v3.4.2 Update and OCR GPU Memory Fix](../../../Platforms/Immich/Documentation/Change%20Records/v3.4.2%20Update%20and%20OCR%20GPU%20Memory%20Fix%20-%202026-11-23.md).
@@ -80,16 +83,16 @@ All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upg
 | HQ-WS001 | VM 310 | grey-server | Windows 11 test workstation (`192.168.65.20`, VLAN 65); stopped on 2026-09-24 | Windows 11 Pro 25H2<br>Windows LAPS and the Tier 2 local-administrator policy<br>OpenSSH since 2026-09-19 |
 | kali-pen | VM 102 | grey-server | Penetration-testing VM on VLAN 40; stopped on 2026-09-24 | Kali Linux 2026.2 installer build |
 | docker-admin | VM 114 | grey-server | Headless Docker admin host (`192.168.50.180`, Secure VLAN 50); no workload yet | Ubuntu 26.04.1 LTS, no desktop<br>Docker 29.10.0, Compose 5.8.0, Buildx 0.39.0, containerd 2.4.2<br>Wazuh agent 4.14.10 (`023`)<br>node_exporter 1.9.0 on 9100<br>cAdvisor 0.61.1 on 9101<br>Tailscale 1.104.7 (`tag:server`, Tailscale SSH) |
-| hermes-01 | VM 112 | red-server | Hermes Agent personal assistant (`192.168.80.22`, VLAN 80), Discord bot Horus AS | Debian 13<br>Hermes Agent v0.22.7, stable channel, user units `hermes-gateway.service` and `hermes-dashboard.service` with linger<br>Dashboard on TCP 9119, password login<br>Executor MCP through the `SSH` connection, approvals off<br>Anthropic API, `claude-sonnet-5-5`<br>No monitoring or Wazuh agent |
+| hermes-01 | VM 112 | red-server | Hermes Agent personal assistant (`192.168.80.22`, VLAN 80), Discord bot Horus AS | Debian 13<br>Hermes Agent v0.22.7, stable channel, user units `hermes-gateway.service` and `hermes-dashboard.service` with linger<br>Dashboard on TCP 9119, password login<br>Executor MCP entry still points at the self-hosted Executor, retired on 2026-12-09; approvals off<br>Anthropic API, `claude-sonnet-5-5`<br>No monitoring or Wazuh agent |
 | ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md)<br>Tailscale 1.104.7 (`tag:dev`, Tailscale SSH, MagicDNS) |
 | ansible-01 | LXC 100 | blue-server | Automation and node provisioning | Ansible 14.2.0 / ansible-core 2.21.2<br>Semaphore 2.19.12<br>Galaxy PXE<br>tftpd-hpa 5.2+20240610-3<br>Wazuh agent 4.14.8 |
 | docker-main | LXC 110 | grey-server | Docker apps | Sure 0.7.5-hotfix.1<br>Immich 3.4.2<br>BookOrbit 3.2.0<br>Forgejo 16.0.5<br>Dockhand 1.0.51<br>CLI Proxy API 8.0.69<br>Ollama 0.35.1 / Qwen 3.5 2B<br>Open WebUI 0.11.4<br>App Portal 0.6.0<br>Internal documentation site, stopped since 2026-09-22<br>Wazuh agent 4.14.8 |
 | monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.15.0<br>Grafana 13.2.3<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-network | LXC 107 | blue-server | Network access control plane | Nginx Proxy Manager 2.15.1<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
-| docker-blue | LXC 108 | blue-server | Remote access and integrations | Docker MCP Gateway 0.43.3<br>UniFi Network MCP<br>Executor 2.0.0-beta.34<br>ssh-mcp 2.22.0<br>RustDesk hbbs / hbbr 1.1.16<br>MeshCentral 1.2.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
+| docker-blue | LXC 108 | blue-server | Remote access | RustDesk hbbs / hbbr 1.1.16<br>MeshCentral 1.2.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | app-01 | VM 116 | purple-server | App platform, temporarily stopped since 2026-10-09; automatic startup disabled | Installed: Coolify 4.4.3<br>Traefik 3.7.12<br>PostgreSQL 15.19 / Redis 7.4.11 / Sentinel 1.0.2<br>cAdvisor 0.60.6<br>node_exporter / Wazuh agent 4.14.8 |
 | edge-01 | VM 121 | purple-server | Edge ingress | Caddy 2.6.2<br>cloudflared 2026.10.0<br>Wazuh agent 4.14.8 |
-| security-01 | VM 200 | green-server | Security monitoring (`192.168.72.2`, VLAN 72) | Wazuh 4.14.10<br>Wazuh MCP Server<br>node_exporter<br>cAdvisor<br>Hawser Edge 0.2.50 |
+| security-01 | VM 200 | green-server | Security monitoring (`192.168.72.2`, VLAN 72) | Wazuh 4.14.10<br>node_exporter<br>cAdvisor<br>Hawser Edge 0.2.50 |
 | alpha-prod-01 | VM 401 | purple-server | Voice and game services | [Vanilla Minecraft Java Edition 26.3](../../../Platforms/Minecraft/README.md), LAN and public Playit verified<br>Two TeamSpeak 3 Server 3.13.8 instances<br>TS3 Manager<br>TeamSpeak reachability collector<br>Playit agent<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | splunk-siem | VM 109 | grey-server | SIEM (`192.168.72.3`, VLAN 72) | Splunk Enterprise 10.4.0<br>Enterprise Security 8.5.1<br>SC4S<br>No Wazuh agent |
 | media-01 | LXC 842 | red-server | Media automation and playback | Jellyfin 12.2.0<br>Seerr 3.5.0<br>Sonarr 4.0.20 / Radarr 6.4.4 / Prowlarr 2.6.5<br>FlareSolverr 3.5.2<br>qBittorrent 5.2.4 through Gluetun and Proton VPN<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
@@ -179,10 +182,6 @@ The [Uptime dashboard](../../../Platforms/Prometheus/Documentation/Change%20Reco
 
 | Workload | Details |
 | --- | --- |
-| Docker MCP Gateway | `docker/mcp-gateway:v0.43.3`, one instance since 2026-10-31: `docker-mcp-gateway` for UniFi Network on `192.168.40.39:8811`, bearer-authenticated Streamable HTTP. [Platform record](../../../Platforms/Docker%20MCP%20Gateway/README.md) |
-| UniFi Network MCP | `mcp-unifi-network` from `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable`; one shared controller connection, no published host port |
-| SSH MCP | ssh-mcp 2.22.0, container `ssh-mcp` from the locally built `homelab/ssh-mcp:2.22.0`; bearer-authenticated Streamable HTTP on `192.168.40.39:8813`; 26 profiles with pinned host keys on 2026-10-31; Compose under `/opt/docker/ssh-mcp`. Replaced SSH Manager MCP on 2026-10-31. [Platform record](../../../Platforms/SSH%20MCP/README.md) |
-| Executor | 2.0.0-beta.41 since 2026-11-11, container `executor-v2` from `ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.41` pinned by digest, running as UID 1000; listener `192.168.40.39:4400`; Compose under `/opt/docker/executor-v2`; internal HTTPS at `executor.alphasecunited.com` through NPM host 37. Replaced Executor 1.6.10 on 2026-10-31. [Platform record](../../../Platforms/Executor/README.md) |
 | RustDesk | `hbbs` and `hbbr` 1.1.16 from `rustdesk/rustdesk-server:latest`; [platform record](../../../Platforms/RustDesk/README.md) |
 | MeshCentral | 1.2.6 (image label `1.2.6-mongodb`) from `ghcr.io/ylianst/meshcentral:latest`; HTTPS on `192.168.40.39:443`, published as `mesh.alphasecunited.com` through NPM host 29. [Platform record](../../../Platforms/MeshCentral/README.md) |
 | cAdvisor, Hawser | `ghcr.io/google/cadvisor:latest` 0.60.6, Hawser 0.2.50 |
@@ -193,7 +192,7 @@ The [Uptime dashboard](../../../Platforms/Prometheus/Documentation/Change%20Reco
 
 | Workload | Details |
 | --- | --- |
-| Nginx Proxy Manager | 2.15.1, pinned by tag and excluded from Dockhand updates since 2026-09-25; Compose under `/opt/docker/nginx-proxy-manager`; 24 live proxy hosts and eleven soft-deleted on 2026-09-27; one Let's Encrypt certificate for `*.alphasecunited.com` and the apex, valid to 2026-12-08, used by every live host. [Platform record](../../../Platforms/Nginx%20Proxy%20Manager/README.md) |
+| Nginx Proxy Manager | 2.15.1, pinned by tag and excluded from Dockhand updates since 2026-09-25; Compose under `/opt/docker/nginx-proxy-manager`; 22 live proxy hosts on 2026-12-09; one Let's Encrypt certificate for `*.alphasecunited.com` and the apex, valid to 2026-12-08, used by every live host. [Platform record](../../../Platforms/Nginx%20Proxy%20Manager/README.md) |
 | Shared proxy network | External Docker network `proxy`, subnet `172.31.85.0/24`; Nginx Proxy Manager uses `172.31.85.10` |
 | cAdvisor, Hawser | Running; cAdvisor 0.60.6, Hawser 0.2.50 |
 | Wazuh agent | 4.14.8-1 since 2026-10-05, held; manager ID `011` as `docker-network` |
@@ -226,7 +225,6 @@ I stopped VM 116 on 2026-10-09 and disabled automatic startup. The installed wor
 | Workload | Details |
 | --- | --- |
 | Wazuh | Manager, indexer and dashboard; `wazuh-control info` reports v4.14.8 on 2026-10-02; all three services active |
-| Wazuh MCP Server | `forgejo.alphasecunited.com/homelab-images/wazuh-mcp-server:stable`, healthy on 2026-09-24; host-networked at `192.168.72.2:3000`; read-only Manager and Indexer identities; upstream 4.3.0 is the last version I recorded |
 | node_exporter | 1.9.0 on 9100 |
 | cAdvisor | `ghcr.io/google/cadvisor:latest` on 9101 from `/opt/docker/cadvisor` |
 | Hawser | 0.2.50 |

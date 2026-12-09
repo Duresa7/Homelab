@@ -47,8 +47,6 @@ EXPECTED_COMPOSE_PROJECTS = {
         "nginx-proxy-manager": ("/opt/docker/nginx-proxy-manager", ()),
     },
     "docker-blue": {
-        "docker-mcp-gateway": ("/opt/docker/mcp-gateway", ()),
-        "executor-v2": ("/opt/docker/executor-v2", ()),
         "meshcentral": ("/opt/docker/meshcentral", ()),
         "rustdesk": ("/opt/docker/rustdesk", ()),
     },
@@ -212,8 +210,8 @@ def main() -> int:
         len((host_vars or {}).get("compose_projects") or [])
         for host_vars in compose_hosts.values()
     )
-    if project_count != 21:
-        errors.append(f"expected 21 compose projects, found {project_count}")
+    if project_count != 19:
+        errors.append(f"expected 19 compose projects, found {project_count}")
 
     if errors:
         print("fleet-updates validation failed:")

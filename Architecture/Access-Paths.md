@@ -1,9 +1,9 @@
 # Access Paths
 
 **Created:** 2026-09-25  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-09
 
-This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my MCP clients. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
+This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my agents. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
 
 ![Homelab overview, including the Cloudflare Tunnel to edge-01](../Assets/Diagrams/homelab-overview.svg)
 
@@ -15,7 +15,7 @@ This is how anything reaches the lab: the public, the LAN, me from outside, me a
 | Internal HTTPS | LAN clients | Nginx Proxy Manager at `192.168.85.2` | `*.alphasecunited.com` | [Nginx Proxy Manager](../Platforms/Nginx%20Proxy%20Manager/README.md) |
 | Remote access | Me, off the LAN | UniFi `Management Access` WireGuard server | addresses, not names | [UniFi VPN networks](../Infrastructure/Network/UniFi/Configuration/vpn-networks-port-profiles.md) |
 | Remote control | Me, at a device's console | MeshCentral and RustDesk on `docker-blue` | `mesh.alphasecunited.com` | [MeshCentral](../Platforms/MeshCentral/README.md), [RustDesk](../Platforms/RustDesk/README.md) |
-| Agent access | My MCP clients on `ubuntu-dev` | Executor at `executor.alphasecunited.com` | one MCP endpoint | [Executor](../Platforms/Executor/README.md) |
+| Agent access | My agents on `ubuntu-dev` | The `executor` CLI to Executor Cloud, and `ssh dkadi@<host>` | `api.executor.sh` | [Executor](../Platforms/Executor/README.md) |
 
 The router forwards no ports. Public traffic enters only through the Cloudflare Tunnel. The UniFi WireGuard server listens on the gateway itself.
 
@@ -33,8 +33,8 @@ The full chain, the firewall hop and the Access gap are in [External Service Ing
 
 `LAN client -> UniFi local DNS -> NPM 192.168.85.2:443 -> backend web port`
 
-- Nginx Proxy Manager 2.15.1 runs on CT 107 `docker-network`, VLAN 85. It holds 28 live proxy hosts, all applications (2026-11-12, after I deleted NetBird's host 1 when I [retired NetBird](../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)).
-- UniFi holds 24 local A records pointing at `192.168.85.2`, one per live host. None of these names exists in public DNS.
+- Nginx Proxy Manager 2.15.1 runs on CT 107 `docker-network`, VLAN 85. It holds 22 live proxy hosts, all applications (2026-12-09, after I deleted Executor's hosts 37 and 38 when I [retired the self-hosted Executor](../Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md)).
+- UniFi holds 24 local A records pointing at `192.168.85.2`: one per live host, plus `executor` and `book-digest.executor.apps`, which I still have to delete. None of these names exists in public DNS.
 - One Let's Encrypt certificate covers `*.alphasecunited.com` and `alphasecunited.com`. It renews through Cloudflare DNS-01, so no inbound port is needed; on 2026-09-24 it expired 2026-12-08.
 - Since pass 2 of the trust zone redesign on 2026-11-17, NPM sits in the `AlphaSec-Core` zone with the Personal-A and MONITOR-A hosts, and the LAN reaches those hosts' web apps through it. The exceptions are RustDesk and the MeshCentral agents on `docker-blue` ([Remote control](#remote-control)) and the Galaxy PXE service on `ansible-01`, which Server-Provision reaches on TCP 8080 and UDP 69. `Allow Core to Core` carries NPM to those backends and `Allow Core to AlphaSec-Servers` to the ones on SERVERS-A; two policies let it reach Security-A, Wazuh on 443 and Splunk on 8000. Four admit clients to NPM: `Allow Internal to NPM` on TCP 80 and 443 for every `Internal` network, and on 443 the Hawser agent on security-01, alpha-prod-01 and hermes-01, and HQ-WS001. The eleven older per-backend `Allow NPM to …` policies are disabled and get deleted on 2026-11-24 ([pass 2 record](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%202%20-%202026-11-17.md)).
 
@@ -57,14 +57,15 @@ Both servers run on CT 108 `docker-blue`, `192.168.40.39`, VLAN 40, in `AlphaSec
 
 ## Agent access
 
-`MCP client on ubuntu-dev -> https://executor.alphasecunited.com/mcp (NPM host 37) -> Executor 192.168.40.39:4400 -> apps -> internal and remote MCP servers`
+`agent on ubuntu-dev -> executor CLI -> Executor Cloud at https://api.executor.sh -> apps`
 
-- Executor 2.0.0-beta.34 on `docker-blue` is the one MCP endpoint. It replaced Executor 1.6.10 on 2026-10-31. Each integration is an app, and a `call` or `execute` gets 5 minutes; Executor 1's 60-second cap on every tool call is gone.
-- ssh-mcp 2.22.0 on `docker-blue`, `:8813`, is the SSH path. It replaced SSH Manager MCP and its gateway instance on `:8812` on 2026-10-31 and holds 26 profiles. Since 2026-11-17 it logs in with its own key, `ssh-mcp@docker-blue`, and `ai-agent@ubuntu-dev` opens the same hosts as Jedi PC's key ([ubuntu-dev SSH Key Parity](../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md)). Since the evening of 2026-11-17 no key is locked to a source address; the UniFi zones decide who can reach port 22 ([SSH Key Source Locks Removed](../Infrastructure/Network/UniFi/Documentation/Change%20Records/SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md); [pass 3](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) added the locks). On 2026-10-31 its privilege paths reached root on 17 Linux nodes and guests; `app-01`, Andor-ParrotOS-PC, Parrot OS-Mac and the Surface Pro carry the same setup and were powered off.
-- Docker MCP Gateway v0.43.3 runs one instance on `docker-blue`, UniFi Network MCP on `:8811`. UniFi runs in bypass mode: a create, update or delete reaches the controller with no preview step.
-- The Cloudflare Account MCP is remote (`mcp.cloudflare.com`) and holds a full-access account token. The Wazuh MCP on security-01 holds a read-only credential.
+`agent on ubuntu-dev -> ssh dkadi@<host> -> passwordless sudo`
 
-Nothing on this path holds a mutation back. No Executor app declares an approval, and ssh-mcp runs every profile with automatic approval, so the read-only default is my rule, not a control. I keep diagnostics read-only unless a change is planned, and I approve anything disruptive before it runs. The trust detail is in the [Executor](../Platforms/Executor/README.md), [SSH MCP](../Platforms/SSH%20MCP/README.md) and [Docker MCP Gateway](../Platforms/Docker%20MCP%20Gateway/README.md) records.
+- Since 2026-12-09 agents on `ubuntu-dev` use the `executor` command-line tool, signed in to Executor Cloud as the `alphasec-united` organization. Its apps are `cloudflare`, `discord` and `book-digest`. No MCP client on `ubuntu-dev` has an Executor entry. The self-hosted Executor 2 on `docker-blue` (`192.168.40.39:4400`, NPM hosts 37 and 38) is deleted: [Retirement and Move to Executor Cloud](../Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).
+- Since 2026-12-06 agent SSH work runs from `ubuntu-dev` as `ssh dkadi@<host>`, with passwordless sudo on every running Linux node and guest. ssh-mcp is retired: [ssh-mcp Retirement](../Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md). Since 2026-11-17 `ai-agent@ubuntu-dev` opens the same hosts as Jedi PC's key ([ubuntu-dev SSH Key Parity](../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20SSH%20Key%20Parity%20With%20Jedi%20PC%20-%202026-11-17.md)). Since the evening of 2026-11-17 no key is locked to a source address; the UniFi zones decide who can reach port 22 ([SSH Key Source Locks Removed](../Infrastructure/Network/UniFi/Documentation/Change%20Records/SSH%20Key%20Source%20Locks%20Removed%20-%202026-11-17.md); [pass 3](../Infrastructure/Network/UniFi/Documentation/Change%20Records/Trust%20Zone%20Redesign%20Pass%203%20-%202026-11-17.md) added the locks).
+- The UniFi MCP and Docker MCP Gateway were retired on 2026-12-06, so changes to UniFi go through the controller's own interface: [UniFi MCP Retirement](../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md). The Wazuh MCP Server on security-01 was retired on 2026-12-09: [Wazuh MCP Server Retirement](../Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
+
+Nothing on this path holds a mutation back. Executor Cloud reports its approvals as automatic, and `dkadi` has passwordless sudo, so the read-only default is my rule, not a control. I keep diagnostics read-only unless a change is planned, and I approve anything disruptive before it runs. The trust detail is in the [Executor](../Platforms/Executor/README.md) record and the [dkadi Passwordless Sudo and Node Accounts](../Platforms/Ansible/Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md) record.
 
 ## Open
 

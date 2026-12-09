@@ -1,7 +1,9 @@
 # Wazuh MCP Server Configuration
 
 **Created:** 2026-09-03  
-**Last updated:** 2026-09-25
+**Last updated:** 2026-12-09
+
+**Retired on 2026-12-09.** The Compose project, its image and its Manager and Indexer accounts are deleted from `security-01`, and Executor, its only client, is retired too: [MCP Server Retirement](../../Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md). This folder is a record of the build, not a deployment. The rest of this page describes the service as it ran.
 
 This is the versioned reference for the Wazuh MCP Server Compose project at `/opt/docker/wazuh-mcp-server` on `security-01`.
 

@@ -1,7 +1,7 @@
 # AlphaSec United Homelab
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-12  
+**Last updated:** 2026-12-09  
 
 This is my homelab, AlphaSec United (`alphasecunited.com`): a five-node Proxmox VE cluster behind a zone-segmented UniFi network, running an Active Directory forest, a Wazuh and Splunk security stack, Prometheus and Grafana monitoring, and self-hosted services such as Immich, Jellyfin, Forgejo, Minecraft, and TeamSpeak.
 
@@ -25,8 +25,8 @@ This is my homelab, AlphaSec United (`alphasecunited.com`): a five-node Proxmox 
 | Identity | Forest `ad.alphasecunited.com` on `HQ-DC01` and `HQ-DC02` (Windows Server 2025); `HQ-MGT01` runs Windows Admin Center 2.7 and the Entra Cloud Sync agent for Microsoft 365 | 2026-09-25 |
 | Security | Wazuh 4.14.8 with 15 active remote agents (2026-10-02); Splunk Enterprise 10.4.0 with Enterprise Security 8.5.1 and SC4S taking UniFi CEF (2026-09-24) | 2026-10-02 |
 | Monitoring | Prometheus 3.15.0 with 50 targets in 6 jobs, all up; Grafana 13.2.3 with 23 alert rules posting to one Discord channel | 2026-10-05 |
-| Access | Public services through a Cloudflare Tunnel to `edge-01`; 28 internal HTTPS names on Nginx Proxy Manager 2.15.1 with DNS-01 certificates; the UniFi `Management Access` WireGuard server for remote access, since I retired NetBird on 2026-11-12 | 2026-11-12 |
-| Automation | Ansible 14.2.0 and Semaphore 2.19.12 (3 projects, 23 templates) and Dockhand 1.0.51 with Hawser 0.2.50 agents on six hosts (2026-10-05); Executor 2.0.0-beta.34 in front of the ssh-mcp, UniFi, Cloudflare, and Wazuh MCP servers | 2026-10-31 |
+| Access | Public services through a Cloudflare Tunnel to `edge-01`; 22 internal HTTPS names on Nginx Proxy Manager 2.15.1 (2026-12-09) with DNS-01 certificates; the UniFi `Management Access` WireGuard server for remote access, since I retired NetBird on 2026-11-12 | 2026-11-12 |
+| Automation | Ansible 14.2.0 and Semaphore 2.19.12 (3 projects, 23 templates) and Dockhand 1.0.51 with Hawser 0.2.50 agents on six hosts (2026-10-05); agents on `ubuntu-dev` use the `executor` CLI with Executor Cloud and plain SSH as `dkadi`, since I retired ssh-mcp and the UniFi MCP on 2026-12-06 and the self-hosted Executor and Wazuh MCP Server on 2026-12-09 | 2026-12-09 |
 | Workstations | Jedi PC, my admin workstation, on Secure VLAN 50; ObiPC, a domain-joined Windows 11 PC on Secure Client VLAN 60, reachable over SSH again on 2026-09-27 after being unreachable on 2026-09-24; [physical-access exercise reviewed](Security/Incidents/Active%20Directory/ObiPC%20Physical%20Access%20Simulation%20-%202026-09-27.md) | 2026-09-27 |
 
 The current guest list is in the [Galaxy inventory](Operations/Inventory/Galaxy/Galaxy%20Inventory.md).

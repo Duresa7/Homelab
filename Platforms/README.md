@@ -1,7 +1,7 @@
 # Platforms
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-09
 
 This directory holds my deployed applications and services, one folder per platform. Versions are the live readback of 2026-09-24 and 2026-09-25 unless the row says otherwise. Retired platforms are in the [Archive](../Archive/README.md).
 
@@ -20,25 +20,25 @@ This directory holds my deployed applications and services, one folder per platf
 | [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-main | v8.0.16 at `https://aiproxy.alphasecunited.com` |
 | [Coolify](Coolify/README.md) | app-01, temporarily stopped 2026-10-09 | Coolify 4.4.3 with Traefik 3.7.12; installed services retained |
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
-| [Docker MCP Gateway](Docker%20MCP%20Gateway/README.md) | docker-blue | One v0.43.3 gateway in front of UniFi Network MCP; the SSH Manager MCP gateway was removed on 2026-10-31 |
+| [Docker MCP Gateway](Docker%20MCP%20Gateway/README.md) | Retired 2026-12-06 | The v0.43.3 gateway and UniFi Network MCP that ran on `docker-blue` |
 | [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages the Docker hosts through six Hawser agents |
-| [Hermes Agent](Hermes%20Agent/README.md) | hermes-01 | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
-| [Executor](Executor/README.md) | docker-blue | Executor 2.0.0-beta.34 at `executor.alphasecunited.com`, one MCP endpoint in front of ssh-mcp, UniFi, Wazuh, Cloudflare and other integrations; replaced Executor 1.6.10 on 2026-10-31 |
+| [Hermes Agent](Hermes%20Agent/README.md) | hermes-01, stopped and being discontinued | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
+| [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord` and `book-digest` apps, since 2026-12-09; the self-hosted Executor 2 on `docker-blue` is retired |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |
 | [Immich](Immich/README.md) | docker-main | Immich 3.4.2, photo library with NVENC transcoding on the GTX 1080 Ti |
 | [Media Stack](Media%20Stack/README.md) | media-01 | Jellyfin 12.2.0, Seerr 3.5.0, Sonarr, Radarr, Prowlarr, FlareSolverr and qBittorrent behind Gluetun |
 | [MeshCentral](MeshCentral/README.md) | docker-blue | Remote support pilot, running beside RustDesk |
 | [Microsoft Intune](Microsoft%20Intune/README.md) | Cloud | Device management for the `alphasecunited.com` tenant |
 | [Minecraft](Minecraft/README.md) | alpha-prod-01 | Vanilla Java Edition 26.3 through Dockhand; TCP 25565 on the LAN and `minecraft.alphasecunited.com` through the retained Playit tunnel |
-| [Nginx Proxy Manager](Nginx%20Proxy%20Manager/README.md) | docker-network | NPM 2.15.1, 24 internal HTTPS hosts on one DNS-01 wildcard certificate |
+| [Nginx Proxy Manager](Nginx%20Proxy%20Manager/README.md) | docker-network | NPM 2.15.1, 22 internal HTTPS hosts on one DNS-01 wildcard certificate |
 | [Ollama](Ollama/README.md) | docker-main | Ollama 0.35.1 on the GTX 1080 Ti |
 | [Open WebUI](Open%20WebUI/README.md) | docker-main | Open WebUI 0.11.4, the authenticated frontend for Ollama |
 | [PeaNUT](PeaNUT/README.md) | monitor-01 | PeaNUT 6.0.0, browser view of the NUT servers on red-server and grey-server |
-| [Prometheus](Prometheus/README.md) | monitor-01 | Prometheus 3.15.0 (50 targets in six jobs) and Grafana 13.2.3 (23 alert rules) |
+| [Prometheus](Prometheus/README.md) | monitor-01 | Prometheus 3.15.0 (52 targets in six jobs) and Grafana 13.2.3 (23 alert rules) |
 | [RustDesk](RustDesk/README.md) | docker-blue | Self-hosted remote desktop, `hbbs` and `hbbr` 1.1.16 |
 | [Samba](Samba/README.md) | ubuntu-dev | File server for my own machines |
 | [Splunk](Splunk/README.md) | splunk-siem | Splunk Enterprise 10.4.0 with Enterprise Security 8.5.1 and SC4S |
-| [SSH MCP](SSH%20MCP/README.md) | docker-blue | ssh-mcp 2.22.0, the agents' SSH path to 26 hosts through Executor; replaced SSH Manager MCP on 2026-10-31 |
+| [SSH MCP](SSH%20MCP/README.md) | Retired 2026-12-06 | ssh-mcp 2.22.0, the agents' SSH path through Executor; agents now use `ssh dkadi@<host>` from `ubuntu-dev` |
 | [Sure](Sure/README.md) | docker-main | Sure 0.7.5-hotfix.1 personal finance tracker at `sure.alphasecunited.com`, deployed 2026-10-05 |
 | [Tailscale](Tailscale/README.md) | Hosted tailnet; clients on every node and running Linux server, routers `ts-router-01` and `ts-router-02` | Remote-access overlay since 2026-11-26: Tailscale SSH 1.104.7 by MagicDNS name, subnet routes to UniFi gear and NPM |
 | [TeamSpeak Hosting](Teamspeak%20Hosting/README.md) | alpha-prod-01 | Two TeamSpeak 3 Server 3.13.8 instances published through Playit, with TS3 Manager |

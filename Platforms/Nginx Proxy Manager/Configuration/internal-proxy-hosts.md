@@ -1,7 +1,9 @@
 # Internal Proxy Host Inventory
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-09
+
+On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. Their UniFi DNS records are still in place until I delete them.
 
 On 2026-11-12 I deleted NetBird's host 1, `netbird.alphasecunited.com`, when I [retired NetBird](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md). The active host count is 28, the rows below, and the database holds 14 soft-deleted rows.
 
@@ -15,7 +17,7 @@ On 2026-10-31 I replaced Executor 1's host 27, `mcp.alphasecunited.com`, with ho
 
 Soft-deleted IDs: 11 termix, 12 dashboard, 14 portainer, 16 syncthing, 21 kasm, 23 kasm, 24 games, 25 wings, 27 mcp, 30 dockge, 33 weebarr, 34 dashboard (Homarr), 35 wud.
 
-Every row except host 38 uses certificate ID 1, Force SSL, HTTP/2, Block Common Exploits, and WebSocket support. HSTS remains disabled. NPM's `Public` access-list label means no NPM access list is assigned; it doesn't mean the name exists in public DNS or has WAN ingress.
+Every row uses certificate ID 1, Force SSL, HTTP/2, Block Common Exploits, and WebSocket support. HSTS remains disabled. NPM's `Public` access-list label means no NPM access list is assigned; it doesn't mean the name exists in public DNS or has WAN ingress.
 
 | ID | Service name | Upstream | Scheme | Notes |
 |---|---|---|---|---|
@@ -38,8 +40,6 @@ Every row except host 38 uses certificate ID 1, Force SSL, HTTP/2, Block Common 
 | 20 | `splunk.alphasecunited.com` | `192.168.72.3:8000` | HTTPS | NPM connects to Splunk Web's existing HTTPS listener. HEC, syslog, and management ports remain direct backend services. |
 | 22 | `ts3-manager.alphasecunited.com` | `192.168.80.118:9000` | HTTP | TS3 Manager keeps its existing application path; TeamSpeak voice, ServerQuery, file-transfer, and Playit ports remain outside NPM. |
 | 26 | `aiproxy.alphasecunited.com` | `192.168.40.35:8317` | HTTP | CLI Proxy API. Request and response buffering and proxy caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. I repointed the upstream from `ubuntu-dev` to `docker-main` on 2026-08-19; five provider auth files and clients are loaded. |
-| 37 | `executor.alphasecunited.com` | `192.168.40.39:4400` | HTTP | Executor 2 on `docker-blue`, added 2026-10-31 with the settings and advanced configuration of host 27, which it replaced. Proxy buffering and caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. The owner account is claimed. Since 2026-11-02 its advanced configuration has its own `location /` that removes `Accept-Encoding` and uses `sub_filter` to insert a `URL.parse` polyfill into HTML for iPadOS 17: [Safari 17 URL.parse polyfill](../../Executor/Documentation/Change%20Records/Safari%2017%20URL.parse%20Polyfill%20-%202026-11-02.md). |
-| 38 | `*.executor.apps.alphasecunited.com` | `192.168.40.39:4400` | HTTP | Executor 2 app pages, added 2026-11-02 with host 37's settings and advanced configuration. Uses certificate 2, `*.executor.apps.alphasecunited.com`, Let's Encrypt DNS-01 through Cloudflare, expiring 2027-01-31. |
 | 28 | `openwebui.alphasecunited.com` | `192.168.40.35:3002` | HTTP | Authenticated Open WebUI frontend for Ollama. Its HTTPS root is included in the Prometheus blackbox target set. |
 | 29 | `mesh.alphasecunited.com` | `192.168.40.39:443` | HTTPS | MeshCentral on `docker-blue`, proxy host 29, added 2026-09-13. Forwards over HTTPS so the hop to the backend stays encrypted. WebSocket upgrade is on, which both the browser and the agents need. Proxy buffering and caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. |
 | 32 | `appportal.alphasecunited.com` | `192.168.40.35:3004` | HTTP | App Portal on `docker-main`, proxy host 32, added 2026-09-19. Serves the desktop client's API, so it carries a device bearer token and exists to keep that token off the wire in the clear. WebSocket upgrade is off; the client polls. |

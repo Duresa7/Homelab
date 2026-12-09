@@ -1,7 +1,7 @@
 # Nginx Proxy Manager
 
 **Created:** 2026-07-11  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-09
 
 Nginx Proxy Manager (NPM) is my internal HTTPS front door. It runs on the `docker-network` LXC and serves every internal `*.alphasecunited.com` name with one Let's Encrypt DNS-01 wildcard certificate. It has no public DNS and no WAN ingress. Public traffic goes through Caddy on `edge-01` instead; see [Access Paths](../../Architecture/Access-Paths.md).
 
@@ -20,16 +20,16 @@ Read back on 2026-09-24 unless a row says otherwise.
 | Guest bindings | TCP 80, 81 and 443 |
 | Docker network | External `proxy`, `172.31.85.0/24`; NPM fixed at `172.31.85.10` |
 | Persistent data | `data/` and `letsencrypt/` bind mounts |
-| Proxy hosts | 24 live, all applications, after I deleted the four E2B hosts 39 to 42 on 2026-11-17, and after I deleted NetBird's host 1 on 2026-11-12 ([NetBird retirement](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)); the list is in the [proxy-host inventory](Configuration/internal-proxy-hosts.md) |
+| Proxy hosts | 22 live, all applications, after I deleted Executor's hosts 37 and 38 on 2026-12-09 ([Executor retirement](../Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md)), the four E2B hosts 39 to 42 on 2026-11-17, and after I deleted NetBird's host 1 on 2026-11-12 ([NetBird retirement](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)); the list is in the [proxy-host inventory](Configuration/internal-proxy-hosts.md) |
 | Shared certificate | Certificate 1, `*.alphasecunited.com` and `alphasecunited.com`; the API read `expires_on` 2027-02-06 07:45 UTC on 2026-11-11, after an automatic renewal through Cloudflare DNS-01 |
-| Second certificate | Certificate 2, `*.executor.apps.alphasecunited.com`, for host 38 only, issued 2026-11-02 and expiring 2027-01-31; same Cloudflare DNS-01 renewal path |
-| Shared TLS policy | Every live host uses Force SSL and HTTP/2 with HSTS off; all but hosts 38 to 42 use certificate 1 |
-| Local DNS | 29 UniFi A records point at `192.168.85.2`: one per named host, and one per Executor app page behind wildcard host 38 |
+| Shared TLS policy | Every live host uses Force SSL and HTTP/2 with HSTS off, and certificate 1 |
+| Local DNS | 24 UniFi A records point at `192.168.85.2`: one per live host, plus `executor` and `book-digest.executor.apps`, which have had no proxy host behind them since 2026-12-09 and which I still have to delete. The list is in the [local DNS inventory](../../Infrastructure/Network/UniFi/Configuration/local-dns.md) |
 | Administrator UI | `http://192.168.85.2:81`, no domain name |
 
 
 ## Changes
 
+- 2026-12-09: I deleted proxy hosts 37 (`executor.alphasecunited.com`) and 38 (`*.executor.apps.alphasecunited.com`) and certificate 2, which only host 38 used, through the API when I retired the self-hosted Executor. Certificate 1 is shared and stays. NPM then held 22 proxy hosts, none forwarding to port 4400, and `https://sure.alphasecunited.com/` still answered through NPM. [Retirement and Move to Executor Cloud](../Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).
 - 2026-11-17: I deleted proxy hosts 39 to 42 (`e2b`, `api.e2b`, `sandbox.e2b` and `desktop.e2b.alphasecunited.com`) and certificate 3, which only they used, when I retired E2B. `nginx -t` passed and 24 hosts remain; certificates 1 and 2 are untouched. [Retirement](../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-11: I added proxy host 42, `desktop.e2b.alphasecunited.com` to `192.168.80.30:3002` with certificate 3, a viewer for E2B Desktop sandboxes whose advanced configuration sets the sandbox routing headers from the URL path. An unquoted `{15,40}` in its regex failed `nginx -t` (`pcre2_compile() failed: missing closing parenthesis`); NPM took only host 42 offline and the others kept answering. After the fix, noVNC and its WebSocket (`101`) answered through it. [Extra Templates and Disk Growth](../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
 
