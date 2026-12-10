@@ -11,7 +11,7 @@
 
 Every running Linux machine in Galaxy now takes a key login as `dkadi`, and `dkadi` reaches root with `sudo -n`. That covers the five Proxmox nodes, all eight LXCs and the six running Linux VMs other than `ubuntu-dev`, which already had it and is the workstation I connect from as `ai-agent`.
 
-This reverses the 2026-08-15 model, where `dkadi`'s sudo prompt asked for root's password. ssh-mcp answered that prompt for automation from stored passwords. I am retiring ssh-mcp, and key-only SSH as `dkadi` with `NOPASSWD` replaces it. The [Linux Host Baseline Standard](../../../../Security/Hardening/Linux-Host-Baseline-Standard.md) now says so.
+This reverses the 2026-08-15 model, where `dkadi`'s sudo prompt asked for root's password. ssh-mcp answered that prompt for automation from stored passwords. I am retiring ssh-mcp, and key-only SSH as `dkadi` with `NOPASSWD` replaces it. The unpublished Linux Host Baseline Standard now says so.
 
 ## State before the change
 

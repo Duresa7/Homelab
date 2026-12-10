@@ -61,4 +61,4 @@ Rollback: put `dkadi`'s sudo password back as `SSH_SERVER_MEDIA_01_SUDO_PASSWORD
 
 ## Standard
 
-The [Linux Host Baseline Standard](../../Security/Hardening/Linux-Host-Baseline-Standard.md) lists this as a named exception under Outside the model as of 2026-10-27, so `90-dkadi` on `media-01` is recorded state, not drift. The 2026-09-07 fleet state table is a dated snapshot and keeps its original row.
+The unpublished Linux Host Baseline Standard lists this as a named exception under Outside the model as of 2026-10-27, so `90-dkadi` on `media-01` is recorded state, not drift. The 2026-09-07 fleet state table is a dated snapshot and keeps its original row.
