@@ -21,8 +21,8 @@ This proves the account permissions, registry pull path, local socket or Hawser 
 |---|---|---|
 | teamspeak-monitor | alpha-prod-01 | Local source rebuild; the `dockhand.update=false` label I added removes the registry error. [Fix](../Troubleshooting/Local%20TeamSpeak%20Monitor%20Registry%20Check%20-%202026-09-15.md) |
 | docusaurus | docker-main | Local build; Dockhand classifies it as local |
-| mcp-ssh-manager | docker-blue | Local patched image; registry check errors; [build procedure](../../../Docker%20MCP%20Gateway/README.md) |
-| mcp-unifi-network | docker-blue | Local patched image; registry check errors; [build procedure](../../../Docker%20MCP%20Gateway/README.md) |
+| mcp-ssh-manager | docker-blue | Local patched image; registry check errors; [build procedure](../../../../Archive/Platforms/Docker%20MCP%20Gateway/README.md) |
+| mcp-unifi-network | docker-blue | Local patched image; registry check errors; [build procedure](../../../../Archive/Platforms/Docker%20MCP%20Gateway/README.md) |
 | alert-bot | monitor-01 | Local build in the monitoring Compose project; registry check errors |
 | wazuh-mcp-server | security-01 | Local compatibility build; registry check errors |
 | Hawser agents | Six remote hosts | Host-side or companion updater required to avoid disconnecting their own update operation |

@@ -43,5 +43,5 @@ From `ubuntu-dev` after all three steps, `ssh dkadi@<host>` with `sudo -k -n id 
 
 ## Open
 
-- Done 2026-12-09: `SSH MCP Bearer Token - docker-blue` is archived, the Executor app account went with the self-hosted Executor, and Dockhand's leftover `ssh-mcp` stack is removed. [Retired MCP Leftovers Cleanup](../../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+- Done 2026-12-09: `SSH MCP Bearer Token - docker-blue` is archived, the Executor app account went with the self-hosted Executor, and Dockhand's leftover `ssh-mcp` stack is removed. [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - Hermes Agent's `homelab-ops` skill on `hermes-01` still names ssh-mcp profiles. hermes-01 is being discontinued.

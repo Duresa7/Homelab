@@ -3,7 +3,7 @@
 **Created:** 2026-08-31  
 **Last updated:** 2026-09-03
 
-**Superseded in part:** SSH Manager no longer reads `ssh-manager-secrets.env` through the gateway secret store. It runs as its own service reading the root-owned `ssh-manager.env`, changed 2026-09-03 in the [shared server cutover](../../../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Shared%20Server%20Cutover%20-%202026-09-03.md). The token separation this record describes is unchanged.
+**Superseded in part:** SSH Manager no longer reads `ssh-manager-secrets.env` through the gateway secret store. It runs as its own service reading the root-owned `ssh-manager.env`, changed 2026-09-03 in the [shared server cutover](../../../Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Shared%20Server%20Cutover%20-%202026-09-03.md). The token separation this record describes is unchanged.
 
 ## Outcome
 
@@ -36,7 +36,7 @@ I did not create a snapshot or backup. Executor's persistent state remained unde
 
 ## Open State
 
-**The reach gap closed later on 2026-08-31.** The split itself did not widen SSH reach, but the follow-up did. All eighteen servers now answer through `sshManagerMcpGateway`; the implementation and privilege boundary are in [SSH Manager Fleet Reach Completion](../../../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md).
+**The reach gap closed later on 2026-08-31.** The split itself did not widen SSH reach, but the follow-up did. All eighteen servers now answer through `sshManagerMcpGateway`; the implementation and privilege boundary are in [SSH Manager Fleet Reach Completion](../../../Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md).
 
 At the separation step, the split did not widen SSH reach or change Executor approval policy. SSH Manager reached 12 of its 18 configured servers, and its 37 tools had no Executor approval override. The five Proxmox nodes and `ubuntu-dev` remained blocked for the reasons recorded in the SSH Manager integration record. UniFi create, update, and delete operations remained disabled in its catalog.
 

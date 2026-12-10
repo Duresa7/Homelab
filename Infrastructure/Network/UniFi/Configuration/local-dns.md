@@ -11,7 +11,7 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 
 ## Recent changes
 
-- 2026-12-09: I deleted `executor.alphasecunited.com` and `book-digest.executor.apps.alphasecunited.com` through the Network API after retiring the self-hosted Executor; the controller then listed 28 records. [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+- 2026-12-09: I deleted `executor.alphasecunited.com` and `book-digest.executor.apps.alphasecunited.com` through the Network API after retiring the self-hosted Executor; the controller then listed 28 records. [Retired MCP Leftovers Cleanup](../../../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - 2026-11-17: I deleted `e2b`, `api.e2b`, `sandbox.e2b` and `desktop.e2b.alphasecunited.com` when I retired E2B; the controller then listed 30 records. [E2B Retirement](../../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-16: Readback after the Network 11.0.102 upgrade. I removed the stale `netbird` row and replaced the re-keyed record IDs. No record changed on the controller.
 

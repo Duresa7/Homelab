@@ -5,7 +5,7 @@
 **Change date:** 2026-10-31  
 **Status:** Complete
 
-I removed SSH Manager MCP 3.8.5 and its gateway instance from the `docker-mcp-gateway` project on `docker-blue`. [ssh-mcp](../../../../Archive/Platforms/SSH%20MCP/README.md) took over all 26 servers the same day, and I removed SSH Manager only after ssh-mcp had passed on every reachable host, directly and through Executor 2: [Deployment and SSH Manager Replacement](../../../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Deployment%20and%20SSH%20Manager%20Replacement%20-%202026-10-31.md).
+I removed SSH Manager MCP 3.8.5 and its gateway instance from the `docker-mcp-gateway` project on `docker-blue`. [ssh-mcp](../../../SSH%20MCP/README.md) took over all 26 servers the same day, and I removed SSH Manager only after ssh-mcp had passed on every reachable host, directly and through Executor 2: [Deployment and SSH Manager Replacement](../../../SSH%20MCP/Documentation/Change%20Records/Deployment%20and%20SSH%20Manager%20Replacement%20-%202026-10-31.md).
 
 ## Compose Change
 
@@ -27,7 +27,7 @@ Nothing listens on `192.168.40.39:8812` any more, and `8811` still does. The Uni
 
 Dockhand's imported copy of the project, `/opt/docker/dockhand/stacks/imported/docker_blue/docker-mcp-gateway/compose.yaml` on `docker-main`, still held both services with their resolved sudo passwords. I edited it in place with a script that removed the two services and the volume and printed only names. It reported services `['gateway', 'unifi-network']` afterwards and `SSH_SERVER_ mentions left: 0`. The file stays mode 0600.
 
-I archived the gateway's bearer token item in my password manager, since nothing accepts it now. The tracked Dockerfile, homelab patch, catalog, secret template, restart timer and cutover script moved to [the archive](../../../../Archive/Platforms/Docker%20MCP%20Gateway/) under their original paths.
+I archived the gateway's bearer token item in my password manager, since nothing accepts it now. The tracked Dockerfile, homelab patch, catalog, secret template, restart timer and cutover script moved to [the archive](../../) under their original paths.
 
 ## Open Items
 

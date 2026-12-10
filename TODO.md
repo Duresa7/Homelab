@@ -34,7 +34,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [x] **Fix the live Homarr Executor tile.** Done 2026-10-31: it links to `https://executor.alphasecunited.com`, matching the [tracked shortcut](Archive/Platforms/Homarr/Configuration/App-Shortcuts.json). [Open items](Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md#open-items).
 
-- [x] **Delete the `mcp-ssh-manager:stable` image from my Forgejo registry.** Done 2026-10-31, with the other leftovers of the old setup. [Open items](Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md#open-items).
+- [x] **Delete the `mcp-ssh-manager:stable` image from my Forgejo registry.** Done 2026-10-31, with the other leftovers of the old setup. [Open items](Archive/Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md#open-items).
 
 - [ ] **Finish the remaining Compose update checks and deployment.** CLI Proxy API has been on v8.0.69 since 2026-11-12. Minecraft and Playit are excluded from this pass. [Remaining updates and verification gaps](Operations/Maintenance/Compose%20Update%20Check%20-%202026-10-28.md#open-work).
 
@@ -44,7 +44,7 @@ This file is my central backlog and index. It holds active priorities plus links
 
 - [ ] **Add a NIC watchdog on Purple, Green and Red.** Bounce `nic0` when the gateway stops answering, so a transmit hang recovers in about a minute instead of waiting for the power button. [Galaxy checklist](Infrastructure/Compute/Galaxy/Documentation/TODO.md#i219-transmit-hang-prevention).
 
-- [x] **Clean up after the retired MCPs and self-hosted Executor.** Done 2026-12-09: UniFi DNS records and policy, four Dockhand stacks, two Forgejo images, eight password-manager items, the `executor-mcp` Cloudflare token, and the old UniFi MCP's local controller login and API key. [Retired MCP Leftovers Cleanup](Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+- [x] **Clean up after the retired MCPs and self-hosted Executor.** Done 2026-12-09: UniFi DNS records and policy, four Dockhand stacks, two Forgejo images, eight password-manager items, the `executor-mcp` Cloudflare token, and the old UniFi MCP's local controller login and API key. [Retired MCP Leftovers Cleanup](Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 - [ ] **dkadi passwordless sudo follow-ups.** Give `kali-pen` the same when it runs; register the new `dkadi` key files on the nodes and `docker-main`, and `andor` and `titus-macbook-air` identities, in `ssh-key-automation`; add `titus-macbook-air` to HQ-DC02 and HQ-MGT01 when they are next on ([Titus MacBook Air](Infrastructure/Hardware/Workstations/Titus%20MacBook%20Air.md)); regenerate `Assets/Diagrams/linux-baseline.svg`, which still shows the rootpw model the guide dropped on 2026-12-06. [Change record](Platforms/Ansible/Documentation/Change%20Records/dkadi%20Passwordless%20Sudo%20and%20Node%20Accounts%20-%202026-12-06.md).
 
 - [ ] **Confirm the Minecraft Java username for operator access.** Both official lookups returned not found for `mobivalgod`; I need the exact Java profile name before granting permissions. [Lookup result](Platforms/Minecraft/Documentation/Change%20Records/Memory%20and%20Operator%20Update%20-%202026-10-11.md#operator-request).

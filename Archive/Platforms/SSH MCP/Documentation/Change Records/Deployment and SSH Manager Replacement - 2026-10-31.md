@@ -49,7 +49,7 @@ Executor's `ssh` app discovered all 15 tools. Three concurrent calls returned `g
 
 ## SSH Manager Removal
 
-The retirement of SSH Manager from the Docker MCP Gateway project is recorded with that platform in [SSH Manager Retirement](../../../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
+The retirement of SSH Manager from the Docker MCP Gateway project is recorded with that platform in [SSH Manager Retirement](../../../Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Retirement%20-%202026-10-31.md).
 
 ## Open Items
 

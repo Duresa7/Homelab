@@ -7,7 +7,7 @@
 **Status:** Complete  
 **Affected systems:** `mcp-ssh-manager` on `docker-blue`, Dockhand's imported definition on `docker-main`, and the `dkadi` account on Andor-ParrotOS-PC
 
-On 2026-10-11 I added Andor-ParrotOS-PC to SSH Manager as `andor_parrot_os_pc`. The server list went from 24 entries to 25. The desktop runs Parrot on ObiPC's hardware for now, and I treat it as a separate machine from ObiPC: [Andor-ParrotOS-PC](../../../../Infrastructure/Hardware/Workstations/Andor.md). Its admin access and own SSH key are in [Andor-ParrotOS-PC Admin Access](../../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
+On 2026-10-11 I added Andor-ParrotOS-PC to SSH Manager as `andor_parrot_os_pc`. The server list went from 24 entries to 25. The desktop runs Parrot on ObiPC's hardware for now, and I treat it as a separate machine from ObiPC: [Andor-ParrotOS-PC](../../../../../Infrastructure/Hardware/Workstations/Andor.md). Its admin access and own SSH key are in [Andor-ParrotOS-PC Admin Access](../../../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Andor-ParrotOS-PC%20Admin%20Access%20-%202026-10-11.md).
 
 ## The device
 
@@ -16,7 +16,7 @@ On 2026-10-11 I added Andor-ParrotOS-PC to SSH Manager as `andor_parrot_os_pc`. 
 | OS | Parrot Security 7.4 (echo) |
 | Hostname, account | `parrot`, `dkadi` (in `sudo`, password required) |
 | Network | Wired on `eno1`, `192.168.50.102/24`, Secure VLAN 50 |
-| SSH | `ssh` service enabled, password and key authentication both accepted. Key-only since 2026-10-12: [Andor-ParrotOS-PC SSH Lockdown](../../../../Infrastructure/Hardware/Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Lockdown%20-%202026-10-12.md) |
+| SSH | `ssh` service enabled, password and key authentication both accepted. Key-only since 2026-10-12: [Andor-ParrotOS-PC SSH Lockdown](../../../../../Infrastructure/Hardware/Documentation/Change%20Records/Andor-ParrotOS-PC%20SSH%20Lockdown%20-%202026-10-12.md) |
 | SSH Manager entry | `andor_parrot_os_pc`, key authentication, password-backed sudo |
 
 The `dkadi` password is the standard one, kept in my password manager. I used it once, from `ubuntu-dev`, to install the key. An askpass helper read it from the password manager's command-line tool, so it never appeared in a command line or in any output.

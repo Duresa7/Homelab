@@ -55,7 +55,7 @@ Verification after the recreate:
 - `env` inside `mcp-ssh-manager` holds 10 `SUDO_PASSWORD` keys and 0 for `MEDIA_01`. I counted key names only.
 - `ssh_execute_sudo` with `id -un` on `media_01` issued `sudo id -un`, with no `-S` and no piped password, and returned `root` with exit code 0.
 - `ssh_execute_sudo` on `docker_blue` still issued `sudo -S -k` and returned normally, so the other entries are unaffected.
-- [ssh-manager.env.example](../../Platforms/Docker%20MCP%20Gateway/Configuration/ssh-manager.env.example) and the [Docker MCP Gateway README](../../Platforms/Docker%20MCP%20Gateway/README.md) no longer list `media-01` as password-backed.
+- [ssh-manager.env.example](../../Archive/Platforms/Docker%20MCP%20Gateway/Configuration/ssh-manager.env.example) and the [Docker MCP Gateway README](../../Archive/Platforms/Docker%20MCP%20Gateway/README.md) no longer list `media-01` as password-backed.
 
 Rollback: put `dkadi`'s sudo password back as `SSH_SERVER_MEDIA_01_SUDO_PASSWORD` in both Compose files and `ssh-manager.env`, recreate `ssh-manager`, then remove `/etc/sudoers.d/90-dkadi` on `media-01`. In that order, so SSH Manager never faces a prompt it cannot answer.
 

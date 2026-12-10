@@ -57,7 +57,7 @@ Every host key is pinned. [pin-host-keys.py](Scripts/pin-host-keys.py) writes a 
 - [Install script](Scripts/install-on-docker-blue.sh), [host-key pinning](Scripts/pin-host-keys.py)
 - [Fleet smoke test](Tests/fleet-smoke.mjs)
 - [Executor 2 migration](../Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md), which created the `ssh` app
-- [Docker MCP Gateway](../../../Platforms/Docker%20MCP%20Gateway/README.md), where SSH Manager ran until 2026-10-31
+- [Docker MCP Gateway](../Docker%20MCP%20Gateway/README.md), where SSH Manager ran until 2026-10-31
 
 ## Upstream
 

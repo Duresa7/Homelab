@@ -3,7 +3,7 @@
 **Created:** 2026-09-25  
 **Last updated:** 2026-10-31
 
-These are the operating steps for the gateway endpoint on `docker-blue` (`192.168.40.39`). SSH Manager's procedures went with it on 2026-10-31; [ssh-mcp's runbook](../../../Archive/Platforms/SSH%20MCP/Documentation/Runbook.md) covers SSH now. The current state is on the [platform front page](../README.md). Until 2026-09-25 these steps sat in that README.
+These are the operating steps for the gateway endpoint on `docker-blue` (`192.168.40.39`). SSH Manager's procedures went with it on 2026-10-31; [ssh-mcp's runbook](../../SSH%20MCP/Documentation/Runbook.md) covers SSH now. The current state is on the [platform front page](../README.md). Until 2026-09-25 these steps sat in that README.
 
 ## Routine Checks
 
@@ -26,7 +26,7 @@ The gateway stays on the 0.43.3 digest. The 2026-09-03 test of `:latest` was rol
 
 ## Updating the UniFi Server Image
 
-The server image is built on `docker-blue` from the tracked Dockerfile and published to my Forgejo registry as `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable`. The Compose file names that tag beside the build context, so a Compose build produces the registry name directly. I moved it to the registry on 2026-09-15 in the [Dockhand registry cutover](../../Dockhand/Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md). Dockhand's update check compares published images and cannot build source changes, so a rebuild is always a manual step followed by a push.
+The server image is built on `docker-blue` from the tracked Dockerfile and published to my Forgejo registry as `forgejo.alphasecunited.com/homelab-images/unifi-network-mcp:stable`. The Compose file names that tag beside the build context, so a Compose build produces the registry name directly. I moved it to the registry on 2026-09-15 in the [Dockhand registry cutover](../../../../Platforms/Dockhand/Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md). Dockhand's update check compares published images and cannot build source changes, so a rebuild is always a manual step followed by a push.
 
 UniFi Network MCP: change the pinned upstream version and digest in `Dockerfile.unifi-network`, confirm the build patch still matches exactly one permission-wrapper block, then rebuild and recreate:
 

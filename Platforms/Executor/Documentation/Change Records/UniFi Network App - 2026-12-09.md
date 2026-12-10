@@ -31,7 +31,7 @@ The source is in [Apps/unifi](../../Apps/unifi/index.ts). It pins `apps` 0.0.1-b
 
 ## Connector behavior
 
-On the first real changes, the same day ([Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)), each delete returned HTTP 200 and took effect, but Executor reported a tool failure because it could not read the response body in time. One read also timed out with HTTP 408 from the connector, and succeeded when repeated. After any failure, read the object back before repeating a change.
+On the first real changes, the same day ([Retired MCP Leftovers Cleanup](../../../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)), each delete returned HTTP 200 and took effect, but Executor reported a tool failure because it could not read the response body in time. One read also timed out with HTTP 408 from the connector, and succeeded when repeated. After any failure, read the object back before repeating a change.
 
 ## What the API does not cover
 

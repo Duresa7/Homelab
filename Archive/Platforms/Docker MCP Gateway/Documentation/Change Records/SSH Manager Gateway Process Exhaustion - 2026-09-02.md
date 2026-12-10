@@ -27,7 +27,7 @@ The catalog entry carried `longLived: true`, and the integration record expected
 
 ## Changes
 
-1. I copied the live `/opt/docker/mcp-gateway/docker-compose.yml` on the host before editing. The file holds only `${VAR}` references and secret file paths, no values. The copy is committed as [docker-blue-docker-compose-2026-09-02.yml](../../../../Backups/docker-blue-docker-compose-2026-09-02.yml) and the host copy is deleted.
+1. I copied the live `/opt/docker/mcp-gateway/docker-compose.yml` on the host before editing. The file holds only `${VAR}` references and secret file paths, no values. The copy is committed as [docker-blue-docker-compose-2026-09-02.yml](../../../../../Backups/docker-blue-docker-compose-2026-09-02.yml) and the host copy is deleted.
 2. I added `--long-lived` to the `ssh-manager-gateway` command, directly after the `--secrets` argument, in both the live Compose file and the versioned [Compose reference](../../Configuration/docker-compose.yml). The two files were identical before the edit and remain identical after it.
 3. `docker compose config --quiet` passed. `docker compose up -d ssh-manager-gateway` recreated only the SSH Manager gateway. The UniFi gateway was not touched.
 
@@ -52,4 +52,4 @@ The managed SSH Manager container now lives as long as the gateway. The README's
 
 - [SSH Manager MCP integration](SSH%20Manager%20MCP%20Integration%20-%202026-08-31.md)
 - [SSH Manager fleet reach completion](SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md)
-- [Executor integration separation](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
+- [Executor integration separation](../../../Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)

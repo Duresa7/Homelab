@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-09
 
 **Change date:** 2026-12-09  
-**Status:** Complete on `docker-blue`, NPM, `monitor-01`, `ansible-01` and `ubuntu-dev`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
+**Status:** Complete on `docker-blue`, NPM, `monitor-01`, `ansible-01` and `ubuntu-dev`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
 **Scope:** the self-hosted Executor 2 server on `docker-blue`, its NPM proxy hosts, certificate and monitoring, its MCP client entries on `ubuntu-dev`, and the Executor CLI that replaces them
 
 ## Outcome

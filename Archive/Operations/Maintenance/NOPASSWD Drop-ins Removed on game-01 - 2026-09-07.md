@@ -66,7 +66,7 @@ The wrong-password test is the negative proof the 2026-08-20 rootpw run had to r
 
 The SSH Manager reaches `game-01` as `dkadi`. Its `ssh_execute_sudo` tool now builds the elevated call as `sudo -S -k -p '' <command>` with the configured password on stdin. On 2026-08-20 the concern was that on a `NOPASSWD` host sudo never reads that stdin, so the password was left on the command's own stdin, where anything that reads stdin could print it. That was true of `game-01` until this change and is not true now: sudo consumes the line to answer the prompt, and the command gets an empty stdin. The same exposure still applies on `docker-network`, `monitor-01` and `media-01` until their drop-ins come off.
 
-No SSH Manager, gateway or Executor configuration changed. The `game_01` sudo entry that makes this work has been in the secret file on `docker-blue` since the [fleet reach completion](../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md) on 2026-08-31, and the [Executor record](../../../Platforms/Executor/README.md) already described this host as password-backed sudo. The description was ahead of the host, and the host now matches it.
+No SSH Manager, gateway or Executor configuration changed. The `game_01` sudo entry that makes this work has been in the secret file on `docker-blue` since the [fleet reach completion](../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md) on 2026-08-31, and the [Executor record](../../../Platforms/Executor/README.md) already described this host as password-backed sudo. The description was ahead of the host, and the host now matches it.
 
 ## Left open
 

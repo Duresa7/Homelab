@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-09
 
 **Change date:** 2026-12-09  
-**Status:** Complete on `security-01`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
+**Status:** Complete on `security-01`. The leftovers were cleaned up the same day: [Retired MCP Leftovers Cleanup](../../../../Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)  
 **Scope:** Wazuh MCP Server 4.3.0 on `security-01`, its Wazuh Manager API and Indexer accounts, and its Executor app
 
 ## Outcome

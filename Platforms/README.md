@@ -20,7 +20,6 @@ This directory holds my deployed applications and services, one folder per platf
 | [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-main | v8.0.16 at `https://aiproxy.alphasecunited.com` |
 | [Coolify](Coolify/README.md) | app-01, temporarily stopped 2026-10-09 | Coolify 4.4.3 with Traefik 3.7.12; installed services retained |
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
-| [Docker MCP Gateway](Docker%20MCP%20Gateway/README.md) | Retired 2026-12-06 | The v0.43.3 gateway and UniFi Network MCP that ran on `docker-blue` |
 | [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages the Docker hosts through six Hawser agents |
 | [Hermes Agent](Hermes%20Agent/README.md) | hermes-01, stopped and being discontinued | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
 | [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord`, `book-digest` and `unifi` apps, since 2026-12-09 |

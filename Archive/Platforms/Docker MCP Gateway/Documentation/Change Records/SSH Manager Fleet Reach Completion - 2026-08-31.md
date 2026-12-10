@@ -39,11 +39,11 @@ No standalone transcript was retained. The results above are the live readbacks 
 
 The SSH Manager endpoint is bearer-protected internal HTTP at `192.168.40.39:8812`, but possession of that bearer credential through Executor reaches unrestricted root-capable SSH on all eighteen servers. The UniFi endpoint remains separate at `192.168.40.39:8811`; its create, update, and delete permissions remain disabled in the gateway catalog.
 
-The later [agent client cutover](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/Agent%20Client%20Cutover%20-%202026-08-31.md) retained no-approval behavior by request in both Codex and Claude Code. Network reach and the approval-policy choice are no longer open work in this record; the unrestricted boundary above is the accepted current state.
+The later [agent client cutover](../../../Executor/Documentation/Change%20Records/Agent%20Client%20Cutover%20-%202026-08-31.md) retained no-approval behavior by request in both Codex and Claude Code. Network reach and the approval-policy choice are no longer open work in this record; the unrestricted boundary above is the accepted current state.
 
 ## Related Records
 
 - [SSH Manager MCP integration](SSH%20Manager%20MCP%20Integration%20-%202026-08-31.md)
-- [Executor integration separation](../../../../Archive/Platforms/Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
-- [UniFi firewall policy reference](../../../../Infrastructure/Network/UniFi/Configuration/firewall.md)
-- [Galaxy Datacenter firewall reference](../../../../Infrastructure/Compute/Galaxy/Configuration/Datacenter-Firewall.md)
+- [Executor integration separation](../../../Executor/Documentation/Change%20Records/MCP%20Integration%20Separation%20-%202026-08-31.md)
+- [UniFi firewall policy reference](../../../../../Infrastructure/Network/UniFi/Configuration/firewall.md)
+- [Galaxy Datacenter firewall reference](../../../../../Infrastructure/Compute/Galaxy/Configuration/Datacenter-Firewall.md)

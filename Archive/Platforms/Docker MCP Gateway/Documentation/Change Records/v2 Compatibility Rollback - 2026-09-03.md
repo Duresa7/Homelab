@@ -34,4 +34,4 @@ The gateway remains pinned to 0.43.3 for now, but this test no longer justifies 
 - [Docker MCP Gateway platform record](../../README.md)
 - [SSH Manager gateway process exhaustion](SSH%20Manager%20Gateway%20Process%20Exhaustion%20-%202026-09-02.md)
 - [SSH Manager shared server cutover](SSH%20Manager%20Shared%20Server%20Cutover%20-%202026-09-03.md)
-- [2026-09-03 container image updates](../../../../Operations/Maintenance/Container%20Image%20Updates%20-%202026-09-03.md)
+- [2026-09-03 container image updates](../../../../../Operations/Maintenance/Container%20Image%20Updates%20-%202026-09-03.md)

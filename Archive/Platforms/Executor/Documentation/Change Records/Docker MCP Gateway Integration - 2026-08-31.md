@@ -35,7 +35,7 @@ I did not create a snapshot or backup. Executor's persistent state already lives
 
 ## Open State
 
-**The reach gap closed later on 2026-08-31.** The 12-of-18 state below is the boundary this initial combined integration inherited. After the gateway was split, I opened the two bounded firewall paths, authorized the key on `ubuntu-dev`, verified its host identity, and passed all six hosts through the dedicated SSH Manager integration. See [SSH Manager Fleet Reach Completion](../../../../../Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md).
+**The reach gap closed later on 2026-08-31.** The 12-of-18 state below is the boundary this initial combined integration inherited. After the gateway was split, I opened the two bounded firewall paths, authorized the key on `ubuntu-dev`, verified its host identity, and passed all six hosts through the dedicated SSH Manager integration. See [SSH Manager Fleet Reach Completion](../../../Docker%20MCP%20Gateway/Documentation/Change%20Records/SSH%20Manager%20Fleet%20Reach%20Completion%20-%202026-08-31.md).
 
 At this initial integration step, SSH Manager reached 12 of 18 configured servers. The five Proxmox nodes were blocked by the Proxmox Datacenter and UniFi management-network controls, and `ubuntu-dev` did not authorize the key. I did not widen either path while connecting Executor.
 
