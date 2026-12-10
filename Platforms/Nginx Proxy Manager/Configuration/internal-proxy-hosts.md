@@ -3,7 +3,7 @@
 **Created:** 2026-07-22  
 **Last updated:** 2026-12-09
 
-On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. Their UniFi DNS records are still in place until I delete them.
+On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. I deleted their UniFi DNS records the same day: [Retired MCP Leftovers Cleanup](../../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 
 On 2026-11-12 I deleted NetBird's host 1, `netbird.alphasecunited.com`, when I [retired NetBird](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md). The active host count is 28, the rows below, and the database holds 14 soft-deleted rows.
 

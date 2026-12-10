@@ -23,7 +23,7 @@ Read back on 2026-09-24 unless a row says otherwise.
 | Proxy hosts | 22 live, all applications, after I deleted Executor's hosts 37 and 38 on 2026-12-09 ([Executor retirement](../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md)), the four E2B hosts 39 to 42 on 2026-11-17, and after I deleted NetBird's host 1 on 2026-11-12 ([NetBird retirement](../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md)); the list is in the [proxy-host inventory](Configuration/internal-proxy-hosts.md) |
 | Shared certificate | Certificate 1, `*.alphasecunited.com` and `alphasecunited.com`; the API read `expires_on` 2027-02-06 07:45 UTC on 2026-11-11, after an automatic renewal through Cloudflare DNS-01 |
 | Shared TLS policy | Every live host uses Force SSL and HTTP/2 with HSTS off, and certificate 1 |
-| Local DNS | 24 UniFi A records point at `192.168.85.2`: one per live host, plus `executor` and `book-digest.executor.apps`, which have had no proxy host behind them since 2026-12-09 and which I still have to delete. The list is in the [local DNS inventory](../../Infrastructure/Network/UniFi/Configuration/local-dns.md) |
+| Local DNS | 22 UniFi A records point at `192.168.85.2`, one per live host, since I deleted Executor's `executor` and `book-digest.executor.apps` records on 2026-12-09 ([Retired MCP Leftovers Cleanup](../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md)). The list is in the [local DNS inventory](../../Infrastructure/Network/UniFi/Configuration/local-dns.md) |
 | Administrator UI | `http://192.168.85.2:81`, no domain name |
 
 
