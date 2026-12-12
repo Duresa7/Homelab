@@ -1,7 +1,7 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 
 This inventory maps the workloads on Galaxy's 19 guests: 13 VMs and six LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
@@ -86,7 +86,7 @@ All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upg
 | hermes-01 | VM 112 | red-server | Hermes Agent personal assistant (`192.168.80.22`, VLAN 80), Discord bot Horus AS | Debian 13<br>Hermes Agent v0.22.7, stable channel, user units `hermes-gateway.service` and `hermes-dashboard.service` with linger<br>Dashboard on TCP 9119, password login<br>Executor MCP entry still points at the self-hosted Executor, retired on 2026-12-09; approvals off<br>Anthropic API, `claude-sonnet-5-5`<br>No monitoring or Wazuh agent |
 | ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md)<br>Tailscale 1.104.7 (`tag:dev`, Tailscale SSH, MagicDNS) |
 | ansible-01 | LXC 100 | blue-server | Automation and node provisioning | Ansible 14.2.0 / ansible-core 2.21.2<br>Semaphore 2.19.12<br>Galaxy PXE<br>tftpd-hpa 5.2+20240610-3<br>Wazuh agent 4.14.8 |
-| docker-main | LXC 110 | grey-server | Docker apps | Sure 0.7.5-hotfix.1<br>Immich 3.4.2<br>BookOrbit 3.2.0<br>Forgejo 16.0.5<br>Dockhand 1.0.51<br>CLI Proxy API 8.0.69<br>Ollama 0.35.1 / Qwen 3.5 2B<br>Open WebUI 0.11.4<br>App Portal 0.6.0<br>Internal documentation site, stopped since 2026-09-22<br>Wazuh agent 4.14.8 |
+| docker-main | LXC 110 | grey-server | Docker apps | Sure 0.7.5-hotfix.1<br>Immich 3.4.2<br>BookOrbit 3.2.0<br>Forgejo 16.0.5<br>Dockhand 1.0.51<br>CLI Proxy API 8.1.23<br>Ollama 0.35.1 / Qwen 3.5 2B<br>Open WebUI 0.11.4<br>App Portal 0.6.0<br>Internal documentation site, stopped since 2026-09-22<br>Wazuh agent 4.14.8 |
 | monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.15.0<br>Grafana 13.2.3<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-network | LXC 107 | blue-server | Network access control plane | Nginx Proxy Manager 2.15.1<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-blue | LXC 108 | blue-server | Remote access | RustDesk hbbs / hbbr 1.1.16<br>MeshCentral 1.2.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
@@ -149,7 +149,7 @@ Node.js is installed per-user through nvm rather than system-wide. It resolves i
 | BookOrbit | v3.2.0 since 2026-10-05 (digest-pinned), with PostgreSQL 18.6; TCP 6060; replaced BookLore on 2026-09-28 |
 | Forgejo | 16.0.5 from `codeberg.org/forgejo/forgejo:16`, HTTP 3000 and SSH 222; also the private registry for the `homelab-images` custom images |
 | Dockhand | v1.0.51 (`fnsys/dockhand:v1.0.51`, digest-pinned) since 2026-10-05; TCP 3003; NPM host 31 |
-| CLI Proxy API | v8.0.69 (commit f7ae8fe, built 2026-11-12) since the 2026-11-12 pull of `latest`, read on 2026-11-13; management panel is my v1.27.4-homelab.1 build since 2026-11-13; on 2026-11-13 the unauthenticated model list returned 401 and the management page 200; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
+| CLI Proxy API | v8.1.23-homelab.2 since 2026-12-12, my own image built on `docker-main` from a private repository with my management panel compiled in; Dockhand does not manage it; on 2026-12-12 the unauthenticated model list returned 401 and the management page 200; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
 | Ollama | 0.35.1 (`/api/version`, digest-pinned) since 2026-10-05; `qwen3.5:2b` was the only installed model on 2026-09-06; API bound to `192.168.40.35:11434` without NPM or WAN publication |
 | Open WebUI | 0.11.4 (`/api/version`) from the rolling `main` tag; TCP 3002; `openwebui.alphasecunited.com` through NPM host 28 |
 | App Portal | 0.6.0 from `ghcr.io/duresa7/app-portal-server:0.6.0`; TCP 3004; `appportal.alphasecunited.com` through NPM host 32. [Platform record](../../../Platforms/App%20Portal/README.md) |

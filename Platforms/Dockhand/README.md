@@ -1,7 +1,7 @@
 # Dockhand
 
 **Created:** 2026-09-15  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 
 I run Dockhand on `docker-main` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16.
 
@@ -15,7 +15,7 @@ On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. I
 | Environments | Seven; `app-01` and Coolify are excluded |
 | Compose projects | 42 imported definitions, counted on 2026-09-16 |
 | Private registry | `forgejo.alphasecunited.com/homelab-images/<image>:stable` |
-| Update schedule | Daily 3:00 AM Eastern auto-update on six environments; Mondays on `alpha-prod-01` with a vulnerability gate. Hawser and NPM carry `dockhand.update: "false"` |
+| Update schedule | Daily 3:00 AM Eastern auto-update on six environments; Mondays on `alpha-prod-01` with a vulnerability gate. Hawser, NPM and CLI Proxy API carry `dockhand.update: "false"` |
 
 | Host | Address | Connection | Projects at import, 2026-09-15 | Containers at import |
 |---|---|---|---:|---:|

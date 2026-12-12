@@ -1,8 +1,12 @@
 services:
   cli-proxy-api:
-    image: eceasy/cli-proxy-api:latest
+    image: cliproxyapi-custom:v8.1.23-homelab.2
+    pull_policy: never
     container_name: cli-proxy-api
+    hostname: docker-main
     restart: unless-stopped
+    labels:
+      dockhand.update: "false"
 
     environment:
       DEPLOY: ""
@@ -17,7 +21,6 @@ services:
 
     volumes:
       - ./config.yaml:/CLIProxyAPI/config.yaml
-      - ./management.html:/CLIProxyAPI/static/management.html:ro
       - ./auths:/root/.cli-proxy-api
       - ./logs:/CLIProxyAPI/logs
       - ./plugins:/CLIProxyAPI/plugins

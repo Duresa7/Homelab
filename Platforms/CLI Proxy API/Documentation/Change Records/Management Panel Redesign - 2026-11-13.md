@@ -3,7 +3,7 @@
 **Created:** 2026-11-13  
 **Last updated:** 2026-11-13
 
-On 2026-11-13 I replaced the stock management panel at `https://aiproxy.alphasecunited.com/management.html` with my own build of Cli-Proxy-API-Management-Center. The build is v1.27.4-homelab.1, made from upstream tag v1.27.4 (commit `d06a110`), and its source lives in [Source/management-panel](../../Source/management-panel/README.md). The backend stayed on v8.0.69 (commit `f7ae8fe`, built 2026-11-12), the version the 2026-11-12 image update left running. This change did not restart or reconfigure it.
+On 2026-11-13 I replaced the stock management panel at `https://aiproxy.alphasecunited.com/management.html` with my own build of Cli-Proxy-API-Management-Center. The build is v1.27.4-homelab.1, made from upstream tag v1.27.4 (commit `d06a110`), and its source lived in `Source/management-panel` in this repository. The backend stayed on v8.0.69 (commit `f7ae8fe`, built 2026-11-12), the version the 2026-11-12 image update left running. This change did not restart or reconfigure it.
 
 ## What the build changes
 

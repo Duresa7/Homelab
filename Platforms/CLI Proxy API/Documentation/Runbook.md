@@ -1,7 +1,7 @@
 # CLI Proxy API Operations Runbook
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-12
 
 ## Routine Check
 
@@ -48,45 +48,26 @@ I do not copy bearer tokens, API keys, management credentials, OAuth callback va
 
 ## Update
 
-The Compose file tracks `eceasy/cli-proxy-api:latest`. To update, I record the currently running image ID and version, then run:
+The image is built from my private `CLIProxyAPI-Custom` repository, which carries the backend and the panel as git subtrees of their upstream projects. To update, I pull upstream into that repository, run the backend and panel tests, and commit. Then I copy the committed tree to `docker-main` from the repository on ubuntu-dev:
 
 ```sh
-cd /opt/docker/cli-proxy-api
-docker compose pull
-docker compose up -d
-docker compose ps
+git archive --format=tar HEAD | ssh dkadi@192.168.40.35 'sudo rm -rf /opt/src/cliproxyapi-custom && sudo mkdir -p /opt/src/cliproxyapi-custom && sudo tar -x -C /opt/src/cliproxyapi-custom'
 ```
 
-I repeat the routine check and authenticated model check before treating an update as complete. If the new image fails, I temporarily replace `:latest` with the last known-good digest, run `docker compose up -d`, and repeat the checks before deciding whether to leave that rollback pin in place.
+On `docker-main`, as root, I build with the next tag, for example `v8.1.23-homelab.3`:
+
+```sh
+cd /opt/src/cliproxyapi-custom
+docker build -t cliproxyapi-custom:v8.1.23-homelab.3 --build-arg VERSION=v8.1.23-homelab.3 --build-arg COMMIT=<YOUR_COMMIT> .
+```
+
+I set that tag on the `image:` line of `/opt/docker/cli-proxy-api/docker-compose.yml`, run `docker compose up -d`, and repeat the routine check and an authenticated model request. The container log's first line names the version and commit. To roll back, I put the previous tag back on the `image:` line and run `docker compose up -d` again, which works for as long as I keep that image.
+
+Dockhand does not manage this stack. The `dockhand.update: "false"` label keeps its scheduled updates off the container, and `pull_policy: never` stops Compose from looking for the local image in a registry.
 
 ## Management Panel
 
-`management.html` is my own build from [Source/management-panel](../Source/management-panel/README.md), mounted read-only, so an image update never changes it. I build it on ubuntu-dev with the commands in that README and note the SHA-256 of `dist/index.html`.
-
-Since 2026-11-19 ubuntu-dev's key reaches docker-main as root, so I push the build from ubuntu-dev. Core hosts cannot open connections to ubuntu-dev on Secure, so the older pull from a temporary HTTP server on ubuntu-dev no longer works. From the panel folder on ubuntu-dev:
-
-```sh
-ssh root@192.168.40.35 'mkdir -p /root/cpa-panel-stage'
-scp dist/index.html root@192.168.40.35:/root/cpa-panel-stage/management.html.new
-```
-
-On docker-main, as root:
-
-```sh
-cd /root/cpa-panel-stage
-sha256sum management.html.new
-cd /opt/docker/cli-proxy-api
-cp -p management.html /root/cpa-panel-stage/management.html.previous
-stat -c '%i %s' management.html
-cp /root/cpa-panel-stage/management.html.new management.html
-stat -c '%i %s' management.html
-docker exec cli-proxy-api sha256sum /CLIProxyAPI/static/management.html
-curl -s https://aiproxy.alphasecunited.com/management.html | sha256sum
-```
-
-The file must be overwritten with `cp`, never replaced with `mv`. A single-file bind mount follows the inode, so after an `mv` the container keeps serving the old file. The two `stat` lines should show the same inode with the new size. The container's copy and the HTTPS response must both carry the build's hash, and the backend serves the new file without a restart. I then sign in at the management page and check that the dashboard quota panel loads by itself. Once that passes, I delete `/root/cpa-panel-stage`.
-
-To go back to a stock panel, I use the same steps with an upstream release asset instead of my build, for example `https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/v1.27.4/management.html`.
+The panel is compiled into the image, so it changes only through a new build as described under Update. The backend never downloads a panel from GitHub and serves its built-in copy at `/management.html`.
 
 ## Rollback
 
