@@ -76,7 +76,7 @@ I stopped `Splunkd` at about 6:32 AM and started it at 6:33:10. Results:
 I moved `splunk-siem` to Red and left it switched off.
 
 - **Shutdown:** `qm shutdown 109 --timeout 300` on Grey started at 6:47:21 AM and the VM read `stopped` at 6:48:11.
-- **Backup:** `vzdump 109` in stop mode to `jedi-backups` took 2 minutes and finished at 6:50:16. 68.91 GiB of the 100 GiB disk was zeros, and `vzdump-qemu-109-2026_12_15-06_48_16.vma.zst` is 10,805,224,413 bytes.
+- **Backup:** (deleted later on 2026-12-15 with the other Grey migration backups) `vzdump 109` in stop mode to `jedi-backups` took 2 minutes and finished at 6:50:16. 68.91 GiB of the 100 GiB disk was zeros, and `vzdump-qemu-109-2026_12_15-06_48_16.vma.zst` is 10,805,224,413 bytes.
 - **Grey copy removed:** I saved `qm config 109` and ran `qm destroy 109 --purge`. Grey then held no volume of VM 109.
 - **Restore on Red:** `qmrestore ... 109 --storage local-lvm` took 3 minutes 29 seconds. It skipped 73,994,014,720 sparse bytes, so `vm-109-disk-1` reads 31.37% of 100G, and Red's `local-lvm` reads 66.39%.
 - **Config check:** a diff of the saved config against the restored one changed only the storage names, the EFI disk's recorded size (528K to the 4M minimum) and `vmgenid`. The MAC, VLAN 72, `firewall=1`, 6 cores and 8 GiB are as they were, and `onboot` is unset, so it stays off when Red boots.

@@ -3,7 +3,7 @@
 **Created:** 2026-12-15  
 **Last updated:** 2026-12-15
 
-These are the last detail blocks that [Galaxy VMs](../../../../Operations/Inventory/Galaxy/VMs.md) held for VM 302 `HQ-DC02` and VM 303 `HQ-MGT01` before I destroyed them on `grey-server` on 2026-12-15. Both have Proxmox backups on the `jedi-backups` storage; see [HQ-DC02 and HQ-MGT01 Retirement](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
+These are the last detail blocks that [Galaxy VMs](../../../../Operations/Inventory/Galaxy/VMs.md) held for VM 302 `HQ-DC02` and VM 303 `HQ-MGT01` before I destroyed them on `grey-server` on 2026-12-15. Both were backed up to `jedi-backups` before I destroyed them, and I deleted those backups later the same day; see [HQ-DC02 and HQ-MGT01 Retirement](../../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
 
 ## VM 302 - HQ-DC02 (destroyed 2026-12-15)
 

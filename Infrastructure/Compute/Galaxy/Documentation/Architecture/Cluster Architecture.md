@@ -43,7 +43,7 @@ Each node's guest storage belongs to that node alone. Since 2026-12-15 one backu
 | red-server | `local-lvm` | LVM-thin | 256 GB Samsung NVMe | VM 109, CTs 106 and 108, and CT 842's rootfs |
 | red-server | host ext4 bind mount | Directory | 1 TB Seagate HDD | CT 842's `/data` media library |
 | green-server | `local-lvm` | LVM-thin | 256 GB Samsung NVMe | VMs 200 and 301 |
-| All five | `jedi-backups` | CIFS, backups only | Jedi PC's 4 TB WD Red Plus, over SMB | The 2026-12-15 backups of VMs 105, 109, 302 and 303 and CT 110 ([Storage](../../Configuration/Storage/README.md#jedi-backups)) |
+| All five | `jedi-backups` | CIFS, backups only | Jedi PC's 4 TB WD Red Plus, over SMB | Empty since 2026-12-15, kept for future backups ([Storage](../../Configuration/Storage/README.md#jedi-backups)) |
 
 Every node also has a `local` directory storage for ISOs and templates. Usage figures are in [Nodes](../../../../Hardware/Nodes.md#cluster-storage). Moving a guest to another node copies its disks across the network; the September moves are in the [change records](../Change%20Records/). The [shared storage research](../Shared%20Storage%20Migration%20and%20Load%20Balancing%20Research%20-%202026-08-23.md) of 2026-08-23 covers what shared storage would take; nothing from it has been built.
 

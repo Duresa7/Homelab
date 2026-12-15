@@ -3,7 +3,7 @@
 **Created:** 2026-09-12  
 **Last updated:** 2026-12-15
 
-**Status:** Retired 2026-12-15. I destroyed `HQ-MGT01`, its only host, after backing it up; the backup is on the `jedi-backups` storage. [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
+**Status:** Retired 2026-12-15. I destroyed `HQ-MGT01`, its only host, after backing it up; I deleted that backup the same day. [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
 
 I connected `HQ-MGT01` to Azure Arc through the Windows Server setup wizard on 2026-09-12. Arc represents that server in Azure while it continues running in Proxmox. Enrollment of other domain machines has not been configured.
 

@@ -10,6 +10,8 @@ I destroyed VM 302 `HQ-DC02` and VM 303 `HQ-MGT01` on `grey-server`, the last gu
 
 ## Backups
 
+Later on 2026-12-15 I deleted both archives, with the rest of the Grey migration backups ([Pre-Migration Backups to Jedi PC](Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#migration-cancelled)). The figures below describe them as they were.
+
 At 6:59 AM EST I backed up the stopped `HQ-DC02` in stop mode with zstd. The job took 4 minutes 10 seconds, and `vzdump-qemu-302-2026_12_15-06_59_20.vma.zst` is 16,227,201,518 bytes. `HQ-MGT01` was backed up at 12:14 AM, and a test restore of that archive to VM 9303 succeeded before I destroyed the copy ([Pre-Migration Backups to Jedi PC](Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#restore-test)).
 
 Before deleting either VM I read both archives end to end. `zstd -t` passed on each, and `vma config` on the first 64 MiB of each returned the matching VM: `name: HQ-DC02` with a 48G `scsi0`, and `name: HQ-MGT01` with a 64G `scsi0`.

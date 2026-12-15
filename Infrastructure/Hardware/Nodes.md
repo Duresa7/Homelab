@@ -8,6 +8,7 @@ I run Galaxy as five nodes with 32 physical CPU cores, 40 hardware threads, 114.
 ## Recent changes
 
 - 2026-12-15: I destroyed VMs 302 `HQ-DC02` and 303 `HQ-MGT01` on Grey after backing them up, which emptied `ssd-lvm1`. Grey now runs only VM 105 `ubuntu-dev` and CT 110 `docker-main`. [HQ-DC02 and HQ-MGT01 Retirement](../Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
+- 2026-12-15: I deleted all five backups on `jedi-backups` after calling off Grey's bare-metal move; the storage stays, empty, at 46.93% used, which is Jedi PC's other data on F:. Grey keeps `ubuntu-dev` and `docker-main`. [Backup record](../Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#migration-cancelled).
 - 2026-12-15: I added the CIFS backup storage `jedi-backups`, Jedi PC's F: drive over SMB, on all five nodes, and backed up VMs 303 and 105 and CT 110 to it. I destroyed templates 101, 300 and 9000 on Grey, and `ssd-lvm1` went from 6.93% to 4.32% used. I trimmed Splunk, then moved VM 109 `splunk-siem` to Red's `local-lvm` by backup and restore, stopped; Red's `local-lvm` then read 66.39%. [Pre-Migration Backups to Jedi PC](../Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
 - 2026-12-14: I grew CT 108 `docker-blue` on Red from 15G to 30G and ran `pct fstrim 108`, which trimmed 25.1 GiB. `pvesm status` then read Red's `local-lvm` at 40.16% (59,471,652 of 148,086,784 KiB), down from 45.27%. Red's thin volumes are now provisioned at 138 GiB (8G, 30G and 100G) against the 141.23 GiB pool. [docker-main Apps Moved to docker-blue](../Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
 - 2026-12-14: I destroyed VM 102 `kali-pen`, VM 114 `docker-admin` and VM 310 `HQ-WS001` on Grey and VM 112 `hermes-01` on Red. `pvesm status` then read Grey's `local-lvm` at 35.17% (292,739,728 of 832,356,352 KiB) and `ssd-lvm1` at 8.05% (1,765,281,816 KiB available), and Red's `local-lvm` at 45.27% (81,047,896 KiB available). [Guest Retirements](../Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md).
@@ -94,7 +95,7 @@ From `pvesh get /nodes/<node>/storage` on 2026-09-24:
 | red-server | `local` | dir | 67.7 GiB | 8.5 GiB | 12.6% |
 | green-server | `local-lvm` | lvmthin | 141.2 GiB | 0.0 GiB | 0.0% |
 | green-server | `local` | dir | 67.7 GiB | 23.5 GiB | 34.7% |
-| all five | `jedi-backups` | cifs | 3,726 GiB | 3,316 GiB | 89.0%, read 2026-12-15 after the first backups |
+| all five | `jedi-backups` | cifs | 3,726 GiB | 1,749 GiB | 46.93%, read 2026-12-15 after the backups were deleted; the rest is Jedi PC's own data |
 
 `ssd-lvm2` is restricted to Purple by `nodes purple-server`, and `ssd-lvm1` and `hddpool-1` live on Grey. `local` and `local-lvm` are per-node storages. Purple's thin volumes are provisioned at 154.01 GiB against the 140.87 GiB pool, as I recorded when `alpha-prod-01` moved there on 2026-09-12, so a new allocation on Purple needs a capacity check first. [alpha-prod-01 Purple Migration](../Compute/Galaxy/Documentation/Change%20Records/alpha-prod-01%20Purple%20Migration%20-%202026-09-12.md).
 

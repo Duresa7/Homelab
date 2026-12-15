@@ -5,7 +5,7 @@
 
 I run Splunk Enterprise 10.4.0 with Splunk Enterprise Security 8.5.1 on `splunk-siem` at `192.168.72.3`, a Rocky Linux 10.2 VM on the Security-A VLAN (versions read 2026-09-24). Splunk Enterprise indexes and searches UniFi and Wazuh data. Enterprise Security is the premium app installed on top of it.
 
-**Status:** Shut down on `red-server` since 2026-12-15. Before the shutdown I cut Splunk's own retention, removed the broken UniFi flow feed and switched Enterprise Security off while leaving it installed, then moved the VM from `grey-server` to Red. A backup is on the `jedi-backups` storage. [Change record](Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md).
+**Status:** Shut down on `red-server` since 2026-12-15. Before the shutdown I cut Splunk's own retention, removed the broken UniFi flow feed and switched Enterprise Security off while leaving it installed, then moved the VM from `grey-server` to Red. The backup I took to `jedi-backups` was deleted the same day. [Change record](Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md).
 
 | Folder | What it covers |
 | --- | --- |

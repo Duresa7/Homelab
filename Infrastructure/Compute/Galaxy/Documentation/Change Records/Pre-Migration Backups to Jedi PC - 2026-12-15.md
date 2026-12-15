@@ -79,7 +79,9 @@ What I found that changes the install:
 
 ## Migration cancelled
 
-Later on 2026-12-15 I called off the bare-metal move: Grey stays a Proxmox node with `ubuntu-dev` and `docker-main` on it. Neither guest had been stopped for it. I deleted `/root/grey-shutdown.sh` from Grey without running it and removed `F:\Grey Install` from Jedi PC, so the `/etc` copy and Immich's `.env` no longer sit there. Afterwards VM 105 and CT 110 read `running` and `hddpool-1` read `ONLINE`. Bane port 14 still uses `Proxmox-Trunk`. The backups and the home copy on F: are still there.
+Later on 2026-12-15 I called off the bare-metal move: Grey stays a Proxmox node with `ubuntu-dev` and `docker-main` on it. Neither guest had been stopped for it. I deleted `/root/grey-shutdown.sh` from Grey without running it and removed `F:\Grey Install` from Jedi PC, so the `/etc` copy and Immich's `.env` no longer sit there. Afterwards VM 105 and CT 110 read `running` and `hddpool-1` read `ONLINE`. Bane port 14 still uses `Proxmox-Trunk`.
+
+With the move off, I deleted every backup this record made. `pvesm free` removed the five archives with their logs and notes: CT 110, VMs 105, 109, 302 and 303, 1,710,184,691,886 bytes. `pvesm list jedi-backups` then listed nothing, and `dump` was empty. On Jedi PC I removed `F:\Ubuntu-Dev Backup\home`, leaving the `Ubuntu-Dev Backup` folder empty as it was before. F: then read 2,218,076,037,120 bytes free. I kept the `jedi-backups` storage, the `ProxmoxBackups` share and both firewall rules for future backups; the storage reads active and empty at 46.93% used, Jedi PC's other data. No copy of `HQ-DC02` or `HQ-MGT01` remains, and Immich's photos again exist only on `hddpool-1`.
 
 ## Records updated
 
