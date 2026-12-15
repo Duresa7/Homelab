@@ -7,7 +7,7 @@ This index points to the living records that hold Galaxy's current state. On 202
 
 ## Recent changes
 
-- 2026-12-15: I set VM 105 `ubuntu-dev` on Grey to 22 GiB; it applies at the next full stop and start. [ubuntu-dev Memory to 22 GiB](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Memory%20to%2022%20GiB%20-%202026-12-15.md).
+- 2026-12-15: I set VM 105 `ubuntu-dev` on Grey to 22 GiB and 8 vCPUs and restarted it from Grey to apply them. [ubuntu-dev 22 GiB and 8 vCPU](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%2022%20GiB%20and%208%20vCPU%20-%202026-12-15.md).
 - 2026-12-14: I destroyed VM 102 `kali-pen`, VM 114 `docker-admin` and VM 310 `HQ-WS001` on Grey and VM 112 `hermes-01` on Red, with every volume. Galaxy holds nine VMs. [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md).
 - 2026-11-26: Two new LXCs, CT 103 `ts-router-01` on `blue-server` and CT 106 `ts-router-02` on `red-server`, make eight LXCs. All five nodes and every running Linux guest except `edge-01` joined my tailnet. `green-server` reset by itself at 11:50 AM; I set `onboot` on `HQ-DC01` and `security-01` and started them. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-19: I added VM 114 `docker-admin` on Grey, a headless Ubuntu 26.04 Docker host on Secure (VLAN 50) at `192.168.50.180`. [docker-admin Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).

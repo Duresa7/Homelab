@@ -1,0 +1,22 @@
+# ubuntu-dev 22 GiB and 8 vCPU
+
+**Created:** 2026-12-15  
+**Last updated:** 2026-12-15
+
+**Date:** 2026-12-15  
+**Status:** Set; full stop and start issued from Grey, post-restart check outstanding  
+**Affected systems:** VM 105 `ubuntu-dev` on `grey-server`
+
+## What changed
+
+I raised VM 105 from 12 GiB to 22 GiB with `qm set 105 --memory 22528`, and from 6 to 8 vCPUs with `qm set 105 --cores 8`. Neither memory nor CPU hotplug is on for this VM, so both wait for a full stop and start from Proxmox; a reboot from inside the guest does not apply them. At about 6:44 PM EST I ran `qm reboot 105` on Grey as a transient systemd unit, so it would finish after the SSH session from the guest dropped.
+
+## Capacity check
+
+Grey is a Ryzen 7 3700X, 8 cores and 16 threads, with 62 GiB. Before the change it ran only VM 105 at 12 GiB and CT 110 `docker-main` at 8 GiB, 20 GiB allocated in all, and `free -g` showed 41 GiB available. At 22 GiB the allocation becomes 30 GiB. Ballooning stays off (`balloon: 0`), so the guest holds the full 22 GiB once it starts. CPU type stays `host`, one socket.
+
+## Verification
+
+Before the restart, `qm config 105` returned `memory: 22528`, and `qm pending 105` showed `cur memory: 12288` / `new memory: 22528` and `cur cores: 6` / `new cores: 8`.
+
+I still need to confirm after the restart that `qm pending 105` shows nothing pending and that the guest reports about 22 GiB in `free -g` and 8 in `nproc`.
