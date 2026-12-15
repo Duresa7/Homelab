@@ -1,0 +1,10 @@
+[http]
+disabled = 0
+
+[http://unifi-flows]
+disabled = 0
+index = netfw
+indexes = netfw
+source = unifi:traffic-flows
+sourcetype = unifi:flow
+token = <redacted>

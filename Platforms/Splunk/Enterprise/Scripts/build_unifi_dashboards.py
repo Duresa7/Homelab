@@ -184,16 +184,6 @@ def chart_opts(colors, legend="off", stack="auto", extra=None):
     return o
 
 
-def world_map():
-    """Bubble map options, matching the layer shape ES uses for splunk.map.
-
-    splunk.choropleth.svg is not registered on this instance -- it renders
-    "Missing property: svg" -- so geography is drawn as a bubble map over
-    iplocation coordinates instead.
-    """
-    return {"layers": [{"type": "bubble"}], "backgroundColor": SURFACE}
-
-
 def table_opts(count=20):
     return {
         "backgroundColor": SURFACE,
@@ -206,133 +196,7 @@ def table_opts(count=20):
 
 
 # ---------------------------------------------------------------------------
-# Dashboard 1: Flow Insights -- the Insights > Flows equivalent
-# ---------------------------------------------------------------------------
-def flows_dashboard():
-    d = Dash("UniFi Flow Insights",
-             "Every connection the gateway completed: what was allowed, what "
-             "was blocked, how risky it was and where it went.")
-    y = 16
-
-    # KPI row
-    c5, x5 = cols(5), xs(5)
-    d.kpi("Total flows", "`unifi_flows` | stats count",
-          x5[0], y, c5, 112, color=CAT[0])
-    d.kpi("Blocked", "`unifi_flows` action=blocked | stats count",
-          x5[1], y, c5, 112, color=CRITICAL)
-    d.kpi("High risk", '`unifi_flows` risk=high | stats count',
-          x5[2], y, c5, 112, color=WARNING)
-    d.kpi("Countries reached",
-          "`unifi_flows` dest_region=* | stats dc(dest_region)",
-          x5[3], y, c5, 112, color=CAT[0])
-    d.kpi("Data volume",
-          "`unifi_flows` | stats sum(bytes) as b "
-          "| eval v=round(b/1073741824,1) | fields v",
-          x5[4], y, c5, 112, color=CAT[0], unit=" GB")
-    y += 112 + GUT
-
-    # Timeline. Series order from `by action` is alphabetical: allowed, blocked.
-    d.add("splunk.area",
-          chart_opts([GOOD, CRITICAL], legend="right", stack="stacked",
-                     extra={"fillOpacity": 0.55, "lineWidth": 2}),
-          M, y, CONTENT, 250,
-          query=("`unifi_flows` "
-                 "| eval a=if(action=\"allowed\",1,0), "
-                 "b=if(action=\"blocked\",1,0) "
-                 "| timechart minspan=5m sum(a) as Allowed, sum(b) as Blocked"),
-          title="Flow volume over time",
-          description="Stacked by disposition; blocked sits on top of allowed.")
-    y += 250 + GUT
-
-    d.header("## Where traffic goes", y, h=34, size=16, color=INK_2)
-    y += 42
-
-    # Geography + risk split
-    geo_w = 920
-    d.add("splunk.map", world_map(), M, y, geo_w, 380,
-          query=("`unifi_flows` dest_zone=External | iplocation dest_ip "
-                 "| search Country=* "
-                 "| geostats latfield=lat longfield=lon maxzoomlevel=18 count"),
-          title="Where traffic goes",
-          description="Outbound flows plotted by destination location.")
-    risk_x = M + geo_w + GUT
-    d.add("splunk.pie",
-          {"seriesColors": [CRITICAL, WARNING, GOOD],
-           "backgroundColor": SURFACE,
-           "showDonutHole": True,
-           "legendDisplay": "bottom",
-           "labelDisplay": "valuesAndPercentage",
-           # Without this, any band under 1% is merged into an "Other" slice
-           # and the fixed colour order no longer lines up with the bands.
-           "collapseThreshold": 0,
-           "showOther": False},
-          risk_x, y, CONTENT - geo_w - GUT, 380,
-          query=("`unifi_flows` | stats count by risk "
-                 "| append [| makeresults count=3 | streamstats count as r "
-                 "| eval risk=case(r==1,\"high\",r==2,\"medium\",r==3,\"low\"), "
-                 "count=0 | fields risk count] "
-                 "| stats sum(count) as count by risk "
-                 "| eval o=case(risk=\"high\",1,risk=\"medium\",2,"
-                 "risk=\"low\",3) | sort o | fields risk count"),
-          title="Risk mix",
-          description="UniFi's own banding: high, medium, low.")
-    y += 380 + GUT
-
-    d.header("## Top talkers", y, h=34, size=16, color=INK_2)
-    y += 42
-
-    c3, x3 = cols(3), xs(3)
-    d.add("splunk.bar", chart_opts([CAT[0]]), x3[0], y, c3, 330,
-          query=("`unifi_flows` src=* | stats count by src "
-                 "| sort -count | head 10 | sort count"),
-          title="Busiest clients")
-    d.add("splunk.bar", chart_opts([CAT[2]]), x3[1], y, c3, 330,
-          query=("`unifi_flows` dest_zone=External "
-                 "| eval target=if(isnull(dest_domain), dest_ip, "
-                 "mvindex(dest_domain,0)) "
-                 "| stats count by target | sort -count | head 10 "
-                 "| sort count"),
-          title="Top external destinations")
-    d.add("splunk.bar", chart_opts([CAT[6]]), x3[2], y, c3, 330,
-          query=("`unifi_flows` app=* | stats sum(bytes) as bytes by app "
-                 "| sort -bytes | head 10 | sort bytes"),
-          title="Services by volume")
-    y += 330 + GUT
-
-    d.header("## Blocked traffic", y, h=34, size=16, color=INK_2)
-    y += 42
-
-    d.add("splunk.table", table_opts(50), M, y, CONTENT, 300,
-          query=("`unifi_flows` action=blocked "
-                 "| eval when=strftime(_time, \"%m-%d %H:%M:%S\"), "
-                 "peer=if(direction=\"incoming\", src_ip, dest_ip), "
-                 "where=coalesce(if(direction=\"incoming\", src_country, "
-                 "dest_country), \"-\") "
-                 "| table when direction peer where dest_port transport "
-                 "rule risk src_zone dest_zone "
-                 "| sort - when | head 200"),
-          title="Blocked flows",
-          description="The peer column is the outside address for an inbound "
-                      "block and the target for an outbound one.")
-    y += 300 + GUT
-
-    c2, x2 = cols(2), xs(2)
-    d.add("splunk.table", table_opts(15), x2[0], y, c2, 320,
-          query=("`unifi_flows` | stats count by src_zone dest_zone "
-                 "| sort -count | head 15"),
-          title="Zone-to-zone matrix")
-    d.add("splunk.table", table_opts(15), x2[1], y, c2, 320,
-          query=("`unifi_flows` dest_domain=* "
-                 "| stats count sum(bytes) as bytes by dest_domain "
-                 "| sort -count | head 15 | `fmt_bytes(bytes)`"),
-          title="Top destination domains")
-    y += 320 + M
-
-    return d.render(y)
-
-
-# ---------------------------------------------------------------------------
-# Dashboard 2: Threat Center
+# Dashboard 1: Threat Center
 # ---------------------------------------------------------------------------
 def threats_dashboard():
     d = Dash("UniFi Threat Center",
@@ -385,22 +249,6 @@ def threats_dashboard():
           title="Threat categories")
     y += 360 + GUT
 
-    d.header("## Where it comes from", y, h=34, size=16, color=INK_2)
-    y += 42
-
-    c2, x2 = cols(2), xs(2)
-    d.add("splunk.map", world_map(), x2[0], y, c2, 360,
-          query=("`unifi_flows` action=blocked direction=incoming "
-                 "| iplocation src_ip | search Country=* "
-                 "| geostats latfield=lat longfield=lon maxzoomlevel=18 count"),
-          title="Where blocked traffic comes from")
-    d.add("splunk.bar", chart_opts([CRITICAL]), x2[1], y, c2, 360,
-          query=("`unifi_flows` action=blocked rule=* "
-                 "| stats count by rule | sort -count | head 10 "
-                 "| sort count"),
-          title="Blocking policies")
-    y += 360 + GUT
-
     d.add("splunk.table", table_opts(50), M, y, CONTENT, 320,
           query=("`unifi_threats` "
                  "| eval when=strftime(_time, \"%m-%d %H:%M:%S\") "
@@ -420,24 +268,26 @@ def clients_dashboard():
              "on the controller.")
     y = 16
 
-    c5, x5 = cols(5), xs(5)
-    d.kpi("Active clients", "`unifi_flows` src_mac=* | stats dc(src_mac)",
-          x5[0], y, c5, 112, color=CAT[0])
+    c4, x4 = cols(4), xs(4)
     d.kpi("Connects", "eventtype=unifi_cef_session_start | stats count",
-          x5[1], y, c5, 112, color=GOOD)
+          x4[0], y, c4, 112, color=GOOD)
     d.kpi("Disconnects", "eventtype=unifi_cef_session_end | stats count",
-          x5[2], y, c5, 112, color=CAT[3])
+          x4[1], y, c4, 112, color=CAT[3])
     d.kpi("Config changes",
           "eventtype=unifi_cef_config_change | stats count",
-          x5[3], y, c5, 112, color=WARNING)
+          x4[2], y, c4, 112, color=WARNING)
     d.kpi("Admin logins", "eventtype=unifi_cef_admin_auth | stats count",
-          x5[4], y, c5, 112, color=CAT[0])
+          x4[3], y, c4, 112, color=CAT[0])
     y += 112 + GUT
 
+    # The traffic-by-client and traffic-by-network bars and the active-client
+    # count read the flow feed, removed on 2026-12-15, so the WiFi pie that
+    # shared their row now sits beside the sessions chart.
+    pie_w = 420
     d.add("splunk.line",
           chart_opts([GOOD, CAT[3]], legend="right",
                      extra={"lineWidth": 2, "markerDisplay": "outlined"}),
-          M, y, CONTENT, 240,
+          M, y, CONTENT - pie_w - GUT, 300,
           query=("`unifi_events` (eventtype=unifi_cef_session_start OR "
                  "eventtype=unifi_cef_session_end) "
                  "| eval c=if(sc4s_class IN (400,403,520),1,0), "
@@ -445,31 +295,15 @@ def clients_dashboard():
                  "| timechart minspan=15m sum(c) as Connects, "
                  "sum(d) as Disconnects"),
           title="Client sessions")
-    y += 240 + GUT
-
-    d.header("## Traffic by client and network", y, h=34, size=16,
-             color=INK_2)
-    y += 42
-
-    c3, x3 = cols(3), xs(3)
-    d.add("splunk.bar", chart_opts([CAT[0]]), x3[0], y, c3, 330,
-          query=("`unifi_flows` src=* | stats sum(bytes) as bytes by src "
-                 "| sort -bytes | head 10 | sort bytes"),
-          title="Clients by volume")
-    d.add("splunk.bar", chart_opts([CAT[2]]), x3[1], y, c3, 330,
-          query=("`unifi_flows` src_network=* "
-                 "| stats sum(bytes) as bytes by src_network "
-                 "| sort -bytes | head 10 | sort bytes"),
-          title="Networks by volume")
     d.add("splunk.pie",
           {"seriesColors": CAT, "backgroundColor": SURFACE,
            "showDonutHole": True, "legendDisplay": "bottom",
            "labelDisplay": "valuesAndPercentage"},
-          x3[2], y, c3, 330,
+          M + CONTENT - pie_w, y, pie_w, 300,
           query=("`unifi_events` wifi_name=* | stats count by wifi_name "
                  "| sort -count | head 6"),
           title="WiFi networks")
-    y += 330 + GUT
+    y += 300 + GUT
 
     d.header("## Controller activity", y, h=34, size=16, color=INK_2)
     y += 42
@@ -539,7 +373,6 @@ def main():
         "default", "data", "ui", "views"))
     os.makedirs(out, exist_ok=True)
     for name, builder in (
-            ("unifi_flow_insights", flows_dashboard),
             ("unifi_threat_center", threats_dashboard),
             ("unifi_client_activity", clients_dashboard)):
         path = os.path.join(out, name + ".xml")

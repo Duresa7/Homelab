@@ -1,0 +1,55 @@
+[netops]
+coldPath = $SPLUNK_DB/netops/colddb
+homePath = $SPLUNK_DB/netops/db
+maxTotalDataSizeMB = 2048
+thawedPath = $SPLUNK_DB/netops/thaweddb
+frozenTimePeriodInSecs = 31536000
+
+[netfw]
+coldPath = $SPLUNK_DB/netfw/colddb
+homePath = $SPLUNK_DB/netfw/db
+maxTotalDataSizeMB = 10240
+thawedPath = $SPLUNK_DB/netfw/thaweddb
+frozenTimePeriodInSecs = 15552000
+
+[netauth]
+coldPath = $SPLUNK_DB/netauth/colddb
+homePath = $SPLUNK_DB/netauth/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/netauth/thaweddb
+
+[netdns]
+coldPath = $SPLUNK_DB/netdns/colddb
+homePath = $SPLUNK_DB/netdns/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/netdns/thaweddb
+
+[netids]
+coldPath = $SPLUNK_DB/netids/colddb
+homePath = $SPLUNK_DB/netids/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/netids/thaweddb
+
+[netproxy]
+coldPath = $SPLUNK_DB/netproxy/colddb
+homePath = $SPLUNK_DB/netproxy/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/netproxy/thaweddb
+
+[netwaf]
+coldPath = $SPLUNK_DB/netwaf/colddb
+homePath = $SPLUNK_DB/netwaf/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/netwaf/thaweddb
+
+[osnix]
+coldPath = $SPLUNK_DB/osnix/colddb
+homePath = $SPLUNK_DB/osnix/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/osnix/thaweddb
+
+[infraops]
+coldPath = $SPLUNK_DB/infraops/colddb
+homePath = $SPLUNK_DB/infraops/db
+maxTotalDataSizeMB = 5120
+thawedPath = $SPLUNK_DB/infraops/thaweddb

@@ -225,7 +225,7 @@ Class 1 is UniFi OS's own test event, sent from the Send Test Event button in th
 
 ## What CEF does not carry
 
-The syslog export carries events. It does not carry the per-connection flow records behind Insights, which come from the controller's private v2 API at `/proxy/network/v2/api/site/default/traffic-flows` and reach Splunk through [unifi_flow_collector.py](../Scripts/unifi_flow_collector.py) into `netfw` at sourcetype `unifi:flow`. The two are complementary: CEF has the IPS signature detail, the flow records have every connection with its policy, risk band, byte counts and destination region.
+The syslog export carries events. It does not carry the per-connection flow records behind Insights, which come from the controller's private v2 API at `/proxy/network/v2/api/site/default/traffic-flows` and reach Splunk through [unifi_flow_collector.py](../../../../Archive/Platforms/Splunk/Enterprise/Scripts/unifi_flow_collector.py) into `netfw` at sourcetype `unifi:flow`. The two are complementary: CEF has the IPS signature detail, the flow records have every connection with its policy, risk band, byte counts and destination region.
 
 ## Notes on parsing in this deployment
 
