@@ -11,6 +11,10 @@
 
 I raised VM 105 from 12 GiB to 22 GiB with `qm set 105 --memory 22528`, and from 6 to 8 vCPUs with `qm set 105 --cores 8`. Neither memory nor CPU hotplug is on for this VM, so both wait for a full stop and start from Proxmox; a reboot from inside the guest does not apply them. At about 6:44 PM EST I ran `qm reboot 105` on Grey as a transient systemd unit, so it would finish after the SSH session from the guest dropped.
 
+## Package updates
+
+Before the restart I brought the guest up to date. \`apt-get full-upgrade\` (non-interactive, \`--force-confold\`) exited 0 with 96 upgraded, 2 newly installed, 0 removed and 1 not upgraded: \`wazuh-agent\`, which stays on its deliberate hold. The run included kernel \`7.0.0-48-generic\` beside the running \`7.0.0-44-generic\`, Docker Engine 29.10.2 and containerd 2.4.3, and \`/var/run/reboot-required\` was present afterwards. \`snap refresh\` updated \`code\`, \`firefox\`, \`core24\` and \`gnome-46-2404\`. The same restart applies the new kernel.
+
 ## Capacity check
 
 Grey is a Ryzen 7 3700X, 8 cores and 16 threads, with 62 GiB. Before the change it ran only VM 105 at 12 GiB and CT 110 `docker-main` at 8 GiB, 20 GiB allocated in all, and `free -g` showed 41 GiB available. At 22 GiB the allocation becomes 30 GiB. Ballooning stays off (`balloon: 0`), so the guest holds the full 22 GiB once it starts. CPU type stays `host`, one socket.
@@ -19,4 +23,4 @@ Grey is a Ryzen 7 3700X, 8 cores and 16 threads, with 62 GiB. Before the change 
 
 Before the restart, `qm config 105` returned `memory: 22528`, and `qm pending 105` showed `cur memory: 12288` / `new memory: 22528` and `cur cores: 6` / `new cores: 8`.
 
-I still need to confirm after the restart that `qm pending 105` shows nothing pending and that the guest reports about 22 GiB in `free -g` and 8 in `nproc`.
+I still need to confirm after the restart that `qm pending 105` shows nothing pending and that the guest reports about 22 GiB in `free -g` and 8 in `nproc`, and that `uname -r` reads `7.0.0-48-generic`.
