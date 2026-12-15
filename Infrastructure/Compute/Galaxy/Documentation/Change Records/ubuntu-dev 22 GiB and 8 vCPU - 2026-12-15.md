@@ -13,7 +13,7 @@ I raised VM 105 from 12 GiB to 22 GiB with `qm set 105 --memory 22528`, and from
 
 ## Package updates
 
-Before the restart I brought the guest up to date. \`apt-get full-upgrade\` (non-interactive, \`--force-confold\`) exited 0 with 96 upgraded, 2 newly installed, 0 removed and 1 not upgraded: \`wazuh-agent\`, which stays on its deliberate hold. The run included kernel \`7.0.0-48-generic\` beside the running \`7.0.0-44-generic\`, Docker Engine 29.10.2 and containerd 2.4.3, and \`/var/run/reboot-required\` was present afterwards. \`snap refresh\` updated \`code\`, \`firefox\`, \`core24\` and \`gnome-46-2404\`. The same restart applies the new kernel.
+Before the restart I brought the guest up to date. `apt-get full-upgrade` (non-interactive, `--force-confold`) exited 0 with 96 upgraded, 2 newly installed, 0 removed and 1 not upgraded: `wazuh-agent`, which stays on its deliberate hold. The run included kernel `7.0.0-48-generic` beside the running `7.0.0-44-generic`, Docker Engine 29.10.2 and containerd 2.4.3, and `/var/run/reboot-required` was present afterwards. `snap refresh` updated `code`, `firefox`, `core24` and `gnome-46-2404`. The same restart applies the new kernel.
 
 ## Capacity check
 
