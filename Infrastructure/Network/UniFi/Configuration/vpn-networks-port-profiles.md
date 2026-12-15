@@ -1,7 +1,7 @@
 # UniFi VPNs and Port Profiles
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-15
 
 One WireGuard server, Management Access, and five switch port profiles. No VPN client remains. The Network Lists are in [Policy objects](objects.md).
 
@@ -45,13 +45,15 @@ None. I deleted the `ProtonVPN` WireGuard client (`wg-US-GA-568.conf`, tunnel `1
 | Management | Uplink | Management | Allow All | All | Auto | On | Force Authorized | - | - |
 | Trusted | Edge | Trusted (VLAN 10) | - | - | Auto | On | Force Authorized | - | - |
 | IoT | Edge | IoT (VLAN 20) | - | - | Auto | On | Force Authorized | - | - |
-| Proxmox-Trunk | Uplink | None | Custom exclusion list | All networks except Management, IoT (20), Trusted (10) and Secure (50) | Off | On (STP Uplink) | Force Authorized | On | On |
+| Proxmox-Trunk | Uplink | None | Custom exclusion list | All networks except Management, IoT (20) and Trusted (10) | Off | On (STP Uplink) | Force Authorized | On | On |
 | Server-Provision | Uplink | Server-Provision (VLAN 5) | Custom exclusion list | All networks except Management, IoT (20), Trusted (10), DMZ (30), Secure (50) and IDENTITY-A (65) | Off | On | Force Authorized | On | On |
 
 The controller stores `Proxmox-Trunk` as an exclusion list, not a list of tagged VLANs, and adds every new network to that exclusion list automatically. A new VLAN reaches the Proxmox nodes only after I remove it from the list.
 
-DMZ (30) came off the `Proxmox-Trunk` exclusions during the [edge-01 move](../Documentation/Change%20Records/edge-01%20Move%20to%20DMZ%20VLAN%2030%20-%202026-08-07.md), and IDENTITY-A (65) came off on 2026-09-07 ([Identity Plane Network Preparation](../Documentation/Change%20Records/Identity%20Plane%20Network%20Preparation%20-%202026-09-07.md)). `Server-Provision` still excludes DMZ (30), and it also excludes IDENTITY-A (65). On 2026-09-07 I took VLAN 65 off `Proxmox-Trunk` only, so this profile kept the exclusion the controller adds to every new network. Both excluded Proton-WiFi (45) until I deleted that network on 2026-11-16; the controller dropped the entry itself and left every other exclusion unchanged.
+DMZ (30) came off the `Proxmox-Trunk` exclusions during the [edge-01 move](../Documentation/Change%20Records/edge-01%20Move%20to%20DMZ%20VLAN%2030%20-%202026-08-07.md), and IDENTITY-A (65) came off on 2026-09-07 ([Identity Plane Network Preparation](../Documentation/Change%20Records/Identity%20Plane%20Network%20Preparation%20-%202026-09-07.md)). Secure (50) came off on 2026-11-17, when `ubuntu-dev` moved to Secure ([ubuntu-dev Move to Secure](../Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md)); this table still listed it until 2026-12-15. `Server-Provision` still excludes DMZ (30), and it also excludes IDENTITY-A (65). On 2026-09-07 I took VLAN 65 off `Proxmox-Trunk` only, so this profile kept the exclusion the controller adds to every new network. Both excluded Proton-WiFi (45) until I deleted that network on 2026-11-16; the controller dropped the entry itself and left every other exclusion unchanged.
 
 `Server-Provision` adds native VLAN 5 for bare-metal installs; UniFi DHCP advertises `192.168.40.36` and `galaxy-ipxe.efi` on that network. Bane port 4 carried it for the `green-server` install and has used `Proxmox-Trunk` since Green joined on 2026-07-31.
+
+Galaxy node ports on `Proxmox-Trunk` are Bane Switch POE ports 2 to 5 and 14. Grey is on port 14, the only one linked at 2.5 Gb/s (its RTL8125 reads 2500 Mb/s).
 
 `Proxmox-Trunk` carries `Server-Provision`/VLAN 5 tagged since 2026-07-31, so a node can PXE-boot a guest on VLAN 5. [Galaxy PXE provisioning service](../../../../Platforms/Galaxy%20PXE/Documentation/Change%20Records/Provisioning%20Service%20-%202026-07-30.md).

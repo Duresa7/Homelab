@@ -57,14 +57,35 @@ After the Splunk trim I shut VM 109 down at 6:47 AM and backed it up in stop mod
 
 I had planned to move templates 101 `debian13-template`, 300 `ws2025-template` and 9000 `ubuntu-cloud-template` to Purple. Instead I deleted them. Before deleting, I checked for linked clones. No guest config in the cluster named a `base-101`, `base-300` or `base-9000` disk except the template's own, `lvs` showed no volume with one as its origin, and no HA, replication or backup job named them. At 6:22:24, 6:22:27 and 6:22:29 AM I ran `qm destroy --purge` on 101, 300 and 9000; each task ended `OK`. Grey's `ssd-lvm1` then held no template volume and read 4.32% used, down from 6.93%. The open item to clean template 101's leftovers went with it.
 
+## Install-day preparation
+
+From 7:29:53 to 7:32:24 AM I refreshed the home copy with the same `tar` stream, limited to files changed since midnight (`--newer-mtime`), about 1.4G. Both ends of the pipe exited 0, and Windows `tar` reported no failed entries. The script stays on `ubuntu-dev` for a last pass just before shutdown; a file deleted since the first copy is still on F:.
+
+I created `F:\Grey Install` for the install itself:
+
+- `Install-Day Guide.md`: the steps, in order.
+- `ubuntu-dev-etc.tar.gz`: all of `ubuntu-dev`'s `/etc`, SSH host keys included.
+- `ubuntu-dev-system-state.txt`: manual apt packages, snaps, running and enabled services, Samba share names and the git repos with uncommitted work.
+- `docker-main-opt-docker.tar.gz`: Immich's compose files and `.env`, and cAdvisor's compose file. They live on `docker-main`'s root disk on the NVMe, which the install erases.
+- `shift-uids.py`: described below.
+- `grey-shutdown.sh`: also staged on Grey as `/root/grey-shutdown.sh`, mode 0700, and not run yet. It shuts down CT 110, disables the `hddpool-1` storage so `pvestatd` does not import the pool again, and exports `hddpool-1`. Then it shuts down VM 105 and powers Grey off, logging each step to `F:\Proxmox Backups\grey-shutdown.log`.
+
+What I found that changes the install:
+
+- **Disks.** `hddpool-1`, the only live copy of the photos and the Immich database, is on the 2 TB Toshiba DT01ACA200 (`sdb`). The Crucial BX500 2 TB (`sda`) holds only the empty `ssd-lvm1`. Proxmox is on the 1 TB Crucial P310 NVMe, the install target.
+- **Ownership.** `docker-main` is unprivileged, so everything it wrote on the pool is owned by UID 100000 and up on the host; `/data/immich/postgres` reads `100999:100000`. On bare metal Postgres will not start on that folder. `shift-uids.py` subtracts 100000 from any owner in the shifted range and leaves symlink targets and unshifted files alone. On a scratch tree on `ubuntu-dev` it changed 8 of 9 paths, mapped `100999` to `999`, and a second run changed nothing.
+- **Paths.** Immich's library and database are both under `/data/immich` on the pool's `subvol-110-disk-0` dataset. Mounting that dataset at `/data` on the new host lets the compose file run unchanged.
+- **Switch port.** Grey is on Bane Switch POE port 14, the only node port linked at 2.5 Gb/s. `Proxmox-Trunk` has no native VLAN, so the installer would get no network there. The guide moves the port to Secure (50) native with Personal-A (40) tagged once Grey is off. The new host carries `192.168.50.179` untagged and `192.168.40.35` on a VLAN 40 interface, with a source route so Immich's replies leave on VLAN 40.
+
 ## Records updated
 
 - [Storage configuration](../../Configuration/Storage/README.md) and [jedi-backups.storage.cfg](../../Configuration/Storage/jedi-backups.storage.cfg)
 - [Nodes](../../../../Hardware/Nodes.md), [VMs](../../../../../Operations/Inventory/Galaxy/VMs.md), [LXCs](../../../../../Operations/Inventory/Galaxy/LXCs.md) and [Cluster Architecture](../Architecture/Cluster%20Architecture.md)
 - [Jedi PC](../../../../Hardware/Workstations/Jedi%20PC.md) and the [UniFi firewall policies](../../../../Network/UniFi/Configuration/firewall.md)
+- The [UniFi port profiles](../../../../Network/UniFi/Configuration/vpn-networks-port-profiles.md), whose `Proxmox-Trunk` row still listed Secure as excluded
 - The [Grey plan](../Grey%20Server%20Bare-Metal%20Ubuntu%20Research%20-%202026-12-14.md), the [Galaxy TODO](../TODO.md), the root [TODO](../../../../../TODO.md) and [COMPLETED](../../../../../COMPLETED.md)
 
 ## Open items
 
 - Closed later that morning: I backed up `HQ-DC02` and destroyed it and `HQ-MGT01` ([HQ-DC02 and HQ-MGT01 Retirement](HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md)).
-- With every backup done, F: will have roughly 300 to 350 GiB free. A second `docker-main` backup will not fit beside the first.
+- With every backup done and `F:\Grey Install` written, F: read 412,923,281,408 bytes free (about 385 GiB) at 7:28 AM. A second `docker-main` backup will not fit beside the first.

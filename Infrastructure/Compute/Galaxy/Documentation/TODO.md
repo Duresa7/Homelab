@@ -16,8 +16,8 @@ Open Galaxy work only. Closed sections are listed in the root [COMPLETED](../../
 - [x] Move BookOrbit, Forgejo, CLI Proxy API and Dockhand off `docker-main` to `docker-blue`, which grew to 30G, and delete App Portal. Done 2026-12-14: [docker-main Apps Moved to docker-blue](Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
 - [x] Delete `HQ-DC02` and `HQ-MGT01` once their backups are verified. Done 2026-12-15 after `zstd -t` passed on both archives: [HQ-DC02 and HQ-MGT01 Retirement](Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
 - [x] Trim Splunk and move `splunk-siem` to Red's `local-lvm`; deal with templates 101, 300 and 9000. Done 2026-12-15: Splunk went from 71G to 25G used and sits on Red shut down ([Splunk record](../../../../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md)), and I deleted the templates instead of moving them ([record](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#templates-deleted)).
-- [ ] Decide the new host's networking and confirm the NVIDIA 580 package before install day.
-- [ ] Remove `grey-server` from the cluster, install Ubuntu with the SATA drives unplugged, rebuild, and verify.
+- [x] 2026-12-15: networking decided. The new host keeps `192.168.50.179` on Secure (untagged) and `192.168.40.35` on a VLAN 40 interface; Bane port 14 moves to Secure native with Personal-A tagged once Grey is off. `nvidia-driver-580` (580.196.07) is in the 26.04 archive. Steps and files are in `F:\Grey Install` ([backup record](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#install-day-preparation)).
+- [ ] Run `grey-shutdown.sh`, install Ubuntu with the SATA drives unplugged, remove `grey-server` from the cluster, rebuild, and verify. NUT for UPS-02 moves to another machine rather than the new host.
 
 ## I219 Transmit Hang Prevention
 
