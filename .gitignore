@@ -31,7 +31,6 @@
 # Intentionally private platform content. The Windows Servers platform was
 # retired on 2026-07-27 and its README moved to the archive on 2026-09-06; the
 # private plan, change record, and evidence beside it stay unpublished.
-/Docs Site/
 /Archive/Platforms/Windows Servers/*
 !/Archive/Platforms/Windows Servers/README.md
 
@@ -650,19 +649,19 @@ Security/Assessments/GitHub Credential and Sensitive Data Review - 2026-07-21.md
 # !/Platforms/Microsoft Intune/Evidence/MacBook Air M3 Enrollment - 2026-09-11/Screenshots/
 
 # Windows Admin Center: reviewed verification output and browser sign-in confirmation.
-!/Platforms/MeshCentral/Evidence/
-/Platforms/MeshCentral/Evidence/*
-!/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/
-/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/*
-!/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/
-/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/*
-!/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/Deployment-and-Verification-2026-09-12.md
-!/Platforms/Windows Admin Center/Evidence/
-/Platforms/Windows Admin Center/Evidence/*
-!/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/
-/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/*
-!/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/Exports/Final-Verification.json
-!/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/Logs/Browser-Sign-In.md
+!/Archive/Platforms/MeshCentral/Evidence/
+/Archive/Platforms/MeshCentral/Evidence/*
+!/Archive/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/
+/Archive/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/*
+!/Archive/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/
+/Archive/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/*
+!/Archive/Platforms/MeshCentral/Evidence/Deployment - 2026-09-12/Logs/Deployment-and-Verification-2026-09-12.md
+!/Archive/Platforms/Windows Admin Center/Evidence/
+/Archive/Platforms/Windows Admin Center/Evidence/*
+!/Archive/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/
+/Archive/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/*
+!/Archive/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/Exports/Final-Verification.json
+!/Archive/Platforms/Windows Admin Center/Evidence/Deployment - 2026-09-12/Logs/Browser-Sign-In.md
 
 # Reviewed owner domain-administration verification, with identities aliased.
 !/Platforms/Active Directory/Evidence/Owner Domain Administration - 2026-09-12/
@@ -816,21 +815,21 @@ admin.env
 !/Operations/Evidence/Guest Package Updates - 2026-10-02/Logs/ubuntu-dev-package-update.log
 
 # Sure deployment verification, reviewed logs and exports
-!/Platforms/Sure/Evidence/
-/Platforms/Sure/Evidence/*
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/
-/Platforms/Sure/Evidence/Deployment - 2026-10-05/*
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/
-/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/*
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Stage-and-Secrets.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Compose-Up.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Readiness.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Signup-Closure.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/HTTPS-Verification.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Login-and-Restart.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Post-Restart-Checks.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Yahoo-Finance-Check.log
-!/Platforms/Sure/Evidence/Deployment - 2026-10-05/Exports/
+!/Archive/Platforms/Sure/Evidence/
+/Archive/Platforms/Sure/Evidence/*
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/
+/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/*
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/
+/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/*
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Stage-and-Secrets.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Compose-Up.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Readiness.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Signup-Closure.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/HTTPS-Verification.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Login-and-Restart.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Post-Restart-Checks.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Logs/Yahoo-Finance-Check.log
+!/Archive/Platforms/Sure/Evidence/Deployment - 2026-10-05/Exports/
 
 # Sanitized OS package update transcripts, 2026-10-07
 !/Operations/Evidence/OS Package Updates - 2026-10-07/
