@@ -1,9 +1,9 @@
 # Physical Hardware
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-10
 
-Specifications and power for my physical equipment: five Galaxy nodes, two workstations, two UPS units and the drives. Guest and service inventories are under [Operations/Inventory](../../Operations/Inventory/Galaxy/Galaxy%20Inventory.md).
+Specifications and power for my physical equipment: five Galaxy nodes, my workstations and laptops, two UPS units and the drives. Guest and service inventories are under [Operations/Inventory](../../Operations/Inventory/Galaxy/Galaxy%20Inventory.md).
 
 | Record | Contents |
 | --- | --- |
@@ -12,6 +12,8 @@ Specifications and power for my physical equipment: five Galaxy nodes, two works
 | [Jedi PC](Workstations/Jedi%20PC.md) | Windows 11 Pro administration workstation on Secure, VLAN 50 |
 | [ObiPC](Workstations/ObiPC.md) | Physical end-user workstation on the domain, joined 2026-09-11, rebuilt 2026-09-18 |
 | [Andor](Workstations/Andor.md) | Windows 11 Pro admin desktop since 2026-11-25, on Secure, VLAN 50, with Jedi PC's access; a workgroup machine, not a domain member. It ran Parrot Security as Andor-ParrotOS-PC from 2026-10-11, on ObiPC's hardware, and is tracked as a separate machine from ObiPC |
+| [Titus MacBook Air](Workstations/Titus%20MacBook%20Air.md) | Apple M1 Mac on Secure, VLAN 50, a tagged tailnet device that runs a T3 Code server; key-only SSH and passwordless sudo since 2026-12-09 |
+| [MacBook Air M3](Workstations/MacBook%20Air%20M3.md) | My daily laptop on Secure, VLAN 50, at 192.168.50.22; key-only SSH, passwordless sudo, Tailscale and the Executor CLI since 2026-12-10 |
 | [Power equipment](Power.md) | UPS models, inventory identifiers, connected loads and NUT monitoring |
 
 ## Dated records
