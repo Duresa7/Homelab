@@ -7,6 +7,7 @@ Galaxy has seven QEMU VMs and no templates since 2026-12-15, when I destroyed `H
 
 ## Recent changes
 
+- 2026-12-15: I set VM 105 `ubuntu-dev` to 22 GiB (`memory: 22528`). Memory hotplug is off, so it runs on 12 GiB until its next full stop and start from Proxmox. [ubuntu-dev Memory to 22 GiB](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Memory%20to%2022%20GiB%20-%202026-12-15.md).
 - 2026-12-15: I deleted the `jedi-backups` archives of VMs 105, 109, 302 and 303 after calling off Grey's bare-metal move, so no copy of `HQ-DC02` or `HQ-MGT01` remains. [Backup record](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#migration-cancelled).
 - 2026-12-15: I backed up VM 302 `HQ-DC02` to `jedi-backups`, tested both its archive and `HQ-MGT01`'s with `zstd -t`, and destroyed VMs 302 and 303 on Grey; `ssd-lvm1` read 0.00% used afterwards. Their detail blocks moved to [Retired Guests - 2026-12-15](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-15.md). [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
 - 2026-12-15: I shut down VM 109 `splunk-siem`, backed it up to `jedi-backups`, destroyed it on Grey and restored it as VM 109 on Red's `local-lvm`, where it stays stopped; the volume reads 31.37% of 100G. [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#splunk-siem-moved-to-red).
@@ -50,7 +51,7 @@ Galaxy has seven QEMU VMs and no templates since 2026-12-15, when I destroyed `H
 ## Virtual Machines
 | VMID | Name | Node | State | OS | vCPU | Memory | Disk | IPv4 | Gateway | VLAN | HA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 12 GiB | 330G | 192.168.50.179/24 | 192.168.50.1 | 50 | disabled |
+| 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 22 GiB (12 GiB until restart) | 330G | 192.168.50.179/24 | 192.168.50.1 | 50 | disabled |
 | 109 | splunk-siem | red-server | stopped | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
 | 116 | app-01 | purple-server | stopped | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
 | 121 | edge-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB maximum / 2 GiB minimum | 30G | 192.168.30.10/24 | 192.168.30.1 | 30 | disabled |
@@ -64,7 +65,7 @@ Galaxy has seven QEMU VMs and no templates since 2026-12-15, when I destroyed `H
 
 This is the Ubuntu development workstation that took over from `debian-dev`. I created it on 2026-08-12 and added it here on 2026-08-13. On 2026-09-08 I moved both disks to Grey's NVMe-backed `local-lvm`. [Storage move record](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20NVMe%20Storage%20Move%20-%202026-09-08.md).
 
-It runs with 12 GiB and ballooning off. I set 12 GiB on 2026-09-10 without a restart; the guest's uptime of 192,960 seconds on the evening of 2026-09-24 puts the restart that applied it at about 1:50 PM Eastern on 2026-09-22. [Memory assessment](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Memory%20Assessment%20-%202026-09-10.md), [12 GiB applied](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%2012%20GiB%20Applied%20-%202026-09-24.md).
+It is set to 22 GiB with ballooning off since 2026-12-15, and runs on 12 GiB until its next full stop and start. [ubuntu-dev Memory to 22 GiB](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Memory%20to%2022%20GiB%20-%202026-12-15.md). I set 12 GiB on 2026-09-10 without a restart; the guest's uptime of 192,960 seconds on the evening of 2026-09-24 puts the restart that applied it at about 1:50 PM Eastern on 2026-09-22. [Memory assessment](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Memory%20Assessment%20-%202026-09-10.md), [12 GiB applied](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%2012%20GiB%20Applied%20-%202026-09-24.md).
 
 I applied the Linux Host Baseline Standard on 2026-08-13, following the single-account exception this workstation role carries. It joined fleet monitoring the same day as Wazuh agent `020` and as a node_exporter target.
 
@@ -88,7 +89,7 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 | --- | --- |
 | vCPU | 6 |
 | CPU type | host |
-| Memory | 12 GiB (`memory: 12288`), applied at the restart of about 2026-09-22 |
+| Memory | 22 GiB (`memory: 22528`) set 2026-12-15, pending a full stop and start; 12 GiB running |
 | Ballooning | disabled (`balloon: 0`) |
 | BIOS | ovmf |
 | Machine | q35 |
