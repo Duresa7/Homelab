@@ -1,14 +1,19 @@
 # Galaxy VMs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-15
 
-Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 2026-11-17 and VM 114 `docker-admin` was created on 2026-11-19. On 2026-11-11 seven VMs were running; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
+Galaxy has seven QEMU VMs and no templates since 2026-12-15, when I destroyed `HQ-DC02`, `HQ-MGT01` and templates 101, 300 and 9000; on 2026-12-14 I destroyed `kali-pen`, `docker-admin`, `HQ-WS001` and `hermes-01`. Five are running; `app-01` and `splunk-siem` are stopped. I read every guest's node, state and memory back from `pvesh get /cluster/resources` and `qm config` on 2026-11-02, and the other figures on 2026-09-24. No VM is an HA resource: `ha-manager config` returns nothing. This file records each guest's CPU, memory, storage, firmware, network, VLAN, firewall, TPM, and QEMU-agent state.
 
 ## Recent changes
 
+- 2026-12-15: I backed up VM 302 `HQ-DC02` to `jedi-backups`, tested both its archive and `HQ-MGT01`'s with `zstd -t`, and destroyed VMs 302 and 303 on Grey; `ssd-lvm1` read 0.00% used afterwards. Their detail blocks moved to [Retired Guests - 2026-12-15](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-15.md). [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
+- 2026-12-15: I shut down VM 109 `splunk-siem`, backed it up to `jedi-backups`, destroyed it on Grey and restored it as VM 109 on Red's `local-lvm`, where it stays stopped; the volume reads 31.37% of 100G. [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#splunk-siem-moved-to-red).
+- 2026-12-15: I destroyed templates 101 `debian13-template`, 300 `ws2025-template` and 9000 `ubuntu-cloud-template` on Grey with `qm destroy --purge`, after finding no linked clone of any of them; Grey's `ssd-lvm1` went from 6.93% to 4.32% used. Their detail blocks moved to [Retired Templates](../../../Archive/Operations/Inventory/Galaxy/Retired%20Templates%20-%202026-12-15.md). The night before, VM 303 `HQ-MGT01` and VM 105 `ubuntu-dev` were backed up to the new `jedi-backups` storage on Jedi PC, and a test restore of `HQ-MGT01` to VM 9303 succeeded before I destroyed the copy. [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
+- 2026-12-14: I destroyed VM 102 `kali-pen`, VM 114 `docker-admin` and VM 310 `HQ-WS001` on Grey and VM 112 `hermes-01` on Red with `qm destroy <vmid> --purge 1 --destroy-unreferenced-disks 1`. All nine of their volumes were removed. Grey's `local-lvm` then read 35.17% used and `ssd-lvm1` 8.05%; Red's `local-lvm` read 45.27%. Their detail blocks moved to [Retired Guests](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-14.md). [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md).
+- 2026-12-13: I shut down VM 116 `app-01` on Purple with `qm shutdown 116 --timeout 180` after an IPS alert on the Cloudflare path to it. It ran only Coolify (`coolify`, `coolify-db`, `coolify-redis`, `coolify-sentinel`, `coolify-proxy`) and `cadvisor`, with no deployed apps. `qm status` read `stopped` and `onboot` is `0`. `coolify-a1.alphsec.com` and the `*.alphsec.com` sites behind Caddy on `edge-01` return errors until it starts again.
 - 2026-12-06: I started VM 116 `app-01` on Purple with `qm start 116`. `qm status` read `running` and `qm agent 116 ping` answered. `onboot` stays `0`. Inside, `dkadi`'s `authorized_keys` holds `mac-air3-dkadi`, `jedi-pc`, `ai-agent@ubuntu-dev` and `parrot-os-mac`, and `sudo -n true` answered `a password is required`.
-- 2026-11-19: I created VM 114 `docker-admin` on Grey from the Ubuntu 26.04 cloud image with a NoCloud seed: 4 vCPU, a fixed 6 GiB, 100 GiB on `local-lvm`, Secure (VLAN 50) at `192.168.50.180`, `onboot=1`. It is a headless Docker host with the Linux host baseline, a `dkadi` `NOPASSWD` exception, Docker 29.10.0, node_exporter, cAdvisor and the Wazuh agent. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
+- 2026-11-19: I created VM 114 `docker-admin` on Grey from the Ubuntu 26.04 cloud image with a NoCloud seed: 4 vCPU, a fixed 6 GiB, 100 GiB on `local-lvm`, Secure (VLAN 50) at `192.168.50.180`, `onboot=1`. It is a headless Docker host with the Linux host baseline, a `dkadi` `NOPASSWD` exception, Docker 29.10.0, node_exporter, cAdvisor and the Wazuh agent. [docker-admin Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I destroyed VM 113 `e2b-01` with `qm destroy 113 --purge 1 --destroy-unreferenced-disks 1`, which removed `vm-113-disk-0` and `vm-113-disk-1` from Grey's `local-lvm`. Its detail block moved to [E2B 01 Archived Guest](../../../Archive/Operations/Inventory/Galaxy/E2B%2001%20Archived%20Guest%20-%202026-11-17.md). [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-17: VM 105 `ubuntu-dev` moved from Personal-A (VLAN 40, `192.168.40.179`) to Secure (VLAN 50, `192.168.50.179`). I added `net1` on VLAN 50, ran both addresses side by side while its dependants moved, then deleted `net0`; the guest now has one NIC, `ens19`. [ubuntu-dev Move to Secure](../../../Infrastructure/Network/UniFi/Documentation/Change%20Records/ubuntu-dev%20Move%20to%20Secure%20-%202026-11-17.md).
 - 2026-11-11: I grew VM 113 `e2b-01`'s disk from 120 GiB to 300 GiB online, after E2B template builds filled its root filesystem; inside, `growpart`, `pvresize` and `lvextend -r` took `/` to 292 GB. `fstrim` then returned 142.9 GiB to Grey's thin pool. [Extra Templates and Disk Growth](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
@@ -23,7 +28,7 @@ Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 202
 
 - 2026-11-09: I expanded `ubuntu-dev` from 230 GiB to 330 GiB and grew its root filesystem online without a restart. [Storage expansion](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%20Storage%20Expansion%20-%202026-11-09.md).
 
-- 2026-11-04: I created VM 112 `hermes-01` on Grey, a Debian 13 clone of template 101 on SERVERS-A VLAN 80 at `192.168.80.22`, with the Linux host baseline and no workload yet. It will run Hermes Agent. [hermes-01 Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/hermes-01%20Provisioning%20-%202026-11-04.md).
+- 2026-11-04: I created VM 112 `hermes-01` on Grey, a Debian 13 clone of template 101 on SERVERS-A VLAN 80 at `192.168.80.22`, with the Linux host baseline and no workload yet. It will run Hermes Agent. [hermes-01 Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/hermes-01%20Provisioning%20-%202026-11-04.md).
 
 - 2026-11-04: I reduced VM 200 `security-01` on Grey from 10 GiB with an 8 GiB balloon floor to a fixed 8 GiB, through one clean power cycle. Wazuh and its forwarder came back and 14 agents reconnected. [security-01 Memory Reduction](../../../Platforms/Wazuh/Documentation/Change%20Records/security-01%20Memory%20Reduction%20-%202026-11-04.md).
 
@@ -44,26 +49,13 @@ Galaxy has 13 QEMU VMs and three templates; VM 113 `e2b-01` was destroyed on 202
 ## Virtual Machines
 | VMID | Name | Node | State | OS | vCPU | Memory | Disk | IPv4 | Gateway | VLAN | HA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 102 | kali-pen | grey-server | stopped | Kali Linux 2026.2 | 6 | 8 GiB | 100G | Not captured | 192.168.40.1 | 40 | disabled |
 | 105 | ubuntu-dev | grey-server | running | Ubuntu 26.04.1 LTS, GNOME 50 | 6 | 12 GiB | 330G | 192.168.50.179/24 | 192.168.50.1 | 50 | disabled |
-| 109 | splunk-siem | grey-server | running | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
-| 114 | docker-admin | grey-server | running | Ubuntu 26.04.1 LTS, no desktop | 4 | 6 GiB | 100G | 192.168.50.180/24 | 192.168.50.1 | 50 | disabled |
-| 112 | hermes-01 | red-server | stopped | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 60G | 192.168.80.22/24 | 192.168.80.1 | 80 | disabled |
-| 116 | app-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
+| 109 | splunk-siem | red-server | stopped | Rocky Linux 10.2 (Red Quartz) | 6 | 8 GiB | 100G | 192.168.72.3/24 | 192.168.72.1 | 72 | disabled |
+| 116 | app-01 | purple-server | stopped | Debian GNU/Linux 13 (trixie) | 4 | 8 GiB maximum / 4 GiB minimum | 64G | 192.168.80.10/24 | 192.168.80.1 | 80 | disabled |
 | 121 | edge-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB maximum / 2 GiB minimum | 30G | 192.168.30.10/24 | 192.168.30.1 | 30 | disabled |
 | 200 | security-01 | green-server | running | Ubuntu 24.04.4 LTS | 4 | 8 GiB | 64G | 192.168.72.2/24 | 192.168.72.1 | 72 | disabled |
 | 301 | HQ-DC01 | green-server | running | Windows Server 2025 Standard | 4 | 4 GiB | 48G | 192.168.65.10/24 | 192.168.65.1 | 65 | disabled |
-| 302 | HQ-DC02 | grey-server | stopped | Windows Server 2025 Standard | 4 | 4 GiB | 48G | 192.168.65.11/24 | 192.168.65.1 | 65 | disabled |
-| 303 | HQ-MGT01 | grey-server | stopped | Windows Server 2025 Standard | 2 | 6 GiB | 64G | 192.168.65.12/24 | 192.168.65.1 | 65 | disabled |
-| 310 | HQ-WS001 | grey-server | stopped | Windows 11 Pro 25H2 | 4 | 8 GiB | 64G | 192.168.65.20/24 | 192.168.65.1 | 65 | disabled |
 | 401 | alpha-prod-01 | purple-server | running | Debian GNU/Linux 13 (trixie) | 6 | 8 GiB maximum / 8 GiB minimum | 60G | 192.168.80.118/24 | 192.168.80.1 | 80 | disabled |
-
-## Templates
-| VMID | Name | Node | OS | vCPU | Memory | Disk | IPv4 | Gateway | VLAN | HA |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 101 | debian13-template | grey-server | Debian 13 | 4 | 4 GiB | 60G | none | none | 40 | disabled |
-| 300 | ws2025-template | grey-server | Windows Server 2025 Standard | 4 | 4 GiB | 80G | none | none | 65 | disabled |
-| 9000 | ubuntu-cloud-template | grey-server | Ubuntu 24.04.4 LTS | 2 | 2 GiB | 20G | none | none | 80 | disabled |
 
 ## VM Details
 
@@ -120,7 +112,7 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 #### Identity
 | Setting | Value |
 | --- | --- |
-| Node | grey-server |
+| Node | red-server (moved from grey-server on 2026-12-15; stopped, `onboot` unset) |
 | High availability | disabled |
 | Template | no |
 | OS family | Linux |
@@ -145,8 +137,8 @@ I applied the Linux Host Baseline Standard on 2026-08-13, following the single-a
 #### Storage
 | Device | Bus | Storage | Volume | Size | Media | Options |
 | --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | vm-109-disk-2 | 100G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | vm-109-disk-0 | 528K | disk | default |
+| scsi0 | scsi | local-lvm | vm-109-disk-1 | 100G | disk | discard, I/O thread, SSD emulation |
+| efidisk0 | efidisk | local-lvm | vm-109-disk-0 | 4M | disk | default |
 
 #### Network
 | NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
@@ -327,153 +319,6 @@ Cloned from VM 300 on 2026-09-09 and promoted the same day. This guest holds the
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | net0 | virtio | vmbr0 | 65 | 192.168.65.10/24 | 192.168.65.1 | disabled | `<REDACTED_HQ_DC01_MAC>` |
 
-### VM 302 - HQ-DC02
-
-Cloned from VM 300 on 2026-09-09 and promoted into the existing domain. It holds no operations master role and synchronises time from `HQ-DC01`.
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| Guest hostname | HQ-DC02 |
-| Role | Second domain controller; global catalog, AD-integrated DNS |
-| High availability | disabled |
-| Template | no |
-| OS family | Windows |
-| Guest OS | Windows Server 2025 Standard, build 26100 |
-| IPv4 | 192.168.65.11/24 |
-| Gateway | 192.168.65.1 |
-| Login account | `Administrator` |
-| Snapshot | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 4 |
-| CPU type | host |
-| Memory | 4 GiB |
-| Ballooning | disabled |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | enabled, version 2.0 |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | vm-302-disk-1 | 48G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | vm-302-disk-0 | 4M | disk | efitype 4m, pre-enrolled keys |
-| tpmstate0 | tpmstate | ssd-lvm1 | vm-302-disk-2 | 4M | disk | version 2.0 |
-| ide0 | ide | local | virtio-win-0.1.285.iso | 771138K | cdrom | virtio driver media |
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 65 | 192.168.65.11/24 | 192.168.65.1 | disabled | `<REDACTED_HQ_DC02_MAC>` |
-
-### VM 303 - HQ-MGT01
-
-Cloned from VM 300 on 2026-09-09 and joined to the domain, where it sits in `OU=Management,OU=Servers`. Its local `Administrator` password is managed by Windows LAPS, so the directory holds the authoritative value. Extending `C:` on this guest required removing the trailing recovery partition first; the recovery partition GPT type is `de94bba4-06d1-4d40-a16a-bfd50179d6ac`.
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| Guest hostname | HQ-MGT01 |
-| Role | Member server for management tooling and Entra Cloud Sync |
-| High availability | disabled |
-| Template | no |
-| OS family | Windows |
-| Guest OS | Windows Server 2025 Standard, build 26100 |
-| IPv4 | 192.168.65.12/24 |
-| Gateway | 192.168.65.1 |
-| Login account | `Administrator` |
-| Snapshot | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 2 |
-| CPU type | host |
-| Memory | 6 GiB |
-| Ballooning | disabled |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | enabled, version 2.0 |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | vm-303-disk-1 | 64G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | vm-303-disk-0 | 4M | disk | efitype 4m, pre-enrolled keys |
-| tpmstate0 | tpmstate | ssd-lvm1 | vm-303-disk-2 | 4M | disk | version 2.0 |
-| ide0 | ide | local | virtio-win-0.1.285.iso | 771138K | cdrom | virtio driver media |
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 65 | 192.168.65.12/24 | 192.168.65.1 | disabled | `<REDACTED_HQ_MGT01_MAC>` |
-
-### VM 310 - HQ-WS001
-
-Installed on 2026-09-10 from `Win11_25H2_English_x64.iso` with an unattended answer file, then joined to `ad.alphasecunited.com` with an offline domain join so no domain administrator password was needed anywhere. It sits in `OU=Standard,OU=Workstations`.
-
-Its local `Administrator` password is managed by Windows LAPS, so the directory holds the authoritative value and any password manager entry for this machine is stale. `ALPHASEC\ADM-T2-WorkstationAdmins` is in its local `Administrators` group, placed there by the `C-WKS-LocalAdmins` policy.
-
-I built it with 4 GiB because `grey-server` was carrying 51 GiB of its 62 GiB at the time. On 2026-09-24 the configuration read `memory: 8192`, `balloon: 0`, `onboot: 0`, and the VM was stopped. [HQ-WS001 Memory at 8 GiB](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-WS001%20Memory%20at%208%20GiB%20-%202026-09-24.md).
-
-OpenSSH Server has been enabled on this machine since 2026-09-19, and `Allow Secure to HQ-WS001 SSH` admits VLAN 50 to it. It has no ssh-mcp profile. [SSH enablement record](../../../Platforms/Active%20Directory/Documentation/Change%20Records/HQ-WS001%20SSH%20Enablement%20-%202026-09-19.md).
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| Guest hostname | HQ-WS001 |
-| Role | Windows 11 test workstation for tiered policy and LAPS validation |
-| State | stopped, `onboot: 0`, on 2026-09-24 |
-| High availability | disabled |
-| Template | no |
-| OS family | Windows |
-| Guest OS | Windows 11 Pro, 25H2, build 26200 |
-| Windows activation | Licensed, retail channel, activated 2026-09-10 |
-| IPv4 | 192.168.65.20/24 |
-| Gateway | 192.168.65.1 |
-| Login account | `Administrator`, LAPS-managed |
-| Snapshot | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 4 |
-| CPU type | host |
-| Memory | 8 GiB |
-| Ballooning | disabled (`balloon: 0`) |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | enabled, version 2.0 |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | vm-310-disk-1 | 64G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | vm-310-disk-0 | 4M | disk | efitype 4m, pre-enrolled keys |
-| tpmstate0 | tpmstate | ssd-lvm1 | vm-310-disk-2 | 4M | disk | version 2.0 |
-
-No optical drive is attached. The installation and answer-file media were detached and deleted after the build.
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 65 | 192.168.65.20/24 | 192.168.65.1 | disabled | `<REDACTED_HQ_WS001_MAC>` |
-
 ### VM 401 - alpha-prod-01
 
 I moved both disks to Purple on 2026-09-12. The [migration record](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/alpha-prod-01%20Purple%20Migration%20-%202026-09-12.md) holds startup and service verification.
@@ -518,138 +363,6 @@ On 2026-10-11 I increased both memory settings to 8192 MiB through a clean shutd
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | net0 | virtio | vmbr0 | 80 | 192.168.80.118/24 | 192.168.80.1 | enabled | `<REDACTED_TEAMSPEAK_HOST_MAC>` |
 
-### VM 112 - hermes-01
-
-I built this guest on 2026-11-04 to run [Hermes Agent](../../../Platforms/Hermes%20Agent/README.md), installed the same evening as `dkadi` and reachable in Discord as Horus AS. It is a full clone of template 101 with a new machine ID and host keys, Debian 13 on kernel 6.12.115, and the Linux host baseline. There is no desktop environment, no Docker, no monitoring exporter and no Wazuh agent. ssh-mcp reaches it as profile `hermes_01`. [hermes-01 Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/hermes-01%20Provisioning%20-%202026-11-04.md).
-
-q35, OVMF with a 4 MiB EFI disk, `cpu: host`, 2 cores, 4096 MiB with ballooning off, `virtio-scsi-single`. Disks: `local-lvm:vm-112-disk-0` (EFI, 528K) and `vm-112-disk-1` (60 GiB, `discard`, `iothread`, `ssd`). `virtio` on `vmbr0`, VLAN 80, `firewall=1`. Static `192.168.80.22/24` in `/etc/network/interfaces`, gateway and resolver `192.168.80.1`. QEMU agent on, `onboot=1`, no installation media attached.
-
-On 2026-11-11 I moved it from Grey's `ssd-lvm1` to Red's `local-lvm` while it was stopped, and left it stopped. [Guest Moves to Green and Red](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md).
-
-### VM 114 - docker-admin
-
-I built this guest on 2026-11-19 as a headless Docker host on Secure, beside my admin devices. It is Ubuntu 26.04.1 LTS from `resolute-server-cloudimg-amd64.img` build 20261108, booted once with a NoCloud seed ISO that I deleted afterwards. It carries the Linux host baseline with `dkadi` on `NOPASSWD` sudo through `/etc/sudoers.d/90-dkadi`, Docker Engine 29.10.0 with Compose 5.8.0, node_exporter 1.9.0, cAdvisor 0.61.1 and Wazuh agent `023`. There is no desktop environment, no RustDesk and no Dockhand agent. ssh-mcp reaches it as profile `docker_admin`. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
-
-q35, OVMF with a 4 MiB EFI disk, `cpu: host`, 4 cores, 6144 MiB with ballooning off, `virtio-scsi-single`, `serial0: socket`, `vga: std`. Disks: `local-lvm:vm-114-disk-0` (EFI, 4M) and `vm-114-disk-1` (100 GiB, `discard`, `iothread`, `ssd`). `virtio` on `vmbr0`, VLAN 50, `firewall=1`, MAC `<REDACTED_DOCKER_ADMIN_MAC>`. Static `192.168.50.180/24` on `ens18` from cloud-init's netplan, gateway and resolver `192.168.50.1`, with a UniFi fixed-IP reservation. QEMU agent on, `onboot=1`, boot order `scsi0`, no installation media attached.
-
-## Template Details
-
-### Template 101 - debian13-template
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| High availability | disabled |
-| Template | yes |
-| OS family | Linux |
-| Guest OS | Debian 13 |
-| IPv4 | none |
-| Gateway | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 4 |
-| CPU type | host |
-| Memory | 4 GiB |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | disabled |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | base-101-disk-1 | 60G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | base-101-disk-0 | 4M | disk | default |
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 40 | none | none | enabled | `<REDACTED_DEBIAN_TEMPLATE_MAC>` |
-
-### Template 300 - ws2025-template
-
-Built on 2026-09-08 as the source for the three Windows Server 2025 guests. It carries the QEMU guest agent, OpenSSH Server, and the virtio driver media, and sysprep has been run. Sysprep does not regenerate SSH host keys, so every clone taken from this template presents the template's fingerprint until the keys under `C:\ProgramData\ssh` are deleted and `sshd` is restarted.
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| High availability | disabled |
-| Template | yes |
-| OS family | Windows |
-| Guest OS | Windows Server 2025 Standard, build 26100 |
-| IPv4 | none |
-| Gateway | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 4 |
-| CPU type | host |
-| Memory | 4 GiB |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | enabled, version 2.0 |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | base-300-disk-1 | 80G | disk | discard, I/O thread, SSD emulation |
-| efidisk0 | efidisk | ssd-lvm1 | base-300-disk-0 | 4M | disk | efitype 4m, pre-enrolled keys |
-| tpmstate0 | tpmstate | ssd-lvm1 | base-300-disk-2 | 4M | disk | version 2.0 |
-| ide0 | ide | local | virtio-win-0.1.285.iso | 771138K | cdrom | virtio driver media |
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 65 | none | none | disabled | `<REDACTED_WS2025_TEMPLATE_MAC>` |
-
-### Template 9000 - ubuntu-cloud-template
-
-#### Identity
-| Setting | Value |
-| --- | --- |
-| Node | grey-server |
-| High availability | disabled |
-| Template | yes |
-| OS family | Linux |
-| Guest OS | Ubuntu 24.04.4 LTS |
-| IPv4 | none |
-| Gateway | none |
-
-#### Hardware
-| Setting | Value |
-| --- | --- |
-| vCPU | 2 |
-| CPU type | host |
-| Memory | 2 GiB |
-| BIOS | ovmf |
-| Machine | q35 |
-| SCSI controller | virtio-scsi-single |
-| Display | default |
-| QEMU agent | enabled |
-| TPM | disabled |
-
-#### Storage
-| Device | Bus | Storage | Volume | Size | Media | Options |
-| --- | --- | --- | --- | --- | --- | --- |
-| scsi0 | scsi | ssd-lvm1 | base-9000-disk-0 | 20G | disk | I/O thread, SSD emulation |
-| ide2 | ide | ssd-lvm1 | vm-9000-cloudinit | - | cdrom | default |
-| efidisk0 | efidisk | ssd-lvm1 | base-9000-disk-1 | 4M | disk | default |
-
-#### Network
-| NIC | Model | Bridge | VLAN | IPv4 | Gateway | Firewall | MAC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| net0 | virtio | vmbr0 | 80 | none | none | disabled | `<REDACTED_UBUNTU_TEMPLATE_MAC>` |
-
 ## Retired VMs
 
 | VMID | Name | Removed | Record |
@@ -659,3 +372,12 @@ Built on 2026-09-08 as the source for the three Windows Server 2025 guests. It c
 | 106 | kali-pen (first build) | Destroyed 10:42 AM Eastern 2026-08-26 and rebuilt as VM 102 | Detail block above |
 | 122 | kasm-01 | Destroyed 2026-08-19 with all volumes | [Kasm Workspaces Decommission](../../../Archive/Platforms/Kasm%20Workspaces/Documentation/Change%20Records/Kasm%20Workspaces%20Decommission%20-%202026-08-19.md) |
 | 117 | supabase-01 | Confirmed deleted 2026-08-20 | [Supabase 01 Retirement](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Supabase%2001%20Retirement%20-%202026-08-20.md) |
+| 102 | kali-pen | Destroyed 2026-12-14 | [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md) |
+| 114 | docker-admin | Destroyed 2026-12-14 | [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md), [archived guest](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-14.md) |
+| 310 | HQ-WS001 | Destroyed 2026-12-14 | [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md), [archived guest](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-14.md) |
+| 112 | hermes-01 | Destroyed 2026-12-14 | [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md), [archived guest](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-14.md) |
+| 101 | debian13-template | Template destroyed 2026-12-15 | [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#templates-deleted), [archived template](../../../Archive/Operations/Inventory/Galaxy/Retired%20Templates%20-%202026-12-15.md) |
+| 300 | ws2025-template | Template destroyed 2026-12-15 | [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#templates-deleted), [archived template](../../../Archive/Operations/Inventory/Galaxy/Retired%20Templates%20-%202026-12-15.md) |
+| 9000 | ubuntu-cloud-template | Template destroyed 2026-12-15 | [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#templates-deleted), [archived template](../../../Archive/Operations/Inventory/Galaxy/Retired%20Templates%20-%202026-12-15.md) |
+| 302 | HQ-DC02 | Destroyed 2026-12-15; backup on `jedi-backups` | [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md), [archived guest](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-15.md) |
+| 303 | HQ-MGT01 | Destroyed 2026-12-15; backup on `jedi-backups` | [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md), [archived guest](../../../Archive/Operations/Inventory/Galaxy/Retired%20Guests%20-%202026-12-15.md) |

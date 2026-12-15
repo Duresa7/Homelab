@@ -1,12 +1,14 @@
 # Galaxy LXCs
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-15
 
-Galaxy has eight LXCs since 2026-11-26, all running, on blue-server, grey-server and red-server. I read them back from `pvesh get /cluster/resources` and each container's configuration on 2026-09-24. Together they hold 17 vCPUs, 21 GiB of memory and 9.5 GiB of swap, the two Tailscale routers included. CT 110 dropped from 16 to 8 GiB on 2026-11-04. No container is an HA resource: `ha-manager config` and `ha-manager rules config` return nothing.
+Galaxy has eight LXCs since 2026-11-26, all running, on blue-server, grey-server and red-server. I read them back from `pvesh get /cluster/resources` and each container's configuration on 2026-09-24. Together they hold 17 vCPUs, 23 GiB of memory and 10.5 GiB of swap, the two Tailscale routers included; `pvesh get /cluster/resources` confirmed the vCPU and memory totals on 2026-12-14. CT 110 dropped from 16 to 8 GiB on 2026-11-04. No container is an HA resource: `ha-manager config` and `ha-manager rules config` return nothing.
 
 ## Recent changes
 
+- 2026-12-15: I backed up CT 110 `docker-main` whole, `rootfs` and `/data` included, to `jedi-backups` in stop mode from 1:42 to 5:40 AM; the archive is 1,559,575,772,667 bytes. The container was down for 14,288 seconds and started again when the job ended, and Immich answered 200 afterwards. [Pre-Migration Backups to Jedi PC](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
+- 2026-12-14: I grew CT 108 `docker-blue`'s root disk from 15G to 30G with `pct resize`, online, and ran `pct fstrim 108`, which trimmed 25.1 GiB; Red's `local-lvm` went from 45.27% to 40.15%. I then moved BookOrbit, Forgejo, CLI Proxy API and Dockhand there from CT 110 `docker-main` and deleted App Portal, leaving `docker-main` with Immich, cAdvisor and a Hawser agent; its root went from 38G to 28G used. Correction: `docker-blue` has 4 GiB of memory and 2 GiB of swap, not the 2 GiB and 1 GiB this page carried. [docker-main Apps Moved to docker-blue](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
 - 2026-11-26: New CT 103 `ts-router-01` on `blue-server` and CT 106 `ts-router-02` on `red-server`, the two Tailscale subnet routers. `ansible-01`, `monitor-01`, `docker-network` and `docker-blue` got `/dev/net/tun` as `dev0` and `docker-main` as `dev7`, each with one restart, and every LXC now runs Tailscale. On `docker-main` I first overwrote the GPU's `dev0` by mistake and restored it six minutes later. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-17: Correction. CT 108 `docker-blue` runs on `red-server`, not `blue-server`: the cluster task log holds a `vzmigrate` of 108 from `blue-server` at 02:07 on 2026-11-16 with status OK, and `pvesh get /cluster/resources` placed it on `red-server` on 2026-11-17. No record covers the move.
 - 2026-11-12: I removed NetBird and its routing-peer client from CT 107 `docker-network`, which now runs Nginx Proxy Manager, Hawser and cAdvisor. [NetBird Retirement](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md).
@@ -24,7 +26,7 @@ Galaxy has eight LXCs since 2026-11-26, all running, on blue-server, grey-server
 | 104 | monitor-01 | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.73.2/24 | 192.168.73.1 | 73 |
 | 106 | ts-router-02 | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 1 GiB | 192.168.85.4/24 | 192.168.85.1 | 85 |
 | 107 | docker-network | blue-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.85.2/24 | 192.168.85.1 | 85 |
-| 108 | docker-blue | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 2 GiB | 192.168.40.39/24 | 192.168.40.1 | 40 |
+| 108 | docker-blue | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 192.168.40.39/24 | 192.168.40.1 | 40 |
 | 110 | docker-main | grey-server | disabled | Debian GNU/Linux 12 (bookworm) | 4 | 8 GiB | 192.168.40.35/24 | 192.168.40.1 | 40 |
 | 842 | media-01 | red-server | disabled | Debian GNU/Linux 13 (trixie) | 2 | 4 GiB | 192.168.40.42 | 192.168.40.1 | 40 |
 
@@ -138,8 +140,8 @@ The rootfs is on node-local `local-lvm`, so there is no shared-storage failover.
 | High availability | disabled; the HA resource was removed between 2026-09-06 and 2026-09-23 |
 | OS | Debian GNU/Linux 13 (trixie) |
 | vCPU | 2 |
-| Memory | 2 GiB |
-| Swap | 1 GiB |
+| Memory | 4 GiB, read 2026-12-14 |
+| Swap | 2 GiB, read 2026-12-14 |
 | Unprivileged | yes |
 | Features | nesting=1 |
 | On boot | yes |
@@ -147,7 +149,7 @@ The rootfs is on node-local `local-lvm`, so there is no shared-storage failover.
 ### Storage
 | Device | Mount | Storage | Volume | Size | Backup |
 | --- | --- | --- | --- | --- | --- |
-| rootfs | / | local-lvm | vm-108-disk-0 | 15G | default |
+| rootfs | / | local-lvm | vm-108-disk-0 | 30G, from 15G on 2026-12-14 | default |
 
 ### Network
 | Interface | Bridge | VLAN | IP | Gateway | Firewall | MAC |
@@ -191,7 +193,7 @@ Until 2026-09-06 the configuration also carried `unused0: hddpool:subvol-110-dis
 ### Administrative Access
 
 - Root-login only, keyed. I keep this host outside the three-account model, so it has no `dkadi` account.
-- The host clock moved from `Etc/UTC` to `America/New_York` on 2026-09-07. Immich and Forgejo mount the host's zone file; Immich already ran on Eastern through its own `TZ` variable, and Forgejo keeps reporting UTC until its next restart. The CLI Proxy API container carries `TZ=Asia/Shanghai` from its upstream image.
+- The host clock moved from `Etc/UTC` to `America/New_York` on 2026-09-07. Immich mounts the host's zone file and already ran on Eastern through its own `TZ` variable. Forgejo and CLI Proxy API, which this note also covered, moved to `docker-blue` on 2026-12-14.
 
 ## LXC 842 - media-01
 

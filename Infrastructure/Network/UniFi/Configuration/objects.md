@@ -1,7 +1,7 @@
 # UniFi Policy Features and Network Lists
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-15
 
 This file holds the reusable policy objects: 11 Network Lists (four IPv4 address groups and seven port groups), no OON policies and 15 client groups. No traffic route remains. It also records the family controls (content filters and blocked clients) and intrusion prevention coverage.
 
@@ -34,9 +34,9 @@ These are the Network Lists in the interface. The API calls them `address-group`
 | Group | Type | Members | Policies |
 |---|---|---|---:|
 | AG-Automation-Hosts | IPv4 | 192.168.40.39 (`docker-blue`), 192.168.40.36 (`ansible-01`) | 5 |
-| AG-Proxmox-Nodes | IPv4 | 192.168.70.10 through 192.168.70.14 | 5 |
+| AG-Proxmox-Nodes | IPv4 | 192.168.70.10 through 192.168.70.14 | 6 (5 on 2026-11-17; `Allow Proxmox Nodes to Jedi PC SMB` added 2026-12-15) |
 | AG-Security-Hosts | IPv4 | 192.168.72.2 (`security-01`), 192.168.72.3 (`splunk-siem`) | 4 |
-| AG-Domain-Controllers | IPv4 | 192.168.65.10, 192.168.65.11 | 2 |
+| AG-Domain-Controllers | IPv4 | 192.168.65.10 since 2026-12-15, when `192.168.65.11` (`HQ-DC02`, destroyed) came out | 2 |
 | PG-Wazuh | Port | 1514, 1515 | 5 |
 | PG-Egress | Port | 80, 443, 123 | 2 |
 | PG-Node-Exporter | Port | 9100, 9101 | 1 |

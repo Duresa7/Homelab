@@ -1,13 +1,15 @@
 # Active Directory TODO
 
 **Created:** 2026-09-11  
-**Last updated:** 2026-09-28
+**Last updated:** 2026-12-15
 
 I keep the detailed list for my Active Directory and hybrid identity platform here. The root TODO.md links here for the steps and completion checks.
 
-## Windows Admin Center on HQ-MGT01 (deployed, browser management checks open)
+## Windows Admin Center on HQ-MGT01 (closed 2026-12-15: server destroyed)
 
-I installed the gateway on 2026-09-11 and verified it on 2026-09-12. TCP 443 is listening, all five shared connections are saved, the Active Directory and DNS extensions are installed, and all five targets answer WinRM. Browser access covers all of VLAN 50 and VLAN 60, plus my MacBook Air M3 and Pixel on VLAN 10. I confirmed the sign-in page from a personal device and successful browser sign-in on 2026-09-12. The [deployment record](../../Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md) holds the firewall, DNS, authentication, and cleanup results.
+**Closed 2026-12-15.** I destroyed `HQ-MGT01` and archived [Windows Admin Center](../../../Archive/Platforms/Windows%20Admin%20Center/README.md), so the items below will not be done ([retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md)).
+
+I installed the gateway on 2026-09-11 and verified it on 2026-09-12. TCP 443 is listening, all five shared connections are saved, the Active Directory and DNS extensions are installed, and all five targets answer WinRM. Browser access covers all of VLAN 50 and VLAN 60, plus my MacBook Air M3 and Pixel on VLAN 10. I confirmed the sign-in page from a personal device and successful browser sign-in on 2026-09-12. The [deployment record](../../../Archive/Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md) holds the firewall, DNS, authentication, and cleanup results.
 
 I expanded DK-user to domain and server administration and verified gateway-session-only WAC connections and elevated Kerberos HTTPS sessions on all five targets on 2026-09-12. The [access change record](Change%20Records/Owner%20Domain%20Administration%20-%202026-09-12.md) contains the replicated memberships, gateway delegation, and final verification.
 
@@ -50,7 +52,7 @@ On 2026-09-12 I required IK-user and AH-user to change their passwords at next d
 
 ## Credential validation failure auditing on both controllers
 
-1. I will set the `Credential Validation` audit subcategory to `Success and Failure` on HQ-DC01 and HQ-DC02. Both currently audit Success only, so lockouts leave no 4776 failure trail.
+1. I will set the `Credential Validation` audit subcategory to `Success and Failure` on HQ-DC01 (HQ-DC02 was destroyed on 2026-12-15). Both currently audit Success only, so lockouts leave no 4776 failure trail.
 2. I will run `auditpol /get /subcategory:"Credential Validation"` on each controller and record the results. This work is done when both read back `Success and Failure` and the change record includes both checks.
 
 ## Zoom and Logi Options+ on ObiPC (installed 2026-09-28)
@@ -60,7 +62,7 @@ The [change record](Change%20Records/IK-user%20Re-enabled%20with%20Zoom%20and%20
 1. I will confirm Zoom works in his session beyond launch, which I observed: audio, camera, screen sharing and a join link from Chrome, with no AppLocker 8004 for anything under `C:\Program Files\Zoom`. Done when a call has run and the AppLocker log is clean for Zoom.
 2. I will check that Action1 lists Zoom Workplace and Logi Options+ on ObiPC and will patch them, since I installed both over SSH. Done when the console shows each installed version and its patch state.
 3. I will confirm Logi Options+ detects his receiver's devices and the MX Brio, and that its next self-update completes with no AppLocker 8004 for `C:\ProgramData\LogiOptionsPlus` or `C:\ProgramData\Logishrd`. Done when the app shows the devices and a newer version installs.
-4. I will decide whether Steam stays in the App Portal catalog. I removed Steam from ObiPC on 2026-09-28 along with the games, Ubisoft and a GTA V Enhanced remnant ([review](../../../Security/Assessments/ObiPC%20Installed%20Games%20Review%20-%202026-09-28.md)), which also removed the user-writable `C:\Program Files (x86)\Steam` folder inside the `Everyone: Program Files` allow. The catalog installs without my approval, so a reinstall brings the gap back. If Steam stays, I will add an exception for that folder on the `Everyone` rule plus publisher allows for Valve and the game publishers. Done when Steam is out of the catalog, or when a copied unsigned probe in its folder tests `DeniedByDefault` for the restricted group.
+4. I will decide whether Steam stays in the App Portal catalog. I removed Steam from ObiPC on 2026-09-28 along with the games, Ubisoft and a GTA V Enhanced remnant ([review](../../../Security/Assessments/ObiPC%20Installed%20Games%20Review%20-%202026-09-28.md)), which also removed the user-writable `C:\Program Files (x86)\Steam` folder inside the `Everyone: Program Files` allow. The catalog installs without my approval, so a reinstall brings the gap back. If Steam stays, I will add an exception for that folder on the `Everyone` rule plus publisher allows for Valve and the game publishers. Done when Steam is out of the catalog, or when a copied unsigned probe in its folder tests `DeniedByDefault` for the restricted group. Settled on 2026-12-14: I deleted App Portal, so there is no catalog left to reinstall Steam from ([Retirement](../../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Retirement%20-%202026-12-14.md)).
 
 ## ObiPC lockdown follow-ups (applied 2026-09-18, user side unobserved)
 

@@ -1,7 +1,7 @@
 # Titus MacBook Air
 
 **Created:** 2026-12-09  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-15
 
 Titus MacBook Air is a new Mac of mine on Secure, VLAN 50, and one of my five admin devices, with the same access as Jedi PC and `ubuntu-dev`. On 2026-12-09 I set up SSH into it with the same four admin keys as every Linux host, turned off password login, gave `dkadi` passwordless sudo, and installed its own key everywhere the other admin keys go.
 
@@ -44,11 +44,10 @@ Its public key is the `Titus` SSH key item in my password manager. It had no com
 | `ubuntu-dev` | `/home/ai-agent/.ssh/authorized_keys` | 5 lines, mode `600` |
 | HQ-DC01, Jedi PC, Andor | `C:\ProgramData\ssh\administrators_authorized_keys` | Appended in place; the ACL still lists only Administrators and SYSTEM |
 
-HQ-DC02 and HQ-MGT01 were off, so they do not have the key yet.
+HQ-DC02 and HQ-MGT01 were off, so they never got the key; both were destroyed on 2026-12-15.
 
 I have not tested a login from Titus itself: its private key is in my password manager, which only the Mac can use. The first login from Titus to each host also asks to accept that host's key.
 
 ## Still to do
 
-- Add `titus-macbook-air` to HQ-DC02 and HQ-MGT01 when they are next on.
 - `ssh-key-automation` on `ansible-01` does not know about this key, as it does not know about `andor`.

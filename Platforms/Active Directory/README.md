@@ -1,9 +1,9 @@
 # Active Directory
 
 **Created:** 2026-09-09  
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-15
 
-I run the `ad.alphasecunited.com` forest on two Windows Server 2025 Standard domain controllers in IDENTITY-A, VLAN 65, on Galaxy: `HQ-DC01` on `green-server` since the [2026-11-11 move](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md), `HQ-DC02` and the other identity guests on `grey-server`. I built it on 2026-09-09. It shares no state with the Windows Server work I retired to the archive on 2026-09-06.
+I run the `ad.alphasecunited.com` forest in IDENTITY-A, VLAN 65, on Galaxy. **Since 2026-12-15 it has one domain controller, `HQ-DC01`.** That day I destroyed `HQ-DC02` and the member server `HQ-MGT01` without demoting or removing them from the directory, after backing both up to `jedi-backups` ([retirement](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md)). Their objects, and `HQ-DC02`'s DNS records, are still in the domain. Before that the forest ran on two Windows Server 2025 Standard domain controllers: `HQ-DC01` on `green-server` since the [2026-11-11 move](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md), `HQ-DC02` and the other identity guests on `grey-server`. I built it on 2026-09-09. It shares no state with the Windows Server work I retired to the archive on 2026-09-06.
 
 ## Current State
 
@@ -12,13 +12,13 @@ I run the `ad.alphasecunited.com` forest on two Windows Server 2025 Standard dom
 | Deployment status | Operational. Replication, DNS, policy, LAPS, and external time verified 2026-09-09 |
 | Forest and domain | `ad.alphasecunited.com`, NetBIOS `ALPHASEC` |
 | Functional level | `Windows2016Forest` and `Windows2016Domain` |
-| Domain controllers | `HQ-DC01` at `192.168.65.10` (VM 301) and `HQ-DC02` at `192.168.65.11` (VM 302), both running on 2026-11-05 |
+| Domain controllers | `HQ-DC01` at `192.168.65.10` (VM 301, `green-server`). `HQ-DC02` at `192.168.65.11` (VM 302) was destroyed on 2026-12-15 without demotion |
 | Operations masters | All five roles on `HQ-DC01`: schema, domain naming, PDC, RID, infrastructure |
 | Global catalog | Both controllers |
 | Site | `HQ`, with `192.168.65.0/24`, `192.168.50.0/24`, and `192.168.60.0/24` mapped to it |
-| Member server | `HQ-MGT01` at `192.168.65.12` (VM 303) in `OU=Management,OU=Servers` |
-| Windows Admin Center | [Gateway on HQ-MGT01](../Windows%20Admin%20Center/README.md), file version `2.7.21.5`, HTTPS 443, five shared connections, service running on 2026-09-25 |
-| Azure Arc | [HQ-MGT01 only](../Azure%20Arc/README.md), agent `1.67.03504.3207`, `Connected` with a heartbeat at 1:32 AM on 2026-09-25 |
+| Member server | None since 2026-12-15. `HQ-MGT01` at `192.168.65.12` (VM 303, `OU=Management,OU=Servers`) was destroyed that day |
+| Windows Admin Center | Retired 2026-12-15 with `HQ-MGT01` ([archived record](../../Archive/Platforms/Windows%20Admin%20Center/README.md)) |
+| Azure Arc | Retired 2026-12-15 with `HQ-MGT01` ([archived record](../../Archive/Platforms/Azure%20Arc/README.md)); the Arc resource is still in Azure |
 | HQ-WS001 | `192.168.65.20`, VM 310 on grey (8 GiB, 4 vCPU), Windows 11 Pro 25H2, Microsoft Entra hybrid joined 2026-09-10, in `OU=Standard,OU=Workstations`. **Stopped** on 2026-09-24 |
 | ObiPC | Physical, Secure Client VLAN 60 by DHCP (`192.168.60.102`), Windows 11 Pro 25H2, joined and hybrid joined 2026-09-11, reinstalled and rejoined to the same objects 2026-09-18, in `OU=Standard,OU=Workstations`. Unreachable on 2026-09-24, when UniFi last saw its wired interface at 4:08:53 PM; reachable over SSH again at 8:11:42 AM EDT on 2026-09-27 |
 | `IK-user` | **Disabled** again 2026-09-28 at 5:16:06 PM, `Enabled=false` on both controllers. It had been disabled since 2026-09-23 and was enabled from 4:19 PM that day. Group memberships, `userWorkstations=OBIPC` and `logonHours` of 7 AM to 11 PM are unchanged |
@@ -30,9 +30,9 @@ I run the `ad.alphasecunited.com` forest on two Windows Server 2025 Standard dom
 | Default password policy | 8 characters (lowered from 14 on 2026-09-10, accepted as the standing minimum), complexity on, history 24, no expiry, lockout 10 attempts for 15 minutes |
 | Fine-grained policy | `PSO-Admins`, precedence 10, 14 characters (lowered from 20 on 2026-09-10 for a testing window; restore to 20), 365-day maximum age, lockout 5 attempts for 30 minutes |
 | Time source | `HQ-DC01` synchronises from `time.cloudflare.com` at stratum 4; the other two follow the domain hierarchy |
-| Remote access | `hq_dc01`, `hq_dc02`, `hq_mgt01` and `obipc` are ssh-mcp profiles over OpenSSH on port 22, key only. Since 2026-11-17 `C-SRV-SSH-Scope` admits `sshd` only from `192.168.50.0/24`, `10.6.0.0/24`, `192.168.40.39` and `192.168.40.36` (`192.168.40.179` came out when `ubuntu-dev` moved into `192.168.50.0/24` the same day); HQ-DC01's local allow-any rule is disabled, and HQ-DC02's and HQ-MGT01's are still on because both were off. `HQ-WS001` runs `sshd` since 2026-09-19, reachable from Secure VLAN 50 only and with no ssh-mcp profile; automation reaches it through the QEMU guest agent. RDP on all five machines since 2026-09-12, Network Level Authentication required, host firewall scoped to Trusted VLAN 10, Secure VLAN 50, `192.168.40.179`, `192.168.40.39`, and the `10.6.0.0/24` Management Access VPN |
-| Endpoint management | [Action1](../Action1/README.md) agents on `ObiPC`, `HQ-WS001` and `HQ-MGT01`. Neither workstation is Intune managed (`MDM: None`, 2026-09-11) |
-| Entra Cloud Sync agent | Version 1.1.2334.0 on `HQ-MGT01`, registered 2026-09-10, running as gMSA `pGMSA_e6620264$` |
+| Remote access | `hq_dc01` and `obipc` are ssh-mcp profiles (`hq_dc02` and `hq_mgt01` went with their servers on 2026-12-15) over OpenSSH on port 22, key only. Since 2026-11-17 `C-SRV-SSH-Scope` admits `sshd` only from `192.168.50.0/24`, `10.6.0.0/24`, `192.168.40.39` and `192.168.40.36` (`192.168.40.179` came out when `ubuntu-dev` moved into `192.168.50.0/24` the same day); HQ-DC01's local allow-any rule is disabled, and HQ-DC02's and HQ-MGT01's are still on because both were off. `HQ-WS001` runs `sshd` since 2026-09-19, reachable from Secure VLAN 50 only and with no ssh-mcp profile; automation reaches it through the QEMU guest agent. RDP on all five machines since 2026-09-12, Network Level Authentication required, host firewall scoped to Trusted VLAN 10, Secure VLAN 50, `192.168.40.179`, `192.168.40.39`, and the `10.6.0.0/24` Management Access VPN |
+| Endpoint management | [Action1](../Action1/README.md) agents on `ObiPC`; `HQ-WS001` and `HQ-MGT01` were destroyed on 2026-12-14 and 2026-12-15. Neither workstation is Intune managed (`MDM: None`, 2026-09-11) |
+| Entra Cloud Sync agent | Version 1.1.2334.0 ran on `HQ-MGT01` from 2026-09-10 as gMSA `pGMSA_e6620264$`. With `HQ-MGT01` destroyed on 2026-12-15, no agent syncs the directory to Microsoft 365; the agent's registration is still in Entra |
 | Entra Cloud Sync configuration | AD to Microsoft Entra ID, password hash sync on, device sync on, scoped to `APP-EntraCloudSync-Users` and `APP-EntraCloudSync-Devices`. `IK-user`, `AH-user`, `testuser`, `DK-user` and both workstations are in the tenant; `DK-user@alphasecunited.com` soft-matched onto its directory account on 2026-09-10 with its object id unchanged, and its roles moved to the cloud-only `DK-admin` |
 
 ## Tiered Administration
@@ -134,7 +134,7 @@ The steps and completion checks are in the [Active Directory TODO](Documentation
 
 ## Related
 
-- [Windows Admin Center deployment - 2026-09-12](../Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md)
+- [Windows Admin Center deployment - 2026-09-12](../../Archive/Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md)
 - [Microsoft Intune](../Microsoft%20Intune/README.md), device management in the same tenant
 - [Active Directory guide](../../Guides/Active-Directory.md)
 - [Identity NTP and Client DNS - 2026-09-09](../../Infrastructure/Network/UniFi/Documentation/Change%20Records/Identity%20NTP%20and%20Client%20DNS%20-%202026-09-09.md)

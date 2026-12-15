@@ -1,7 +1,7 @@
 # Platforms
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-15
 
 This directory holds my deployed applications and services, one folder per platform. Versions are the live readback of 2026-09-24 and 2026-09-25 unless the row says otherwise. Retired platforms are in the [Archive](../Archive/README.md).
 
@@ -9,39 +9,31 @@ This directory holds my deployed applications and services, one folder per platf
 
 | Platform | Host | What it does |
 |---|---|---|
-| [Action1](Action1/README.md) | Cloud, agents on the domain PCs | Endpoint management for `ObiPC`: software deployment, patching and remote access; Deployer on `HQ-MGT01` |
-| [Active Directory](Active%20Directory/README.md) | HQ-DC01, HQ-DC02 | The `ad.alphasecunited.com` forest on two Windows Server 2025 domain controllers in IDENTITY-A, VLAN 65 |
+| [Action1](Action1/README.md) | Cloud, agents on the domain PCs | Endpoint management for `ObiPC`: software deployment, patching and remote access; the Deployer on `HQ-MGT01` went with that server on 2026-12-15 |
+| [Active Directory](Active%20Directory/README.md) | HQ-DC01 | The `ad.alphasecunited.com` forest on one Windows Server 2025 domain controller in IDENTITY-A, VLAN 65, since `HQ-DC02` was destroyed on 2026-12-15 |
 | [Ansible](Ansible/README.md) | ansible-01 | ansible-core 2.21.2 and Semaphore 2.19.12: SSH key identities, OS and Compose updates, exporters, host access baseline |
-| [App Portal](App%20Portal/README.md) | docker-main | My self-service software catalog for Windows PCs, server 0.6.0 |
-| [Azure Arc](Azure%20Arc/README.md) | HQ-MGT01 | Arc agent 1.67.03504.3207, Connected; represents `HQ-MGT01` in Azure |
 | [BookLore](BookLore/README.md) | Retired 2026-09-28 | Replaced by BookOrbit; original settings data retained |
-| [BookOrbit](BookOrbit/README.md) | docker-main | v3.1.0 with PostgreSQL 18.6; 42 books imported, TCP 6060 at the existing BookLore HTTPS address (2026-09-28) |
+| [BookOrbit](BookOrbit/README.md) | docker-blue | v3.1.0 with PostgreSQL 18.6; 42 books imported, TCP 6060 at the existing BookLore HTTPS address (2026-09-28) |
 | [Caddy](Caddy/README.md) | edge-01 | Caddy 2.6.2, the public origin behind the Cloudflare Tunnel (cloudflared 2026.10.0), forwarding to Coolify |
-| [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-main | v8.0.16 at `https://aiproxy.alphasecunited.com` |
+| [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-blue | v8.1.23-homelab.2 at `https://aiproxy.alphasecunited.com` |
 | [Coolify](Coolify/README.md) | app-01, temporarily stopped 2026-10-09 | Coolify 4.4.3 with Traefik 3.7.12; installed services retained |
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
-| [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages the Docker hosts through six Hawser agents |
-| [Hermes Agent](Hermes%20Agent/README.md) | hermes-01, stopped and being discontinued | Hermes Agent v0.22.7, a personal assistant I message in Discord as the Horus AS bot |
+| [Dockhand](Dockhand/README.md) | docker-blue | Dockhand 1.0.51; manages `docker-blue` through its local socket and six other hosts through Hawser agents |
 | [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord`, `book-digest` and `unifi` apps, since 2026-12-09 |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |
 | [Immich](Immich/README.md) | docker-main | Immich 3.4.2, photo library with NVENC transcoding on the GTX 1080 Ti |
 | [Media Stack](Media%20Stack/README.md) | media-01 | Jellyfin 12.2.0, Seerr 3.5.0, Sonarr, Radarr, Prowlarr, FlareSolverr and qBittorrent behind Gluetun |
-| [MeshCentral](MeshCentral/README.md) | docker-blue | Remote support pilot, running beside RustDesk |
 | [Microsoft Intune](Microsoft%20Intune/README.md) | Cloud | Device management for the `alphasecunited.com` tenant |
 | [Minecraft](Minecraft/README.md) | alpha-prod-01 | Vanilla Java Edition 26.3 through Dockhand; TCP 25565 on the LAN and `minecraft.alphasecunited.com` through the retained Playit tunnel |
 | [Nginx Proxy Manager](Nginx%20Proxy%20Manager/README.md) | docker-network | NPM 2.15.1, 22 internal HTTPS hosts on one DNS-01 wildcard certificate |
-| [Ollama](Ollama/README.md) | docker-main | Ollama 0.35.1 on the GTX 1080 Ti |
-| [Open WebUI](Open%20WebUI/README.md) | docker-main | Open WebUI 0.11.4, the authenticated frontend for Ollama |
 | [PeaNUT](PeaNUT/README.md) | monitor-01 | PeaNUT 6.0.0, browser view of the NUT servers on red-server and grey-server |
 | [Prometheus](Prometheus/README.md) | monitor-01 | Prometheus 3.15.0 (52 targets in six jobs) and Grafana 13.2.3 (23 alert rules) |
 | [RustDesk](RustDesk/README.md) | docker-blue | Self-hosted remote desktop, `hbbs` and `hbbr` 1.1.16 |
 | [Samba](Samba/README.md) | ubuntu-dev | File server for my own machines |
 | [Splunk](Splunk/README.md) | splunk-siem | Splunk Enterprise 10.4.0 with Enterprise Security 8.5.1 and SC4S |
-| [Sure](Sure/README.md) | docker-main | Sure 0.7.5-hotfix.1 personal finance tracker at `sure.alphasecunited.com`, deployed 2026-10-05 |
 | [Tailscale](Tailscale/README.md) | Hosted tailnet; clients on every node and running Linux server, routers `ts-router-01` and `ts-router-02` | Remote-access overlay since 2026-11-26: Tailscale SSH 1.104.7 by MagicDNS name, subnet routes to UniFi gear and NPM |
 | [TeamSpeak Hosting](Teamspeak%20Hosting/README.md) | alpha-prod-01 | Two TeamSpeak 3 Server 3.13.8 instances published through Playit, with TS3 Manager |
 | [Wazuh](Wazuh/README.md) | security-01 | Wazuh 4.14.8 manager with 15 active remote agents (2026-10-02) |
-| [Windows Admin Center](Windows%20Admin%20Center/README.md) | HQ-MGT01 | Windows Admin Center 2.7.21.5 |
 
 ## Platform layout
 

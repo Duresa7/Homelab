@@ -1,21 +1,26 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-15
 
-This inventory maps the workloads on Galaxy's 19 guests: 13 VMs and six LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
+This inventory maps the workloads on Galaxy's 17 guests since 2026-12-14: nine VMs and eight LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
 I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%20Repairs%20-%202026-10-07.md): docker-main and security-01 serve upstream node_exporter 1.9.0 with their distro units masked; the unused NUT monitors on Red and Grey are masked, and Grey still serves UPS-02 telemetry.
 
 ## Recent changes
 
+- 2026-12-15: I destroyed `HQ-DC02` and `HQ-MGT01` after backing both up; Windows Admin Center, the Azure Arc agent, the Action1 Deployer and the Entra Cloud Sync agent went with `HQ-MGT01`. [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
+- 2026-12-15: I trimmed Splunk on `splunk-siem` (own retention cut, the broken flow feed removed, Enterprise Security disabled), then moved the VM to Red and shut it down. [Splunk record](../../../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md).
+- 2026-12-14: I moved BookOrbit, Forgejo, CLI Proxy API and Dockhand from `docker-main` to `docker-blue`, ahead of Grey's move to bare-metal Ubuntu, and deleted App Portal with its data, NPM host 32, DNS name and LDAPS firewall policy. Dockhand now manages `docker-blue` through its local socket and `docker-main` through a new Hawser agent. `docker-main` runs Immich, cAdvisor and Hawser; `docker-blue` grew from 15G to 30G. [docker-main Apps Moved to docker-blue](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
+- 2026-12-14: I retired Sure, Ollama with Open WebUI, and the stopped Docusaurus documentation site on `docker-main`, and MeshCentral on `docker-blue`, with their data, proxy hosts 36, 28 and 29, DNS names and probes. `docker-main` runs eleven containers and `docker-blue` runs RustDesk, Hawser and cAdvisor. [App Retirements](../../Maintenance/App%20Retirements%20-%202026-12-14.md).
+- 2026-12-14: I destroyed `kali-pen`, `docker-admin`, `HQ-WS001` and `hermes-01`. `docker-admin` left the tailnet with `tailscale logout`, its Wazuh agent `023` is removed, and Prometheus no longer scrapes its node_exporter or cAdvisor. Hermes Agent went with `hermes-01`, so the Horus AS Discord bot has no host. [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md).
 - 2026-12-09: I retired the self-hosted Executor 2 on `docker-blue`: the `executor-v2` container, `/opt/docker/executor-v2`, NPM proxy hosts 37 and 38 and certificate 2 are gone, and NPM holds 22 proxy hosts. Agents on `ubuntu-dev` use the `executor` CLI signed in to Executor Cloud instead. [Retirement and Move to Executor Cloud](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).
 - 2026-12-09: I retired the Wazuh MCP Server on `security-01`, with its `wazuh-mcp-api` and `wazuh-mcp-indexer` accounts. Nothing listens on port 3000; the Wazuh manager, indexer and dashboard are unchanged. [Wazuh MCP Server Retirement](../../../Archive/Platforms/Wazuh/Documentation/Change%20Records/MCP%20Server%20Retirement%20-%202026-12-09.md).
 - 2026-12-06: I retired ssh-mcp and the Docker MCP Gateway with its UniFi Network MCP on `docker-blue`. Agent SSH work runs from `ubuntu-dev` as `dkadi` with passwordless sudo. [ssh-mcp Retirement](../../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Retirement%20-%202026-12-06.md), [UniFi MCP Retirement](../../../Archive/Platforms/Docker%20MCP%20Gateway/Documentation/Change%20Records/UniFi%20MCP%20Retirement%20-%202026-12-06.md).
 - 2026-11-26: Tailscale 1.104.7 with Tailscale SSH now runs on all five nodes and on `docker-main`, `docker-blue`, `media-01`, `ansible-01`, `monitor-01`, `docker-network`, `alpha-prod-01`, `security-01` and `splunk-siem`, plus the two new subnet routers `ts-router-01` and `ts-router-02`. Immich on `docker-main` was down or without its GPU for about six minutes during the change. [Full Rollout and Subnet Routers](../../../Platforms/Tailscale/Documentation/Change%20Records/Full%20Rollout%20and%20Subnet%20Routers%20-%202026-11-26.md).
 - 2026-11-26: Tailscale 1.104.7 runs on `docker-admin` and `grey-server` as `tag:server` and on `ubuntu-dev` as `tag:dev`, each with Tailscale SSH on its 100.x address; OpenSSH is unchanged. [Test Phase Rollout](../../../Platforms/Tailscale/Documentation/Change%20Records/Test%20Phase%20Rollout%20-%202026-11-26.md).
 - 2026-11-23: I updated Immich to v3.4.2, moved its machine learning to the `v2` model revision, and changed OCR from `PP-OCRv5_server` to `PP-OCRv6_medium`. The old OCR model's GPU memory arena filled the 1080 Ti during upload bursts. [v3.4.2 Update and OCR GPU Memory Fix](../../../Platforms/Immich/Documentation/Change%20Records/v3.4.2%20Update%20and%20OCR%20GPU%20Memory%20Fix%20-%202026-11-23.md).
-- 2026-11-19: New VM 114 `docker-admin` on `grey-server` is a headless Docker host on Secure with no workload yet: Docker 29.10.0, node_exporter and cAdvisor scraped by Prometheus, and Wazuh agent `023`. [docker-admin Provisioning](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
+- 2026-11-19: New VM 114 `docker-admin` on `grey-server` is a headless Docker host on Secure with no workload yet: Docker 29.10.0, node_exporter and cAdvisor scraped by Prometheus, and Wazuh agent `023`. [docker-admin Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md).
 - 2026-11-17: I retired E2B and destroyed `e2b-01`. [E2B Retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-13: I replaced CLI Proxy API's stock management panel with my own build, v1.27.4-homelab.1, which loads quota on the dashboard by itself. [Management Panel Redesign](../../../Platforms/CLI%20Proxy%20API/Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md).
 - 2026-11-12: I retired NetBird from `docker-network`: the control plane, its data, the routing-peer client, proxy host 1 and the `netbird` DNS name are gone. [NetBird Retirement](../../../Archive/Platforms/Netbird/Documentation/Change%20Records/Retirement%20-%202026-11-12.md). The same evening I updated Immich to v3.4.1, CLI Proxy API, the BookOrbit and Sure databases, the media-01 *arr services, the alpha-prod-01 game services and Hawser on six hosts. [Container Image Updates](../../Maintenance/Container%20Image%20Updates%20-%202026-11-12.md).
@@ -25,7 +30,7 @@ I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%2
 - 2026-11-11: I deleted VM 103 `win11-dev`, which held the offline GitHub Actions runner `windows-x64-1` for `Duresa7/app-portal`. The runner's registration and the repository's `WINDOWS_RUNNER` variable are still in place. [win11-dev Removal](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md).
 - 2026-11-06: I updated OS packages on all twelve running Linux guests. Docker Engine is 29.9.3 and containerd 2.4.2 on every Docker host; the Wazuh central packages are 4.14.10-1. `security-01`, `splunk-siem` and `ubuntu-dev` need reboots for new kernels. [Fleet update](../../Maintenance/Fleet%20Update%20-%202026-11-06.md).
 
-- 2026-11-04: New VM 112 `hermes-01` runs Hermes Agent v0.22.7 as `dkadi`, reachable in Discord as the Horus AS bot. [Install and Discord Gateway](../../../Platforms/Hermes%20Agent/Documentation/Change%20Records/Install%20and%20Discord%20Gateway%20-%202026-11-04.md).
+- 2026-11-04: New VM 112 `hermes-01` runs Hermes Agent v0.22.7 as `dkadi`, reachable in Discord as the Horus AS bot. [Install and Discord Gateway](../../../Archive/Platforms/Hermes%20Agent/Documentation/Change%20Records/Install%20and%20Discord%20Gateway%20-%202026-11-04.md).
 
 - 2026-11-01: I set `allow-flight=true` on Minecraft so lag no longer gets players kicked for floating. The container was recreated with 0 players online and verified healthy, with LAN and public SRV status checks passing. [Change record](../../../Platforms/Minecraft/Documentation/Change%20Records/Flight%20Kick%20Disabled%20-%202026-11-01.md).
 
@@ -47,7 +52,7 @@ I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%2
 
 - 2026-11-01: I retired Homarr from `docker-main`: container, data, image, NPM host 34, DNS name, firewall access, `homarr@pve` Proxmox account and the Gluetun control API on `media-01` removed. [Retirement](../../../Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md).
 
-- 2026-10-05: I deployed Sure 0.7.5-hotfix.1 on `docker-main` at `https://sure.alphasecunited.com` through NPM host 36, as four containers on TCP 3005. [Deployment](../../../Platforms/Sure/Documentation/Change%20Records/Deployment%20-%202026-10-05.md).
+- 2026-10-05: I deployed Sure 0.7.5-hotfix.1 on `docker-main` at `https://sure.alphasecunited.com` through NPM host 36, as four containers on TCP 3005. [Deployment](../../../Archive/Platforms/Sure/Documentation/Change%20Records/Deployment%20-%202026-10-05.md).
 
 - 2026-10-02: I updated host packages on all twelve running Linux guests. Docker Engine is 29.8.2 on all nine Docker hosts; Wazuh central packages are 4.14.8-1. Six VM reboots remain pending. [Maintenance and verification](../../Maintenance/Guest%20Package%20Updates%20-%202026-10-02.md).
 
@@ -78,28 +83,22 @@ All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upg
 | Guest | Type | Node | Role | Key workloads |
 | --- | --- | --- | --- | --- |
 | HQ-DC01 | VM 301 | green-server | First domain controller for `ad.alphasecunited.com` (`192.168.65.10`, VLAN 65) | AD DS, AD-integrated DNS, global catalog, all five operations master roles<br>LDAPS on TCP 636 since 2026-09-20<br>OpenSSH |
-| HQ-DC02 | VM 302 | grey-server | Second domain controller (`192.168.65.11`, VLAN 65) | AD DS, AD-integrated DNS, global catalog<br>LDAPS on TCP 636 since 2026-09-20<br>OpenSSH |
-| HQ-MGT01 | VM 303 | grey-server | Windows management and hybrid identity (`192.168.65.12`, VLAN 65) | [Windows Admin Center](../../../Platforms/Windows%20Admin%20Center/README.md) 2.7.21.5, HTTPS 443<br>Azure Connected Machine agent 1.67.03504.3207, Connected<br>Entra provisioning agent service running<br>OpenSSH |
-| HQ-WS001 | VM 310 | grey-server | Windows 11 test workstation (`192.168.65.20`, VLAN 65); stopped on 2026-09-24 | Windows 11 Pro 25H2<br>Windows LAPS and the Tier 2 local-administrator policy<br>OpenSSH since 2026-09-19 |
-| kali-pen | VM 102 | grey-server | Penetration-testing VM on VLAN 40; stopped on 2026-09-24 | Kali Linux 2026.2 installer build |
-| docker-admin | VM 114 | grey-server | Headless Docker admin host (`192.168.50.180`, Secure VLAN 50); no workload yet | Ubuntu 26.04.1 LTS, no desktop<br>Docker 29.10.0, Compose 5.8.0, Buildx 0.39.0, containerd 2.4.2<br>Wazuh agent 4.14.10 (`023`)<br>node_exporter 1.9.0 on 9100<br>cAdvisor 0.61.1 on 9101<br>Tailscale 1.104.7 (`tag:server`, Tailscale SSH) |
-| hermes-01 | VM 112 | red-server | Hermes Agent personal assistant (`192.168.80.22`, VLAN 80), Discord bot Horus AS | Debian 13<br>Hermes Agent v0.22.7, stable channel, user units `hermes-gateway.service` and `hermes-dashboard.service` with linger<br>Dashboard on TCP 9119, password login<br>Executor MCP entry still points at the self-hosted Executor, retired on 2026-12-09; approvals off<br>Anthropic API, `claude-sonnet-5-5`<br>No monitoring or Wazuh agent |
 | ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md)<br>Tailscale 1.104.7 (`tag:dev`, Tailscale SSH, MagicDNS) |
 | ansible-01 | LXC 100 | blue-server | Automation and node provisioning | Ansible 14.2.0 / ansible-core 2.21.2<br>Semaphore 2.19.12<br>Galaxy PXE<br>tftpd-hpa 5.2+20240610-3<br>Wazuh agent 4.14.8 |
-| docker-main | LXC 110 | grey-server | Docker apps | Sure 0.7.5-hotfix.1<br>Immich 3.4.2<br>BookOrbit 3.2.0<br>Forgejo 16.0.5<br>Dockhand 1.0.51<br>CLI Proxy API 8.1.23<br>Ollama 0.35.1 / Qwen 3.5 2B<br>Open WebUI 0.11.4<br>App Portal 0.6.0<br>Internal documentation site, stopped since 2026-09-22<br>Wazuh agent 4.14.8 |
+| docker-main | LXC 110 | grey-server | Immich and the GPU | Immich 3.4.2<br>Hawser Edge 0.2.54<br>Wazuh agent 4.14.8 |
 | monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.15.0<br>Grafana 13.2.3<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-network | LXC 107 | blue-server | Network access control plane | Nginx Proxy Manager 2.15.1<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
-| docker-blue | LXC 108 | blue-server | Remote access | RustDesk hbbs / hbbr 1.1.16<br>MeshCentral 1.2.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
+| docker-blue | LXC 108 | red-server | Docker apps and remote access | Dockhand 1.0.51<br>Forgejo 16.0.7<br>BookOrbit 3.2.0<br>CLI Proxy API 8.1.23<br>RustDesk hbbs / hbbr 1.1.16<br>Wazuh agent 4.14.8 |
 | app-01 | VM 116 | purple-server | App platform, temporarily stopped since 2026-10-09; automatic startup disabled | Installed: Coolify 4.4.3<br>Traefik 3.7.12<br>PostgreSQL 15.19 / Redis 7.4.11 / Sentinel 1.0.2<br>cAdvisor 0.60.6<br>node_exporter / Wazuh agent 4.14.8 |
 | edge-01 | VM 121 | purple-server | Edge ingress | Caddy 2.6.2<br>cloudflared 2026.10.0<br>Wazuh agent 4.14.8 |
 | security-01 | VM 200 | green-server | Security monitoring (`192.168.72.2`, VLAN 72) | Wazuh 4.14.10<br>node_exporter<br>cAdvisor<br>Hawser Edge 0.2.50 |
 | alpha-prod-01 | VM 401 | purple-server | Voice and game services | [Vanilla Minecraft Java Edition 26.3](../../../Platforms/Minecraft/README.md), LAN and public Playit verified<br>Two TeamSpeak 3 Server 3.13.8 instances<br>TS3 Manager<br>TeamSpeak reachability collector<br>Playit agent<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
-| splunk-siem | VM 109 | grey-server | SIEM (`192.168.72.3`, VLAN 72) | Splunk Enterprise 10.4.0<br>Enterprise Security 8.5.1<br>SC4S<br>No Wazuh agent |
+| splunk-siem | VM 109 | red-server, shut down since 2026-12-15 | SIEM (`192.168.72.3`, VLAN 72) | Splunk Enterprise 10.4.0<br>Enterprise Security 8.5.1<br>SC4S<br>No Wazuh agent |
 | media-01 | LXC 842 | red-server | Media automation and playback | Jellyfin 12.2.0<br>Seerr 3.5.0<br>Sonarr 4.0.20 / Radarr 6.4.4 / Prowlarr 2.6.5<br>FlareSolverr 3.5.2<br>qBittorrent 5.2.4 through Gluetun and Proton VPN<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 
-## HQ-DC01, HQ-DC02 and HQ-MGT01
+## HQ-DC01
 
-The forest build, LDAPS and the management tooling are recorded under [Active Directory](../../../Platforms/Active%20Directory/README.md). On 2026-09-25 `azcmagent show` on HQ-MGT01 reported agent 1.67.03504.3207, status Connected, and a heartbeat at 1:32 AM Eastern. The `WindowsAdminCenter`, `WindowsAdminCenterAccountManagement`, `AADConnectProvisioningAgent` and `himds` services were running. The Windows Admin Center executables read file version 2.7.21.5; the Active Directory extension 0.86.0 and DNS extension 2.76.0 are the 2026-09-12 readings. No Windows guest runs a Wazuh agent.
+The forest build, LDAPS and the management tooling are recorded under [Active Directory](../../../Platforms/Active%20Directory/README.md). `HQ-DC02` and `HQ-MGT01` were destroyed on 2026-12-15 ([retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md)); the rest of this paragraph is their last reading. On 2026-09-25 `azcmagent show` on HQ-MGT01 reported agent 1.67.03504.3207, status Connected, and a heartbeat at 1:32 AM Eastern. The `WindowsAdminCenter`, `WindowsAdminCenterAccountManagement`, `AADConnectProvisioningAgent` and `himds` services were running. The Windows Admin Center executables read file version 2.7.21.5; the Active Directory extension 0.86.0 and DNS extension 2.76.0 are the 2026-09-12 readings. No Windows guest runs a Wazuh agent.
 
 ## ansible-01
 
@@ -135,24 +134,17 @@ Node.js is installed per-user through nvm rather than system-wide. It resolves i
 
 ## Dockhand management
 
-[Dockhand 1.0.51](../../../Platforms/Dockhand/README.md) runs on `docker-main` at `https://dockhand.alphasecunited.com` and replaced Dockge on 2026-09-15. It manages `docker-main` through the local Docker socket and six hosts through Hawser Edge agents, all 0.2.50 since the 2026-10-05 updater run. `app-01` runs no Hawser agent, so Coolify's containers stay outside Dockhand. On 2026-09-16 the fleet held 64 running containers in 42 Compose projects, all imported for UI editing. Dockhand rewrote 11 of those 42 host files into its own JSON form when it imported them, so the tracked copies under each platform's `Configuration/` are the authored reference. [Replacement record](../../../Platforms/Dockhand/Documentation/Change%20Records/Dockge%20Replacement%20-%202026-09-15.md), [registry and agent cutover](../../../Platforms/Dockhand/Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md).
+[Dockhand 1.0.51](../../../Platforms/Dockhand/README.md) runs on `docker-blue` at `https://dockhand.alphasecunited.com` since 2026-12-14; it replaced Dockge on 2026-09-15. It manages `docker-blue` through the local Docker socket and six hosts through Hawser Edge agents: `docker-main`'s agent runs 0.2.54 since 2026-12-14, and the other five read 0.2.50 after the 2026-10-05 updater run. `app-01` runs no Hawser agent, so Coolify's containers stay outside Dockhand. On 2026-09-16 the fleet held 64 running containers in 42 Compose projects, all imported for UI editing. Dockhand rewrote 11 of those 42 host files into its own JSON form when it imported them, so the tracked copies under each platform's `Configuration/` are the authored reference. [Replacement record](../../../Platforms/Dockhand/Documentation/Change%20Records/Dockge%20Replacement%20-%202026-09-15.md), [registry and agent cutover](../../../Platforms/Dockhand/Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md).
 
 ## docker-main
 
-17 containers were running on 2026-11-01 after I retired Homarr; there were 19 on 2026-10-05 after adding Sure's four. No Hawser agent runs here, because Dockhand itself does.
+Six containers run since 2026-12-14: Immich's four, cAdvisor and the Hawser agent. That day I moved BookOrbit, Forgejo, Dockhand and CLI Proxy API to `docker-blue` and deleted App Portal; earlier the same day I retired Sure, Ollama, Open WebUI and the stopped documentation site. 17 containers were running on 2026-11-01 after I retired Homarr.
 
 | Workload | Details |
 | --- | --- |
-| Sure | 0.7.5-hotfix.1 from `ghcr.io/we-promise/sure:0.7.5-hotfix.1`, with PostgreSQL 16 and Redis 8; `/opt/docker/sure`; TCP 3005; `sure.alphasecunited.com` through NPM host 36; administrator login and data verified after a full stack restart; sign-up closed. [Platform record](../../../Platforms/Sure/README.md) |
-| Internal documentation site | `docusaurus` container from `forgejo.alphasecunited.com/homelab-images/docusaurus:stable`; exited with code 0 at 3:40 AM Eastern on 2026-09-22 and still stopped on 2026-09-24, with restart policy `unless-stopped`. NPM has no proxy host for it |
 | Immich | Server and machine learning v3.4.2 since 2026-11-23 (`release-cuda` for machine learning, `v2` model revision, OCR `PP-OCRv6_medium`); PostgreSQL `14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0` and Valkey 9; NVENC transcoding and CUDA machine learning on the GTX 1080 Ti since 2026-09-05; TCP 2283 |
-| BookOrbit | v3.2.0 since 2026-10-05 (digest-pinned), with PostgreSQL 18.6; TCP 6060; replaced BookLore on 2026-09-28 |
-| Forgejo | 16.0.5 from `codeberg.org/forgejo/forgejo:16`, HTTP 3000 and SSH 222; also the private registry for the `homelab-images` custom images |
-| Dockhand | v1.0.51 (`fnsys/dockhand:v1.0.51`, digest-pinned) since 2026-10-05; TCP 3003; NPM host 31 |
-| CLI Proxy API | v8.1.23-homelab.2 since 2026-12-12, my own image built on `docker-main` from a private repository with my management panel compiled in; Dockhand does not manage it; on 2026-12-12 the unauthenticated model list returned 401 and the management page 200; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
-| Ollama | 0.35.1 (`/api/version`, digest-pinned) since 2026-10-05; `qwen3.5:2b` was the only installed model on 2026-09-06; API bound to `192.168.40.35:11434` without NPM or WAN publication |
-| Open WebUI | 0.11.4 (`/api/version`) from the rolling `main` tag; TCP 3002; `openwebui.alphasecunited.com` through NPM host 28 |
-| App Portal | 0.6.0 from `ghcr.io/duresa7/app-portal-server:0.6.0`; TCP 3004; `appportal.alphasecunited.com` through NPM host 32. [Platform record](../../../Platforms/App%20Portal/README.md) |
+| Hawser | Edge agent 0.2.54 since 2026-12-14, `/opt/docker/hawser/compose.yaml`, with a stopped `hawser-updater`; Dockhand environment 1 |
+| cAdvisor | `ghcr.io/google/cadvisor:latest` on TCP 9101 |
 | Wazuh agent | 4.14.8-1 since 2026-10-05, held; manager ID `021`, enrolled 2026-09-06 after the old agent was found pointing at the manager's pre-migration address. [Re-enrollment record](../../../Platforms/Wazuh/Documentation/Change%20Records/docker-main%20Agent%20Re-enrollment%20-%202026-09-06.md) |
 | Host services | node_exporter on 9100 (systemd), `wazuh-agent`, `php8.2-fpm` |
 | Project directories | Compose projects live under `/opt/docker`. I removed five container-less leftover projects there on 2026-09-06; see [Documentation Staleness Audit - 2026-09-06](../../Maintenance/Documentation%20Staleness%20Audit%20-%202026-09-06.md) |
@@ -178,13 +170,16 @@ The [Uptime dashboard](../../../Platforms/Prometheus/Documentation/Change%20Reco
 
 ## docker-blue
 
-11 containers were running on 2026-09-24. cloudflared and the Discord alert bot do not run here.
+Eight containers run since 2026-12-14, when Dockhand, Forgejo, BookOrbit and CLI Proxy API moved here from `docker-main` and the Hawser agent left, because Dockhand now reaches this host through its own socket. The root disk is 30G since the same day, 7.6G used after the move and an image cleanup. cloudflared and the Discord alert bot do not run here.
 
 | Workload | Details |
 | --- | --- |
+| Dockhand | v1.0.51 (`fnsys/dockhand:v1.0.51`, digest-pinned) since 2026-10-05; hub for all seven environments; `192.168.40.39:3003`; NPM host 31 |
+| Forgejo | 16.0.7 from `codeberg.org/forgejo/forgejo:16`, HTTP 3000 and SSH 222; also the private registry for the `homelab-images` custom images |
+| BookOrbit | v3.2.0 since 2026-10-05 (digest-pinned), with PostgreSQL 18; TCP 6060; library at `/opt/docker/bookorbit/books` |
+| CLI Proxy API | v8.1.23-homelab.2 since 2026-12-12, my own image with my management panel compiled in, copied here from `docker-main` on 2026-12-14 with its build tree at `/opt/src/cliproxyapi-custom`; Dockhand does not manage it; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
 | RustDesk | `hbbs` and `hbbr` 1.1.16 from `rustdesk/rustdesk-server:latest`; [platform record](../../../Platforms/RustDesk/README.md) |
-| MeshCentral | 1.2.6 (image label `1.2.6-mongodb`) from `ghcr.io/ylianst/meshcentral:latest`; HTTPS on `192.168.40.39:443`, published as `mesh.alphasecunited.com` through NPM host 29. [Platform record](../../../Platforms/MeshCentral/README.md) |
-| cAdvisor, Hawser | `ghcr.io/google/cadvisor:latest` 0.60.6, Hawser 0.2.50 |
+| cAdvisor | `ghcr.io/google/cadvisor:latest` 0.60.6 |
 | Docker runtime | Docker Engine 29.9.3 and containerd 2.4.2 after the 2026-11-06 fleet update; runc 1.5.1 was last recorded on 2026-09-06 |
 | Wazuh agent | 4.14.8-1 since 2026-10-05, held; manager ID `007` as `docker-blue` |
 
@@ -248,10 +243,10 @@ Eight containers were running on 2026-09-25. On 2026-10-09 I verified eight runn
 
 | Workload | Details |
 | --- | --- |
-| Splunk Enterprise | 10.4.0, build f798d4d49089; `Splunkd` active; 65 apps under `/opt/splunk/etc/apps`, including `unifi_insights`, `wazuh_insights`, `ocsf_cim_addon_for_splunk`, `Splunk_ML_Toolkit` and `cefutils`. [Platform record](../../../Platforms/Splunk/README.md) |
-| Enterprise Security | 8.5.1 |
+| Splunk Enterprise | 10.4.0, build f798d4d49089; the VM has been shut down on `red-server` since 2026-12-15. 65 apps under `/opt/splunk/etc/apps`, 36 of them disabled, including `unifi_insights`, `wazuh_insights`, `ocsf_cim_addon_for_splunk`, `Splunk_ML_Toolkit` and `cefutils`. [Platform record](../../../Platforms/Splunk/README.md) |
+| Enterprise Security | 8.5.1, installed with its apps disabled since 2026-12-15 |
 | SC4S | Podman container `SC4S` from `ghcr.io/splunk/splunk-connect-for-syslog/container3:latest`, healthy; `sc4s.service` active; receives CEF on TCP and UDP 1514 and forwards to Splunk HEC over HTTPS 8088 |
-| Other | `/opt/unifi-flow-collector` exists; no record covers it yet |
+| Other | `unifi-flow-collector` and `/opt/unifi-flow-collector` removed on 2026-12-15 ([record](../../../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md)) |
 | Wazuh agent | None |
 | Network | Static `192.168.72.3/24` on Security-A, VLAN 72 |
 

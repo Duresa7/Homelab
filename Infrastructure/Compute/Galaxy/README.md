@@ -1,7 +1,7 @@
 # Galaxy Proxmox Cluster
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-12-15
 
 Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and three templates on node-local storage, with no shared storage and no HA resources. This folder owns the bridges, the two-link Corosync setup, the storage references, the Datacenter firewall, and the cluster's change and troubleshooting records.
 
@@ -12,7 +12,7 @@ Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and t
 | Nodes | `grey-server`, `purple-server`, `blue-server`, `red-server`, `green-server` (192.168.70.10 to .14) |
 | Quorum | 5 of 5 votes, `config_version: 9` |
 | Corosync | `link0` on MGMT-A (VLAN 70), `link1` on Cluster-Net (VLAN 71, 192.168.71.0/24) |
-| Guests | 19 (13 running on 2026-11-11; `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` stopped); `green-server` holds VMs 200 and 301 since 2026-11-11; `grey-server` gained VM 113 `e2b-01` the same day, and I destroyed it on 2026-11-17, leaving 18 ([E2B retirement](../../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md)); VM 114 `docker-admin` joined Grey on 2026-11-19, making 19 ([docker-admin Provisioning](Documentation/Change%20Records/docker-admin%20Provisioning%20-%202026-11-19.md)) |
+| Guests | 15 since 2026-12-15: seven VMs and eight LXCs. Five VMs run; `app-01` and `splunk-siem` are stopped. That day I destroyed `HQ-DC02`, `HQ-MGT01` and the three templates on Grey and moved `splunk-siem` to Red ([HQ-DC02 and HQ-MGT01 Retirement](Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md), [Pre-Migration Backups to Jedi PC](Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md)). On 2026-12-14 I destroyed `kali-pen`, `docker-admin` and `HQ-WS001` on Grey and `hermes-01` on Red ([Guest Retirements](Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md)). |
 | HA | `ha-manager config` empty |
 | `green-server` memory | 8 GB, one Micron module, since the failed SK Hynix came out on 2026-10-28 |
 
@@ -34,6 +34,7 @@ UniFi owns the VLAN, zone, switch-port and gateway policy records under [Infrast
 
 | Date | Record |
 | --- | --- |
+| 2026-12-14 | [Guest Retirements](Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md) |
 | 2026-11-15 | [VS Code Tunnel Repair on ubuntu-dev and Andor-ParrotOS-PC](Documentation/Change%20Records/VS%20Code%20Tunnel%20Repair%20on%20ubuntu-dev%20and%20Andor-ParrotOS-PC%20-%202026-11-15.md) |
 | 2026-11-11 | [e2b-01 Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md) |
 | 2026-11-11 | [Guest Moves to Green and Red](Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md) |
@@ -61,4 +62,4 @@ UniFi owns the VLAN, zone, switch-port and gateway policy records under [Infrast
 | 2026-09-06 | [docker-blue Firewall Grant Narrowed to pve_ssh_manager](Documentation/Change%20Records/docker-blue%20Firewall%20Grant%20Narrowed%20to%20pve_ssh_manager%20-%202026-09-06.md) |
 | 2026-09-04 | [PVE 9.2.11 Package Update](Documentation/Change%20Records/PVE%209.2.11%20Package%20Update%20-%202026-09-04.md) |
 
-Earlier records, from the [three-node formation](Documentation/Change%20Records/Three-Node%20Cluster%20Formation%20-%202026-05-30.md) of 2026-05-30 onward, are in [Change Records](Documentation/Change%20Records/). The [shared storage and load balancing research](Documentation/Shared%20Storage%20Migration%20and%20Load%20Balancing%20Research%20-%202026-08-23.md) of 2026-08-23 covers what shared storage would take.
+Earlier records, from the [three-node formation](Documentation/Change%20Records/Three-Node%20Cluster%20Formation%20-%202026-05-30.md) of 2026-05-30 onward, are in [Change Records](Documentation/Change%20Records/). The [shared storage and load balancing research](Documentation/Shared%20Storage%20Migration%20and%20Load%20Balancing%20Research%20-%202026-08-23.md) of 2026-08-23 covers what shared storage would take. The [Grey bare-metal Ubuntu research](Documentation/Grey%20Server%20Bare-Metal%20Ubuntu%20Research%20-%202026-12-14.md) of 2026-12-14 plans taking `grey-server` out of the cluster to run Ubuntu directly.
