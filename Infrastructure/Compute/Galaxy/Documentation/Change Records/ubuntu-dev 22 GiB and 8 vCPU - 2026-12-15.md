@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-15
 
 **Date:** 2026-12-15  
-**Status:** Set; full stop and start issued from Grey, post-restart check outstanding  
+**Status:** Applied and verified  
 **Affected systems:** VM 105 `ubuntu-dev` on `grey-server`
 
 ## What changed
@@ -23,4 +23,4 @@ Grey is a Ryzen 7 3700X, 8 cores and 16 threads, with 62 GiB. Before the change 
 
 Before the restart, `qm config 105` returned `memory: 22528`, and `qm pending 105` showed `cur memory: 12288` / `new memory: 22528` and `cur cores: 6` / `new cores: 8`.
 
-I still need to confirm after the restart that `qm pending 105` shows nothing pending and that the guest reports about 22 GiB in `free -g` and 8 in `nproc`, and that `uname -r` reads `7.0.0-48-generic`.
+After the restart, `qm pending 105` showed `cur cores: 8` and `cur memory: 22528` with nothing pending, and `qm status 105` read `running`. Inside the guest, `nproc` returned 8, `/proc/meminfo` showed `MemTotal: 21945660 kB` (21,431 MiB in `free -m`; the rest of the 22,528 MiB goes to firmware and the kernel), `uname -r` read `7.0.0-48-generic`, `/var/run/reboot-required` was gone, and `systemctl is-system-running` returned `running` with no failed units.
