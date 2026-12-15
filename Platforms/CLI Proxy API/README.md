@@ -1,30 +1,30 @@
 # CLI Proxy API
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
-I run CLI Proxy API as a Docker Compose service on `docker-blue`. It moved there from `docker-main` on 2026-12-14, ahead of Grey's move to bare-metal Ubuntu; it had moved to `docker-main` from `ubuntu-dev` on 2026-08-19, after its earlier move from `debian-dev` on 2026-08-13. It is available to internal clients at `https://aiproxy.alphasecunited.com`; UniFi resolves that name to Nginx Proxy Manager, and NPM forwards the request to the service's main HTTP listener.
+I run CLI Proxy API as a Docker Compose service on `docker-main`. It spent 2026-12-14 to 2026-12-15 on `docker-blue` while Grey was going to leave Proxmox, and came back when I called that off ([Move Back to docker-main](Documentation/Change%20Records/Move%20Back%20to%20docker-main%20-%202026-12-15.md)); it had moved to `docker-main` from `ubuntu-dev` on 2026-08-19, after its earlier move from `debian-dev` on 2026-08-13. It is available to internal clients at `https://aiproxy.alphasecunited.com`; UniFi resolves that name to Nginx Proxy Manager, and NPM forwards the request to the service's main HTTP listener.
 
 ## Current State
 
 | Item | Current value |
 |---|---|
 | Deployment status | Container running; internal HTTP redirect, HTTPS route, certificate, management page, and authenticated API path verified |
-| Compute | Galaxy LXC 108 `docker-blue` on `red-server`; `192.168.40.39` on Personal-A, since 2026-12-14 |
+| Compute | Galaxy LXC 110 `docker-main` on `grey-server`; `192.168.40.35` on Personal-A, again since 2026-12-15 |
 | Live Compose path | `/opt/docker/cli-proxy-api` |
 | Container | `cli-proxy-api` |
-| Image | `cliproxyapi-custom:v8.1.23-homelab.2` since 2026-12-12: CLIProxyAPI v8.1.23 with my panel and routing changes, built on `docker-main` from my private `CLIProxyAPI-Custom` repository and copied to `docker-blue` with `docker save` and `docker load` on 2026-12-14; the layer digests match on both hosts. The build tree is at `/opt/src/cliproxyapi-custom` on `docker-blue`. Dockhand does not manage the stack, and the label `dockhand.update: "false"` keeps its 3:00 AM updates off the container |
+| Image | `cliproxyapi-custom:v8.1.23-homelab.2` since 2026-12-12: CLIProxyAPI v8.1.23 with my panel and routing changes, built on `docker-main` from my private `CLIProxyAPI-Custom` repository and copied to `docker-blue` and back with `docker save` and `docker load` on 2026-12-14 and 2026-12-15; the layer digests match. The build tree is at `/opt/src/cliproxyapi-custom` on `docker-main`. Dockhand does not manage the stack, and the label `dockhand.update: "false"` keeps its 3:00 AM updates off the container |
 | Restart policy | `unless-stopped` |
 | Main listener | HTTP on TCP 8317 |
 | Internal URL | `https://aiproxy.alphasecunited.com` |
 | Management page | `https://aiproxy.alphasecunited.com/management.html` |
 | Management panel | My v1.27.4-homelab build, compiled into the image since 2026-12-12; its source lives in the same private repository |
-| Direct fallback | `http://192.168.40.39:8317` |
+| Direct fallback | `http://192.168.40.35:8317` |
 | Provider state | 11 files and one subdirectory under `auths/` on 2026-11-13; the service reported six clients from six auth entries on 2026-11-18 |
 
 ## Request Path
 
-Internal DNS maps `aiproxy.alphasecunited.com` to NPM at `192.168.85.2`. NPM proxy host ID 26 terminates the wildcard certificate and forwards plain HTTP to `192.168.40.39:8317`. NPM and `docker-blue` are both in `AlphaSec-Core`, so UniFi's `Allow Core to Core` admits that path. The dedicated `Allow NPM to docker-main CLI Proxy API` policy that once admitted it is no longer in the live list.
+Internal DNS maps `aiproxy.alphasecunited.com` to NPM at `192.168.85.2`. NPM proxy host ID 26 terminates the wildcard certificate and forwards plain HTTP to `192.168.40.35:8317`. NPM and `docker-main` are both in `AlphaSec-Core`, so UniFi's `Allow Core to Core` admits that path. The dedicated `Allow NPM to docker-main CLI Proxy API` policy that once admitted it is no longer in the live list.
 
 The name has no public A record and I added no WAN ingress. HTTP redirects to HTTPS and the HTTPS endpoint returns `200`. NPM's wildcard certificate renews itself; on 2026-09-24 it read `notAfter` 2026-12-08 03:03:22 GMT.
 
@@ -49,6 +49,7 @@ Compose publishes TCP 8317 plus callback listeners 1455, 8085, 11451, 51121, and
 - [Management panel redesign](Documentation/Change%20Records/Management%20Panel%20Redesign%20-%202026-11-13.md)
 - [Image update 2026-11-18](Documentation/Change%20Records/Image%20Update%20-%202026-11-18.md)
 - [Internal HTTPS change record](Documentation/Change%20Records/Internal%20HTTPS%20-%202026-08-10.md)
+- [Move back to docker-main](Documentation/Change%20Records/Move%20Back%20to%20docker-main%20-%202026-12-15.md)
 - [Move to docker-blue](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md)
 - [Relocation to docker-main](Documentation/Change%20Records/Relocation%20to%20docker-main%20-%202026-08-19.md)
 - [NPM proxy-host inventory](../Nginx%20Proxy%20Manager/Configuration/internal-proxy-hosts.md)

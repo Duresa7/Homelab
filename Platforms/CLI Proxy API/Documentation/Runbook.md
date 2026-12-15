@@ -1,11 +1,11 @@
 # CLI Proxy API Operations Runbook
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
 ## Routine Check
 
-I run these commands on `docker-blue` from the live project:
+I run these commands on `docker-main` from the live project:
 
 ```sh
 cd /opt/docker/cli-proxy-api
@@ -48,13 +48,13 @@ I do not copy bearer tokens, API keys, management credentials, OAuth callback va
 
 ## Update
 
-The image is built from my private `CLIProxyAPI-Custom` repository, which carries the backend and the panel as git subtrees of their upstream projects. To update, I pull upstream into that repository, run the backend and panel tests, and commit. Then I copy the committed tree to `docker-blue` from the repository on ubuntu-dev:
+The image is built from my private `CLIProxyAPI-Custom` repository, which carries the backend and the panel as git subtrees of their upstream projects. To update, I pull upstream into that repository, run the backend and panel tests, and commit. Then I copy the committed tree to `docker-main` from the repository on ubuntu-dev:
 
 ```sh
-git archive --format=tar HEAD | ssh dkadi@192.168.40.39 'sudo rm -rf /opt/src/cliproxyapi-custom && sudo mkdir -p /opt/src/cliproxyapi-custom && sudo tar -x -C /opt/src/cliproxyapi-custom'
+git archive --format=tar HEAD | ssh dkadi@192.168.40.35 'sudo rm -rf /opt/src/cliproxyapi-custom && sudo mkdir -p /opt/src/cliproxyapi-custom && sudo tar -x -C /opt/src/cliproxyapi-custom'
 ```
 
-On `docker-blue`, as root, I build with the next tag, for example `v8.1.23-homelab.3`:
+On `docker-main`, as root, I build with the next tag, for example `v8.1.23-homelab.3`:
 
 ```sh
 cd /opt/src/cliproxyapi-custom
@@ -71,4 +71,4 @@ The panel is compiled into the image, so it changes only through a new build as 
 
 ## Rollback
 
-If NPM or UniFi routing fails, direct access remains at `http://192.168.40.39:8317`. I check NPM proxy host ID 26 against the current upstream before changing it; since 2026-12-14 `Allow Core to Core` carries the NPM path, and the dedicated policy `6a7a6060dee8c70a32dec069` is no longer in the live list. The UniFi DNS record `6a7a605fdee8c70a32dec053` continues to point at NPM and does not change when the backend host moves.
+If NPM or UniFi routing fails, direct access remains at `http://192.168.40.35:8317`. I check NPM proxy host ID 26 against the current upstream before changing it; since 2026-12-14 `Allow Core to Core` carries the NPM path, and the dedicated policy `6a7a6060dee8c70a32dec069` is no longer in the live list. The UniFi DNS record `6a7a605fdee8c70a32dec053` continues to point at NPM and does not change when the backend host moves.

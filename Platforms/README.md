@@ -15,7 +15,7 @@ This directory holds my deployed applications and services, one folder per platf
 | [BookLore](BookLore/README.md) | Retired 2026-09-28 | Replaced by BookOrbit; original settings data retained |
 | [BookOrbit](BookOrbit/README.md) | docker-blue | v3.1.0 with PostgreSQL 18.6; 42 books imported, TCP 6060 at the existing BookLore HTTPS address (2026-09-28) |
 | [Caddy](Caddy/README.md) | edge-01 | Caddy 2.6.2, the public origin behind the Cloudflare Tunnel (cloudflared 2026.10.0), forwarding to Coolify |
-| [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-blue | v8.1.23-homelab.2 at `https://aiproxy.alphasecunited.com` |
+| [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-main | v8.1.23-homelab.2 at `https://aiproxy.alphasecunited.com` |
 | [Coolify](Coolify/README.md) | app-01, temporarily stopped 2026-10-09 | Coolify 4.4.3 with Traefik 3.7.12; installed services retained |
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
 | [Dockhand](Dockhand/README.md) | docker-blue | Dockhand 1.0.51; manages `docker-blue` through its local socket and six other hosts through Hawser agents |

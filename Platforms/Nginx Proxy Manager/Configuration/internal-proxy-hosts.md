@@ -1,9 +1,9 @@
 # Internal Proxy Host Inventory
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
-On 2026-12-14 I also moved hosts 10 (`booklore`), 13 (`forgejo`), 26 (`aiproxy`) and 31 (`dockhand`) from `192.168.40.35` to `192.168.40.39` when I [moved those apps to docker-blue](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md), changing only `forward_host`; each host kept its port, certificate 1, Force SSL, HTTP/2, WebSocket setting and advanced configuration on readback. I deleted host 32, `appportal.alphasecunited.com`, when I deleted App Portal the same day. The API then listed 18 hosts, all on certificate 1, and `nginx -t` passed.
+On 2026-12-15 I moved host 26 (`aiproxy`) back to `192.168.40.35`, changing only `forward_host`, when [CLI Proxy API returned to docker-main](../../CLI%20Proxy%20API/Documentation/Change%20Records/Move%20Back%20to%20docker-main%20-%202026-12-15.md). On 2026-12-14 I also moved hosts 10 (`booklore`), 13 (`forgejo`), 26 (`aiproxy`) and 31 (`dockhand`) from `192.168.40.35` to `192.168.40.39` when I [moved those apps to docker-blue](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md), changing only `forward_host`; each host kept its port, certificate 1, Force SSL, HTTP/2, WebSocket setting and advanced configuration on readback. I deleted host 32, `appportal.alphasecunited.com`, when I deleted App Portal the same day. The API then listed 18 hosts, all on certificate 1, and `nginx -t` passed.
 
 On 2026-12-14 I deleted host 36, `sure.alphasecunited.com`, host 28, `openwebui.alphasecunited.com`, and host 29, `mesh.alphasecunited.com`, when I [retired Sure, Open WebUI and MeshCentral](../../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md). The API then listed 19 hosts, all on certificate 1, and `nginx -t` passed.
 
@@ -42,7 +42,7 @@ Every row uses certificate ID 1, Force SSL, HTTP/2, Block Common Exploits, and W
 | 19 | `prometheus.alphasecunited.com` | `192.168.73.2:9090` | HTTP | Prometheus starts with this HTTPS external URL. No added NPM authentication. |
 | 20 | `splunk.alphasecunited.com` | `192.168.72.3:8000` | HTTPS | NPM connects to Splunk Web's existing HTTPS listener. HEC, syslog, and management ports remain direct backend services. |
 | 22 | `ts3-manager.alphasecunited.com` | `192.168.80.118:9000` | HTTP | TS3 Manager keeps its existing application path; TeamSpeak voice, ServerQuery, file-transfer, and Playit ports remain outside NPM. |
-| 26 | `aiproxy.alphasecunited.com` | `192.168.40.39:8317` | HTTP | CLI Proxy API. Request and response buffering and proxy caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. I repointed the upstream from `ubuntu-dev` to `docker-main` on 2026-08-19; five provider auth files and clients are loaded. |
+| 26 | `aiproxy.alphasecunited.com` | `192.168.40.35:8317` | HTTP | CLI Proxy API. Request and response buffering and proxy caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. I repointed the upstream from `ubuntu-dev` to `docker-main` on 2026-08-19; five provider auth files and clients are loaded. |
 
 NPM administration stays at `http://192.168.85.2:81` without a domain name.
 
