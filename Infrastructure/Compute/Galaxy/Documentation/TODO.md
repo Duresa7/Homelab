@@ -5,20 +5,6 @@
 
 Open Galaxy work only. Closed sections are listed in the root [COMPLETED](../../../../COMPLETED.md) file with links to their change records, and the root [TODO](../../../../TODO.md) links here.
 
-## Grey Bare-Metal Ubuntu Migration
-
-**Status:** In progress. On 2026-12-15 the backups of `docker-main`, `ubuntu-dev`, `splunk-siem` and `HQ-MGT01` were done, `splunk-siem` moved to Red shut down, and the templates were deleted; `HQ-DC02` was backed up and destroyed with `HQ-MGT01` the same morning. Grey now runs only `ubuntu-dev` and `docker-main`.  
-**Plan:** [Grey Server Bare-Metal Ubuntu Research](Grey%20Server%20Bare-Metal%20Ubuntu%20Research%20-%202026-12-14.md)
-
-- [x] Set up the backup path to Jedi PC's F: drive: Windows share, UniFi TCP 445 policy, Proxmox CIFS storage, and a test restore of `HQ-MGT01`'s backup to a spare VMID. Done 2026-12-15 under my own Microsoft-account login rather than a dedicated account: [Pre-Migration Backups to Jedi PC](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
-- [x] Back up `docker-main` with its `/data` mount, in stop mode, and verify it; back up `ubuntu-dev`, `splunk-siem`, `HQ-DC02` and `HQ-MGT01`. All done 2026-12-15, `HQ-DC02` in the [retirement](Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md), plus a plain-file copy of my `ubuntu-dev` home folders: [Pre-Migration Backups to Jedi PC](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
-- [x] Delete `kali-pen`, `HQ-WS001`, `hermes-01` and `docker-admin`. Done 2026-12-14: [Guest Retirements](Change%20Records/Guest%20Retirements%20-%202026-12-14.md).
-- [x] Move BookOrbit, Forgejo, CLI Proxy API and Dockhand off `docker-main` to `docker-blue`, which grew to 30G, and delete App Portal. Done 2026-12-14: [docker-main Apps Moved to docker-blue](Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
-- [x] Delete `HQ-DC02` and `HQ-MGT01` once their backups are verified. Done 2026-12-15 after `zstd -t` passed on both archives: [HQ-DC02 and HQ-MGT01 Retirement](Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
-- [x] Trim Splunk and move `splunk-siem` to Red's `local-lvm`; deal with templates 101, 300 and 9000. Done 2026-12-15: Splunk went from 71G to 25G used and sits on Red shut down ([Splunk record](../../../../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md)), and I deleted the templates instead of moving them ([record](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#templates-deleted)).
-- [x] 2026-12-15: networking decided. The new host keeps `192.168.50.179` on Secure (untagged) and `192.168.40.35` on a VLAN 40 interface; Bane port 14 moves to Secure native with Personal-A tagged once Grey is off. `nvidia-driver-580` (580.196.07) is in the 26.04 archive. Steps and files are in `F:\Grey Install` ([backup record](Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#install-day-preparation)).
-- [ ] Run `grey-shutdown.sh`, install Ubuntu with the SATA drives unplugged, remove `grey-server` from the cluster, rebuild, and verify. NUT for UPS-02 moves to another machine rather than the new host.
-
 ## I219 Transmit Hang Prevention
 
 **Status:** Open after the 2026-10-14 outage; I recovered Purple on 2026-10-15 with a physical power cycle. TSO, GSO and GRO have been off on `nic0` on Purple, Green and Red since 2026-10-15, confirmed after a reboot on each, and on Blue since its move to an M920q on 2026-11-09; the other preventive changes are not yet applied.  

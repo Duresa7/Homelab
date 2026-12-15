@@ -77,6 +77,10 @@ What I found that changes the install:
 - **Paths.** Immich's library and database are both under `/data/immich` on the pool's `subvol-110-disk-0` dataset. Mounting that dataset at `/data` on the new host lets the compose file run unchanged.
 - **Switch port.** Grey is on Bane Switch POE port 14, the only node port linked at 2.5 Gb/s. `Proxmox-Trunk` has no native VLAN, so the installer would get no network there. The guide moves the port to Secure (50) native with Personal-A (40) tagged once Grey is off. The new host carries `192.168.50.179` untagged and `192.168.40.35` on a VLAN 40 interface, with a source route so Immich's replies leave on VLAN 40.
 
+## Migration cancelled
+
+Later on 2026-12-15 I called off the bare-metal move: Grey stays a Proxmox node with `ubuntu-dev` and `docker-main` on it. Neither guest had been stopped for it. I deleted `/root/grey-shutdown.sh` from Grey without running it and removed `F:\Grey Install` from Jedi PC, so the `/etc` copy and Immich's `.env` no longer sit there. Afterwards VM 105 and CT 110 read `running` and `hddpool-1` read `ONLINE`. Bane port 14 still uses `Proxmox-Trunk`. The backups and the home copy on F: are still there.
+
 ## Records updated
 
 - [Storage configuration](../../Configuration/Storage/README.md) and [jedi-backups.storage.cfg](../../Configuration/Storage/jedi-backups.storage.cfg)
