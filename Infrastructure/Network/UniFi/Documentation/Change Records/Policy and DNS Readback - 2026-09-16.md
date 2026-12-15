@@ -22,6 +22,6 @@ The second policy was created after the 2026-09-13 count of 85. That is why the 
 
 ## Local DNS
 
-The controller held 29 static DNS records, 23 of them pointing at Nginx Proxy Manager on `192.168.85.2`, including the unchanged Dockhand record. The readback also returned `hq-mgt01.ad.alphasecunited.com` to `192.168.65.12`, which the DNS table had not carried since the 2026-09-12 [Windows Admin Center deployment](../../../../../Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md). I added its row.
+The controller held 29 static DNS records, 23 of them pointing at Nginx Proxy Manager on `192.168.85.2`, including the unchanged Dockhand record. The readback also returned `hq-mgt01.ad.alphasecunited.com` to `192.168.65.12`, which the DNS table had not carried since the 2026-09-12 [Windows Admin Center deployment](../../../../../Archive/Platforms/Windows%20Admin%20Center/Documentation/Change%20Records/Deployment%20-%202026-09-12.md). I added its row.
 
 No separate export was retained for this readback.

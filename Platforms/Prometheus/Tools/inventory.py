@@ -38,8 +38,6 @@ NODES = [
          pve="purple-server", vmid="qemu/401", docker=True,  apt=True, teamspeak=True),
     dict(host="ubuntu-dev",     role="workstation", ip="192.168.50.179", kind="qemu",
          pve="grey-server",  vmid="qemu/105", docker=False, apt=True),
-    dict(host="docker-admin",   role="docker",     ip="192.168.50.180", kind="qemu",
-         pve="grey-server",  vmid="qemu/114", docker=True,  apt=False),
 
     dict(host="ansible-01",     role="automation", ip="192.168.40.36", kind="lxc",
          pve="blue-server",  vmid="lxc/100",  docker=False, apt=True),
@@ -129,7 +127,7 @@ def fs_used_pct(extra: str = "") -> str:
 # empty rectangle on a dashboard reads as "fine" rather than "not applicable".
 #
 # splunk-siem runs Rocky 10 and has no /proc/pressure. edge-01 has no
-# nf_conntrack module loaded. The systemd collector is enabled on fourteen hosts; the two Tailscale routers joined on 2026-11-26, and docker-admin does not report it.
+# nf_conntrack module loaded. The systemd collector is enabled on fourteen hosts; the two Tailscale routers joined on 2026-11-26.
 # cpufreq and hwmon exist on the five nodes and the six LXC guests, but on an
 # LXC they are the node's, so the node dashboards only draw them on bare metal.
 _NO_PSI = {"splunk-siem"}

@@ -1,7 +1,9 @@
 # Minecraft
 
 **Created:** 2026-10-09  
-**Last updated:** 2026-11-01
+**Last updated:** 2026-12-13
+
+**Stopped since 2026-12-13.** Nobody had joined since 2026-11-20; the logs after that hold only Playit's health probe. Six players used it between 2026-10-09 and 2026-11-20: `mobii_`, `jujuonmybeat`, `Tylerbuildthings`, `benjaminmw666`, `katethegreat24` and `ottg20`. I stopped the container with `docker stop minecraft`; it reads `Exited (0)`, and its `unless-stopped` policy keeps it down across reboots. The world, the Compose definition and the shared `playit-agent` are untouched. To bring it back, run `docker start minecraft` on `alpha-prod-01`.
 
 I run Vanilla Minecraft Java Edition 26.3 on `alpha-prod-01`, alongside TeamSpeak. Dockhand manages its Docker Compose stack. The server answers on the LAN and through the retained Playit tunnel. The public join name is `minecraft.alphasecunited.com`.
 

@@ -39,7 +39,6 @@ EXPECTED_TARGETS = {
     "http://192.168.80.118:9100/metrics": ("node", "alpha-prod-01"),
     "http://192.168.85.2:9100/metrics": ("node", "docker-network"),
     "http://192.168.73.2:9100/metrics": ("node", "monitor-01"),
-    "http://192.168.50.180:9100/metrics": ("node", "docker-admin"),
     "http://192.168.85.3:9100/metrics": ("node", "ts-router-01"),
     "http://192.168.85.4:9100/metrics": ("node", "ts-router-02"),
     # cAdvisor, all 9 Docker hosts. This was docker-main alone until 2026-07-26,
@@ -53,7 +52,6 @@ EXPECTED_TARGETS = {
     "http://192.168.80.10:9101/metrics": ("cadvisor", "app-01"),
     "http://192.168.72.2:9101/metrics": ("cadvisor", "security-01"),
     "http://192.168.73.2:9101/metrics": ("cadvisor", "monitor-01"),
-    "http://192.168.50.180:9101/metrics": ("cadvisor", "docker-admin"),
     # Proxmox API exporter
     "http://pve-exporter:9221/pve?module=default&target=192.168.70.10": (
         "proxmox",
@@ -66,7 +64,7 @@ EXPECTED_TARGETS = {
     "http://nut-exporter:9995/nut?target=192.168.70.10%3A3493": ("nut", "grey-server"),
 }
 
-# The 21 internal service names probed through NPM, plus the alert bot. Host label is absent; the
+# The internal service names probed through NPM, plus the alert bot. Host label is absent; the
 # instance label carries the probed URL.
 #
 # wings.alphasecunited.com is deliberately absent. The Wings API answers 401 on
@@ -89,10 +87,7 @@ EXPECTED_BLACKBOX_SERVICES = {
     "prometheus",
     "splunk",
     "ts3-manager",
-    "openwebui",
     "aiproxy",
-    "executor",
-    "mesh",
     # The Discord alert bot's /health endpoint, added 2026-09-02. Not an NPM
     # name: probed directly over the Compose network as http://alert-bot:8080.
     "alert-bot",

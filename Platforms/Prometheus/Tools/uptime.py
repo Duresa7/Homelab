@@ -10,8 +10,7 @@ SLO = thresholds(('red', None), ('yellow', 99.9), ('green', 99.99))
 HTTP_SERVICES = {
     'aiproxy': 'CLI Proxy API', 'booklore': 'Booklore',
     'forgejo': 'Forgejo', 'grafana': 'Grafana', 'immich': 'Immich',
-    'jellyfin': 'Jellyfin', 'mesh': 'MeshCentral',
-    'openwebui': 'Open WebUI', 'peanut': 'PeaNUT',
+    'jellyfin': 'Jellyfin', 'peanut': 'PeaNUT',
     'prometheus': 'Prometheus', 'prowlarr': 'Prowlarr',
     'qbittorrent': 'qBittorrent', 'radarr': 'Radarr', 'seerr': 'Seerr',
     'semaphore': 'Semaphore', 'sonarr': 'Sonarr', 'splunk': 'Splunk',

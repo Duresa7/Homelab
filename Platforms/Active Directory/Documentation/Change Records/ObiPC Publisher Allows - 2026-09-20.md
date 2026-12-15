@@ -9,7 +9,7 @@ Two batches on the same evening, both in `C-WKS-ObiPC-AppControl`, both scoped t
 
 `IK-user` asked for Spotify, Discord, Roblox and VALORANT through App Portal. All four install into the profile of whoever asks for them, and the AppLocker policy I imported on 2026-09-18 gives his group no allow rule of its own: what runs for him is `%WINDIR%` and the two Program Files trees. An installer in a temporary directory and an application in his profile are neither, so all four would have installed into a place he cannot run them from, assuming they installed at all.
 
-I added four publisher allow rules to `C-WKS-ObiPC-AppControl`, one per vendor, scoped to `ROL-ObiPC-Restricted`. Nothing else in the policy changed. The App Portal side of this work is in its own [change record](../../../App%20Portal/Documentation/Change%20Records/Version%200.6.0,%20the%20Agent%20and%20the%20Game%20Catalog%20-%202026-09-20.md).
+I added four publisher allow rules to `C-WKS-ObiPC-AppControl`, one per vendor, scoped to `ROL-ObiPC-Restricted`. Nothing else in the policy changed. The App Portal side of this work is in its own [change record](../../../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Version%200.6.0,%20the%20Agent%20and%20the%20Game%20Catalog%20-%202026-09-20.md).
 
 ## Why publisher rules and not paths
 

@@ -122,7 +122,7 @@ Grey booted `7.0.14-28-pve` at 2:53:04 PM and rejoined the cluster:
 
 `pve-guests` failed to start `docker-main` with `Device /dev/nvidia-caps/nvidia-cap2 does not exist`, and `nvidia-lxc-devices.service` had failed with `Module nvidia not found in directory /lib/modules/7.0.14-28-pve`.
 - **Cause.** The GTX 1080 Ti's 580.159.03 driver is a DKMS module. Grey had headers, and so DKMS builds, only for `7.0.14-6`, `7.0.14-8` and `7.0.14-15`. The kernel package doesn't pull in its headers, so `7.0.14-20`, `-22` and `-28` all arrived without a driver build.
-- **Missed check.** The [Ollama runbook](../../../../../Platforms/Ollama/Documentation/Runbook.md#update) requires checking the target kernel's headers and DKMS build before any Grey reboot, and I skipped that check.
+- **Missed check.** The [Ollama runbook](../../../../../Archive/Platforms/Ollama/Documentation/Runbook.md#update) requires checking the target kernel's headers and DKMS build before any Grey reboot, and I skipped that check.
 - **Repair.**
   - At 2:58:20 PM I installed `proxmox-headers-7.0.14-28-pve`. Its install didn't trigger a DKMS build.
   - At 2:58:35 PM I ran `dkms install nvidia/580.159.03 -k 7.0.14-28-pve`. It built and signed the modules and finished at 2:59:17 PM.

@@ -29,25 +29,19 @@ EXPECTED_OS_HOSTS = {
     "splunk-siem",
     "ansible-01",
     "monitor-01",
-    "hermes-01",
-    "docker-admin",
 }
 EXPECTED_COMPOSE_PROJECTS = {
     "docker-main": {
-        "bookorbit": ("/opt/docker/bookorbit", ()),
-        "cli-proxy-api": ("/opt/docker/cli-proxy-api", ()),
-        "deploy": ("/opt/docker/app-portal/deploy", ()),
-        "dockhand": ("/opt/docker/dockhand", ()),
-        "forgejo": ("/opt/docker/forgejo", ()),
         "immich": ("/opt/docker/immich-app", ()),
-        "ollama": ("/opt/docker/ollama", ()),
-        "sure": ("/opt/docker/sure", ()),
     },
     "docker-network": {
         "nginx-proxy-manager": ("/opt/docker/nginx-proxy-manager", ()),
     },
     "docker-blue": {
-        "meshcentral": ("/opt/docker/meshcentral", ()),
+        "bookorbit": ("/opt/docker/bookorbit", ()),
+        "cli-proxy-api": ("/opt/docker/cli-proxy-api", ()),
+        "dockhand": ("/opt/docker/dockhand", ()),
+        "forgejo": ("/opt/docker/forgejo", ()),
         "rustdesk": ("/opt/docker/rustdesk", ()),
     },
     "media-01": {
@@ -74,9 +68,7 @@ EXPECTED_COMPOSE_PROJECTS = {
 EXPECTED_PULL_OVERRIDES = {
     ("alpha-prod-01", "teamspeak-monitor"): "never",
 }
-EXPECTED_FILES_OVERRIDES = {
-    ("docker-main", "deploy"): ["compose.yaml", "compose.override.yaml"],
-}
+EXPECTED_FILES_OVERRIDES: dict = {}
 
 
 def collect_hosts(group: dict) -> dict:
@@ -210,8 +202,8 @@ def main() -> int:
         len((host_vars or {}).get("compose_projects") or [])
         for host_vars in compose_hosts.values()
     )
-    if project_count != 19:
-        errors.append(f"expected 19 compose projects, found {project_count}")
+    if project_count != 15:
+        errors.append(f"expected 15 compose projects, found {project_count}")
 
     if errors:
         print("fleet-updates validation failed:")

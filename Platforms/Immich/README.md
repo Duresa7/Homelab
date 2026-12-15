@@ -1,11 +1,13 @@
 # Immich
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-11-23
+**Last updated:** 2026-12-14
 
 On 2026-11-23 `immich_server` and `immich_machine_learning` (`release-cuda`) both run v3.4.2, beside `immich_postgres` (`14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0`) and `immich_redis` (Valkey 9). The images track `release` with no version pin, so the move from 3.2.0 to 3.2.2 has no change record. [v3.4.2 update and OCR GPU memory fix](Documentation/Change%20Records/v3.4.2%20Update%20and%20OCR%20GPU%20Memory%20Fix%20-%202026-11-23.md).
 
 I run Immich on `docker-main` with the application on TCP 2283 and its library under `/data/immich`. The internal browser path is `https://immich.alphasecunited.com` through Nginx Proxy Manager; direct fallback remains `http://192.168.40.35:2283`. Video transcoding runs on Grey's GTX 1080 Ti through NVENC since 2026-09-05 under the `optimal` policy with H.264 and HEVC accepted, so only sources above 1080p or in an unusual format get a transcoded copy; the server container uses the `nvidia` runtime and the `nvenc` service from Immich's `hwaccel.transcoding.yml`, and the transcoding setting is NVENC with hardware decoding on. The card is Pascal, so B-frames and Temporal AQ stay off in the video transcoding settings. Machine learning runs on the same card through the `release-cuda` image with the `cuda` service from `hwaccel.ml.yml`, using CLIP `ViT-SO400M-16-SigLIP2-384__webli`, the default face model `buffalo_l` at detection score 0.65, recognition distance 0.55, and minimum faces 5, and OCR `PP-OCRv6_medium` since 2026-11-23. The machine-learning service runs the `v2` model revision with one request thread. `PP-OCRv5_server` grew its GPU memory arena past the 11 GiB card on its own, and that failed face and OCR jobs during upload bursts.
+
+Immich has been the only user of the card since I retired Ollama on 2026-12-14 ([App Retirements](../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md)). `grey-server` owns the NVIDIA kernel modules on driver 580.159.03, the last branch that supports this Pascal card. [`nvidia-lxc-devices.service`](Configuration/nvidia-lxc-devices.service) creates the device nodes before `pve-guests.service` starts CT 110, which receives the seven NVIDIA character devices through its `dev0` to `dev6` lines and carries matching driver user space; on 2026-12-14 the unit read `enabled` and `active` and matched this copy. The deployment history is in the archived [Ollama](../../Archive/Platforms/Ollama/README.md) records, where the card was first set up.
 
 **Owner:** Homelab photo and video library
 
@@ -15,7 +17,7 @@ The server and machine-learning images track Immich's `release` tag. Valkey uses
 
 ## Layout
 
-- `Configuration/` holds the live `docker-compose.yml` and the release `hwaccel.transcoding.yml` and `hwaccel.ml.yml` from `/opt/docker/immich-app`. The `.env` file with the database password stays on `docker-main` only.
+- `Configuration/` holds the live `docker-compose.yml` and the release `hwaccel.transcoding.yml` and `hwaccel.ml.yml` from `/opt/docker/immich-app`, and `nvidia-lxc-devices.service` from `/etc/systemd/system/` on `grey-server`. The `.env` file with the database password stays on `docker-main` only.
 - `Documentation/` holds the retained storage migration and the dated change records.
 
 ## Records

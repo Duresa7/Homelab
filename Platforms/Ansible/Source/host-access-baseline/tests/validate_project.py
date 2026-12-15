@@ -38,10 +38,9 @@ EXPECTED_AI_AGENT_TARGETS = {
     "splunk-siem",
     "docker-blue",
     "ansible-01",
-    # Added 2026-11-04: the Hermes Agent host on SERVERS-A.
-    "hermes-01",
-    # Added 2026-11-19: the headless Docker admin host on Secure.
-    "docker-admin",
+    # Added 2026-11-26: the two Tailscale subnet routers.
+    "ts-router-01",
+    "ts-router-02",
 }
 # The account and its sudoers drop-in already exist here; only the key file is
 # written. Its authorized_keys was 0 bytes, which is why the account was
@@ -94,7 +93,7 @@ def main() -> int:
 
     if set(ai_agent_hosts) != EXPECTED_AI_AGENT_TARGETS:
         errors.append(
-            "ai-agent target set differs from the approved eleven-host list: "
+            "ai-agent target set differs from the approved twelve-host list: "
             f"{sorted(ai_agent_hosts)}"
         )
     if set(key_only_hosts) != EXPECTED_KEY_ONLY:
@@ -233,7 +232,7 @@ def main() -> int:
         errors.append("the account-password tasks must suppress passwords from logs")
     if "any_errors_fatal: true" not in passwords_text:
         errors.append("the account-password play must abort on the first host that fails")
-    # This play writes to /etc/shadow on all eleven. Both values are supplied at
+    # This play writes to /etc/shadow on all twelve. Both values are supplied at
     # run time; a literal reaching this public repository is a publication
     # failure, and a default that is not empty would set a password nobody
     # chose.
@@ -250,7 +249,7 @@ def main() -> int:
     if "$6$" in passwords_text:
         errors.append("playbooks/account-passwords.yml carries a password hash")
     # An empty value hashes to a valid crypt string, so the play has to refuse
-    # to run rather than set an empty root password on eleven hosts.
+    # to run rather than set an empty root password on twelve hosts.
     if "root_password | length > 0" not in passwords_text:
         errors.append("the account-password play must refuse to run without both credentials")
 

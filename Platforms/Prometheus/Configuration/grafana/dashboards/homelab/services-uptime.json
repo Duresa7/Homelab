@@ -109,7 +109,7 @@
       "description": "The published names, excluding the alert bot's internal health probe.",
       "fieldConfig": {
         "defaults": {
-          "unit": "suffix:/ 19",
+          "unit": "suffix:/ 17",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -120,11 +120,11 @@
               },
               {
                 "color": "orange",
-                "value": 18
+                "value": 16
               },
               {
                 "color": "green",
-                "value": 19
+                "value": 17
               }
             ]
           },
@@ -132,7 +132,7 @@
             "mode": "thresholds"
           },
           "noValue": "no data",
-          "max": 19
+          "max": 17
         },
         "overrides": []
       },

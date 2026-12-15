@@ -1,7 +1,7 @@
 # Access Paths
 
 **Created:** 2026-09-25  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-14
 
 This is how anything reaches the lab: the public, the LAN, me from outside, me at a console, and my agents. Five paths, each with one owner. Figures are from the live readback on 2026-09-24 and 2026-09-25 unless a line says otherwise.
 
@@ -14,7 +14,7 @@ This is how anything reaches the lab: the public, the LAN, me from outside, me a
 | Public ingress | Anyone on the Internet | Cloudflare Tunnel to `edge-01` | `*.alphsec.com` | [External Service Ingress](External-Service-Ingress.md) |
 | Internal HTTPS | LAN clients | Nginx Proxy Manager at `192.168.85.2` | `*.alphasecunited.com` | [Nginx Proxy Manager](../Platforms/Nginx%20Proxy%20Manager/README.md) |
 | Remote access | Me, off the LAN | UniFi `Management Access` WireGuard server | addresses, not names | [UniFi VPN networks](../Infrastructure/Network/UniFi/Configuration/vpn-networks-port-profiles.md) |
-| Remote control | Me, at a device's console | MeshCentral and RustDesk on `docker-blue` | `mesh.alphasecunited.com` | [MeshCentral](../Platforms/MeshCentral/README.md), [RustDesk](../Platforms/RustDesk/README.md) |
+| Remote control | Me, at a device's console | RustDesk on `docker-blue` | addresses, not names | [RustDesk](../Platforms/RustDesk/README.md) |
 | Agent access | My agents on `ubuntu-dev` | The `executor` CLI to Executor Cloud, and `ssh dkadi@<host>` | `api.executor.sh` | [Executor](../Platforms/Executor/README.md) |
 
 The router forwards no ports. Public traffic enters only through the Cloudflare Tunnel. The UniFi WireGuard server listens on the gateway itself.
@@ -50,10 +50,9 @@ One VPN exists. NetBird, the second, came out on 2026-11-12 ([retirement record]
 
 ## Remote control
 
-Both servers run on CT 108 `docker-blue`, `192.168.40.39`, VLAN 40, in `AlphaSec-Core`. Since 2026-11-17 `Allow Internal to docker-blue RustDesk` lets every `Internal` network reach it on TCP and UDP 21115 to 21119 and 443, so RustDesk clients and MeshCentral agents on the LAN reach `docker-blue` directly, not through NPM.
+RustDesk runs on CT 108 `docker-blue`, `192.168.40.39`, VLAN 40, in `AlphaSec-Core`. `Allow Internal to docker-blue RustDesk` lets every `Internal` network reach it on TCP and UDP 21115 to 21119, so RustDesk clients on the LAN reach `docker-blue` directly, not through NPM. The policy also carried 443 for MeshCentral until I retired MeshCentral on 2026-12-14 ([App Retirements](../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md)).
 
-- **MeshCentral** 1.2.6 is a pilot. Browser and agents share TCP 443, published through NPM proxy host 29. Six devices were enrolled on 2026-09-18. `Allow Identity to MeshCentral (Core)` admits HQ-MGT01 and HQ-WS001 from VLAN 65 on TCP 443; the domain controllers are deliberately left out.
-- **RustDesk** `hbbs` and `hbbr` 1.1.16 are the incumbent. They stay until MeshCentral passes its four console tests.
+- **RustDesk** `hbbs` and `hbbr` 1.1.16 are my remote-control servers. MeshCentral ran beside them as a pilot from 2026-09-12 until I retired it on 2026-12-14.
 
 ## Agent access
 

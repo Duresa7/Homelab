@@ -19,7 +19,7 @@ The Last played times come from the Steam manifests. The account was disabled fr
 
 Rainbow Six Siege brought in `Ubisoft Connect` and `Ubisoft Anti-Cheat`, both machine-wide and both installed with it. Nothing is installed from Epic, Riot or the Xbox app. There is no `C:\Riot Games` or `C:\ProgramData\Riot Games\Metadata` folder, so VALORANT, which is in the App Portal catalog, was never installed. `D:` holds only the recycle bin and `System Volume Information`. Games use 243 GB of the 335.2 GB used on `C:`.
 
-Steam itself came from App Portal. I approved it and installed it on 2026-09-20 at 7:17:38 PM ([record](../../Platforms/App%20Portal/Documentation/Change%20Records/Version%200.6.0,%20the%20Agent%20and%20the%20Game%20Catalog%20-%202026-09-20.md)), and the Steam folder is timestamped 7:17:37 PM. **I did not approve any of the four Steam games.** He installed them through the Steam client, starting two minutes after it landed.
+Steam itself came from App Portal. I approved it and installed it on 2026-09-20 at 7:17:38 PM ([record](../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Version%200.6.0,%20the%20Agent%20and%20the%20Game%20Catalog%20-%202026-09-20.md)), and the Steam folder is timestamped 7:17:37 PM. **I did not approve any of the four Steam games.** He installed them through the Steam client, starting two minutes after it landed.
 
 The non-game software he has is Spotify, Discord, Snapchat as a Chrome app, VLC and Firefox. None of it is covered here.
 

@@ -1,7 +1,7 @@
 # Nginx Proxy Manager
 
 **Created:** 2026-07-11  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-14
 
 Nginx Proxy Manager (NPM) is my internal HTTPS front door. It runs on the `docker-network` LXC and serves every internal `*.alphasecunited.com` name with one Let's Encrypt DNS-01 wildcard certificate. It has no public DNS and no WAN ingress. Public traffic goes through Caddy on `edge-01` instead; see [Access Paths](../../Architecture/Access-Paths.md).
 
@@ -29,6 +29,8 @@ Read back on 2026-09-24 unless a row says otherwise.
 
 ## Changes
 
+- 2026-12-14: I moved proxy hosts 10, 13, 26 and 31 to `192.168.40.39` when I moved BookOrbit, Forgejo, CLI Proxy API and Dockhand to `docker-blue`, and deleted host 32 (`appportal`) when I deleted App Portal. NPM then held 18 proxy hosts and `nginx -t` passed. [docker-main Apps Moved to docker-blue](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
+- 2026-12-14: I deleted proxy hosts 36 (`sure`), 28 (`openwebui`) and 29 (`mesh`) through the API when I retired Sure, Open WebUI and MeshCentral. NPM then held 19 proxy hosts, all on certificate 1, and `nginx -t` passed. [App Retirements](../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md).
 - 2026-12-09: I deleted proxy hosts 37 (`executor.alphasecunited.com`) and 38 (`*.executor.apps.alphasecunited.com`) and certificate 2, which only host 38 used, through the API when I retired the self-hosted Executor. Certificate 1 is shared and stays. NPM then held 22 proxy hosts, none forwarding to port 4400, and `https://sure.alphasecunited.com/` still answered through NPM. [Retirement and Move to Executor Cloud](../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).
 - 2026-11-17: I deleted proxy hosts 39 to 42 (`e2b`, `api.e2b`, `sandbox.e2b` and `desktop.e2b.alphasecunited.com`) and certificate 3, which only they used, when I retired E2B. `nginx -t` passed and 24 hosts remain; certificates 1 and 2 are untouched. [Retirement](../../Archive/Platforms/E2B/Documentation/Change%20Records/Retirement%20-%202026-11-17.md).
 - 2026-11-11: I added proxy host 42, `desktop.e2b.alphasecunited.com` to `192.168.80.30:3002` with certificate 3, a viewer for E2B Desktop sandboxes whose advanced configuration sets the sandbox routing headers from the URL path. An unquoted `{15,40}` in its regex failed `nginx -t` (`pcre2_compile() failed: missing closing parenthesis`); NPM took only host 42 offline and the others kept answering. After the fix, noVNC and its WebSocket (`101`) answered through it. [Extra Templates and Disk Growth](../../Archive/Platforms/E2B/Documentation/Change%20Records/Extra%20Templates%20and%20Disk%20Growth%20-%202026-11-11.md).
@@ -41,7 +43,7 @@ Read back on 2026-09-24 unless a row says otherwise.
 
 - 2026-11-01: I deleted Homarr's proxy host 34, `dashboard.alphasecunited.com`, when I retired Homarr. `nginx -t` passed, 24 hosts remain live, and all 24 answered over HTTPS without a gateway error. [Retirement](../../Archive/Platforms/Homarr/Documentation/Change%20Records/Retirement%20-%202026-11-01.md).
 
-- 2026-10-05: I added Sure as proxy host 36 at `sure.alphasecunited.com`, HTTP backend `192.168.40.35:3005`; readback reported nginx online and 25 live hosts. [Deployment](../Sure/Documentation/Change%20Records/Deployment%20-%202026-10-05.md).
+- 2026-10-05: I added Sure as proxy host 36 at `sure.alphasecunited.com`, HTTP backend `192.168.40.35:3005`; readback reported nginx online and 25 live hosts. [Deployment](../../Archive/Platforms/Sure/Documentation/Change%20Records/Deployment%20-%202026-10-05.md).
 
 - 2026-09-27: I added WUD HTTPS as proxy host 35 for the [Homarr integration](../../Archive/Platforms/Homarr/Documentation/Change%20Records/Media%20and%20Infrastructure%20Integrations%20-%202026-09-27.md).
 
@@ -51,10 +53,10 @@ Read back on 2026-09-24 unless a row says otherwise.
 
 - 2026-09-25: a scheduled Dockhand update stopped NPM and could not restart it. Everything behind `192.168.85.2` was down from 3:00 AM to 6:12 AM. I pinned the image to 2.15.1 and set `dockhand.update: "false"`. [Incident](../../Security/Incidents/Nginx%20Proxy%20Manager/Scheduled%20Update%20Stranded%20the%20Proxy%20-%202026-09-25.md).
 - 2026-09-21 to 2026-09-24: Weebarr proxy host 33 was added on 2026-09-21 and was soft-deleted by 2026-09-24. [Archived Weebarr record](../../Archive/Platforms/Weebarr/README.md).
-- 2026-09-19: proxy host 32, `appportal.alphasecunited.com`, forwards to `192.168.40.35:3004`. The UniFi policy `Allow NPM to docker-main web UIs` needed TCP 3004 first. [Record](../App%20Portal/Documentation/Change%20Records/Internal%20HTTPS%2C%20ObiPC%20Enrollment%20and%20the%20First%20Self-Update%20-%202026-09-19.md).
+- 2026-09-19: proxy host 32, `appportal.alphasecunited.com`, forwards to `192.168.40.35:3004`. The UniFi policy `Allow NPM to docker-main web UIs` needed TCP 3004 first. [Record](../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Internal%20HTTPS,%20ObiPC%20Enrollment%20and%20the%20First%20Self-Update%20-%202026-09-19.md).
 - 2026-09-16: removed Portainer proxy host 14.
 - 2026-09-15: replaced Dockge host 30 with Dockhand host 31 (`192.168.40.35:3003`, WebSockets on). [Record](../Dockhand/Documentation/Change%20Records/Dockge%20Replacement%20-%202026-09-15.md).
-- 2026-09-13: proxy host 29, `mesh.alphasecunited.com`, forwards over HTTPS to MeshCentral at `192.168.40.39:443`. It was the first host with an HTTPS backend. [Record](../MeshCentral/Documentation/Change%20Records/Internal%20HTTPS%20Through%20Nginx%20Proxy%20Manager%20-%202026-09-13.md).
+- 2026-09-13: proxy host 29, `mesh.alphasecunited.com`, forwards over HTTPS to MeshCentral at `192.168.40.39:443`. It was the first host with an HTTPS backend. [Record](../../Archive/Platforms/MeshCentral/Documentation/Change%20Records/Internal%20HTTPS%20Through%20Nginx%20Proxy%20Manager%20-%202026-09-13.md).
 - 2026-09-12: retired proxy hosts 24 (`games`) and 25 (`wings`) with the game-01 retirement.
 
 ## Records

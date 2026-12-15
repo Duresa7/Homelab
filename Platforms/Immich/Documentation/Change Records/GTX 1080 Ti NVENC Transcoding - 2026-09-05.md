@@ -8,7 +8,7 @@
 
 ## Change
 
-I moved Immich video transcoding on `docker-main` from CPU to the GTX 1080 Ti in `grey-server`. The GPU path already existed for Ollama: the [Ollama deployment record](../../../Ollama/Documentation/Change%20Records/GTX%201080%20Ti%20and%20Llama%20Deployment%20-%202026-09-04.md) covers the host driver, the seven device nodes passed into LXC 110, the matching user-space driver inside the LXC, and NVIDIA Container Toolkit 1.20.0-1. This change reused all of that and touched only the Immich Compose project and one Immich system setting.
+I moved Immich video transcoding on `docker-main` from CPU to the GTX 1080 Ti in `grey-server`. The GPU path already existed for Ollama: the [Ollama deployment record](../../../../Archive/Platforms/Ollama/Documentation/Change%20Records/GTX%201080%20Ti%20and%20Llama%20Deployment%20-%202026-09-04.md) covers the host driver, the seven device nodes passed into LXC 110, the matching user-space driver inside the LXC, and NVIDIA Container Toolkit 1.20.0-1. This change reused all of that and touched only the Immich Compose project and one Immich system setting.
 
 I took no snapshot. I copied the Compose file before editing it; the copy is at [Backups/docker-main-immich-docker-compose-2026-09-05.yml](../../../../Backups/docker-main-immich-docker-compose-2026-09-05.yml) and I removed it from the host once the change was verified.
 

@@ -1,7 +1,11 @@
 # Internal Proxy Host Inventory
 
 **Created:** 2026-07-22  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-14
+
+On 2026-12-14 I also moved hosts 10 (`booklore`), 13 (`forgejo`), 26 (`aiproxy`) and 31 (`dockhand`) from `192.168.40.35` to `192.168.40.39` when I [moved those apps to docker-blue](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md), changing only `forward_host`; each host kept its port, certificate 1, Force SSL, HTTP/2, WebSocket setting and advanced configuration on readback. I deleted host 32, `appportal.alphasecunited.com`, when I deleted App Portal the same day. The API then listed 18 hosts, all on certificate 1, and `nginx -t` passed.
+
+On 2026-12-14 I deleted host 36, `sure.alphasecunited.com`, host 28, `openwebui.alphasecunited.com`, and host 29, `mesh.alphasecunited.com`, when I [retired Sure, Open WebUI and MeshCentral](../../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md). The API then listed 19 hosts, all on certificate 1, and `nginx -t` passed.
 
 On 2026-12-09 I deleted host 37, `executor.alphasecunited.com`, host 38, `*.executor.apps.alphasecunited.com`, and certificate 2, which only host 38 used, when I [retired the self-hosted Executor](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md). NPM then held 22 proxy hosts, the rows below, and none forwarded to port 4400. I deleted their UniFi DNS records the same day: [Retired MCP Leftovers Cleanup](../../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
 
@@ -29,20 +33,16 @@ Every row uses certificate ID 1, Force SSL, HTTP/2, Block Common Exploits, and W
 | 7 | `qbittorrent.alphasecunited.com` | `192.168.40.42:8080` | HTTP | qBittorrent allows the NPM hostname, Arr hostname `gluetun`, and direct address `192.168.40.42` without disabling Host-header validation. |
 | 8 | `semaphore.alphasecunited.com` | `192.168.40.36:3000` | HTTP | Semaphore advertises this HTTPS web host. |
 | 9 | `immich.alphasecunited.com` | `192.168.40.35:2283` | HTTP | Request buffering is off; body limit is 50,000 MiB; proxy read, proxy send, and response-send timeouts are 600 seconds. |
-| 10 | `booklore.alphasecunited.com` | `192.168.40.35:6060` | HTTP | BookOrbit v3.1.0 replaced BookLore on 2026-09-28; address and upstream unchanged. |
-| 36 | `sure.alphasecunited.com` | `192.168.40.35:3005` | HTTP | Sure 0.7.5-hotfix.1, added 2026-10-05; settings copied from host 34. |
-| 13 | `forgejo.alphasecunited.com` | `192.168.40.35:3000` | HTTP | `ROOT_URL` uses HTTPS; SSH cloning stays on `192.168.40.35`. |
-| 31 | `dockhand.alphasecunited.com` | `192.168.40.35:3003` | HTTP | Dockhand, proxy host 31. HTTPS login and Hawser WebSockets verified; buffering off, read/send timeouts 3,600 seconds. |
+| 10 | `booklore.alphasecunited.com` | `192.168.40.39:6060` | HTTP | BookOrbit replaced BookLore on 2026-09-28; it moved to `docker-blue` on 2026-12-14. |
+| 13 | `forgejo.alphasecunited.com` | `192.168.40.39:3000` | HTTP | `ROOT_URL` uses HTTPS; SSH cloning is on `192.168.40.39:222` since the move to `docker-blue` on 2026-12-14. |
+| 31 | `dockhand.alphasecunited.com` | `192.168.40.39:3003` | HTTP | Dockhand, proxy host 31. HTTPS login and Hawser WebSockets verified; buffering off, read/send timeouts 3,600 seconds. |
 | 15 | `peanut.alphasecunited.com` | `192.168.73.2:8090` | HTTP | Existing application authentication remains in place. |
 | 17 | `wazuh.alphasecunited.com` | `192.168.72.2:443` | HTTPS | NPM connects to Wazuh's existing HTTPS listener. |
 | 18 | `grafana.alphasecunited.com` | `192.168.73.2:3000` | HTTP | Grafana's domain and root URL use the HTTPS name. |
 | 19 | `prometheus.alphasecunited.com` | `192.168.73.2:9090` | HTTP | Prometheus starts with this HTTPS external URL. No added NPM authentication. |
 | 20 | `splunk.alphasecunited.com` | `192.168.72.3:8000` | HTTPS | NPM connects to Splunk Web's existing HTTPS listener. HEC, syslog, and management ports remain direct backend services. |
 | 22 | `ts3-manager.alphasecunited.com` | `192.168.80.118:9000` | HTTP | TS3 Manager keeps its existing application path; TeamSpeak voice, ServerQuery, file-transfer, and Playit ports remain outside NPM. |
-| 26 | `aiproxy.alphasecunited.com` | `192.168.40.35:8317` | HTTP | CLI Proxy API. Request and response buffering and proxy caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. I repointed the upstream from `ubuntu-dev` to `docker-main` on 2026-08-19; five provider auth files and clients are loaded. |
-| 28 | `openwebui.alphasecunited.com` | `192.168.40.35:3002` | HTTP | Authenticated Open WebUI frontend for Ollama. Its HTTPS root is included in the Prometheus blackbox target set. |
-| 29 | `mesh.alphasecunited.com` | `192.168.40.39:443` | HTTPS | MeshCentral on `docker-blue`, proxy host 29, added 2026-09-13. Forwards over HTTPS so the hop to the backend stays encrypted. WebSocket upgrade is on, which both the browser and the agents need. Proxy buffering and caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. |
-| 32 | `appportal.alphasecunited.com` | `192.168.40.35:3004` | HTTP | App Portal on `docker-main`, proxy host 32, added 2026-09-19. Serves the desktop client's API, so it carries a device bearer token and exists to keep that token off the wire in the clear. WebSocket upgrade is off; the client polls. |
+| 26 | `aiproxy.alphasecunited.com` | `192.168.40.39:8317` | HTTP | CLI Proxy API. Request and response buffering and proxy caching are off; proxy read, proxy send, and response-send timeouts are 3,600 seconds. I repointed the upstream from `ubuntu-dev` to `docker-main` on 2026-08-19; five provider auth files and clients are loaded. |
 
 NPM administration stays at `http://192.168.85.2:81` without a domain name.
 
@@ -50,7 +50,7 @@ The implementation and rollback record is [Internal HTTPS Service Onboarding - 2
 
 I replaced host 27 with host 37 on 2026-10-31: [Executor 2 Migration - 2026-10-31](../../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
 
-I added App Portal as proxy host 32 on 2026-09-19: [Internal HTTPS, ObiPC Enrollment and the First Self-Update - 2026-09-19](../../App%20Portal/Documentation/Change%20Records/Internal%20HTTPS%2C%20ObiPC%20Enrollment%20and%20the%20First%20Self-Update%20-%202026-09-19.md).
+I added App Portal as proxy host 32 on 2026-09-19: [Internal HTTPS, ObiPC Enrollment and the First Self-Update - 2026-09-19](../../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Internal%20HTTPS,%20ObiPC%20Enrollment%20and%20the%20First%20Self-Update%20-%202026-09-19.md).
 
 I added Open WebUI as proxy host 28 on 2026-09-05: [Open WebUI Internal HTTPS - 2026-09-05](../Documentation/Change%20Records/Open%20WebUI%20Internal%20HTTPS%20-%202026-09-05.md).
 

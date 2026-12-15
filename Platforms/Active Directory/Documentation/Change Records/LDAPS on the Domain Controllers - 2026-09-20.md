@@ -35,7 +35,7 @@ A leaf certificate trusted directly as a root would have satisfied Schannel (I t
 | Handshake to `HQ-DC01` after the change | TLS 1.3, subject `CN=hq-dc01.ad.alphasecunited.com`, issued by its authority |
 | Handshake to `HQ-DC02` after the change | TLS 1.3, subject `CN=hq-dc02.ad.alphasecunited.com`, issued by its authority |
 | Anonymous rootDSE read over LDAPS from a container on `docker-main` | `result: 0 Success` |
-| Authenticated simple bind over LDAPS | A domain account bound and its group membership was read; see the [App Portal record](../../../App%20Portal/Documentation/Change%20Records/Directory%20Sign-In%20for%20the%20Portal%20-%202026-09-20.md) |
+| Authenticated simple bind over LDAPS | A domain account bound and its group membership was read; see the [App Portal record](../../../../Archive/Platforms/App%20Portal/Documentation/Change%20Records/Directory%20Sign-In%20for%20the%20Portal%20-%202026-09-20.md) |
 | Plain LDAP on 389 from `docker-main` | Still refused; only 636 was opened |
 
 The certificate thumbprints are not published. They are pinned in the App Portal deployment's environment file on `docker-main`, and the two authority certificates are mounted there as a PEM bundle.

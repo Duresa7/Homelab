@@ -1,17 +1,17 @@
 # Dockhand
 
 **Created:** 2026-09-15  
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-14
 
-I run Dockhand on `docker-main` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16.
+I run Dockhand on `docker-blue` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16, and it moved from `docker-main` to `docker-blue` on 2026-12-14; see [Move to docker-blue](#move-to-docker-blue---2026-12-14).
 
-On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. Its editable definition is `/opt/docker/dockhand/stacks/alpha_prod_01/minecraft/compose.yaml` on `docker-main`; the world bind mount is `/opt/docker/minecraft/data` on Alpha. The final deployment succeeded through Hawser and the saved file matches the [platform reference](../Minecraft/Configuration/compose.yaml). Minecraft is excluded from automatic updates. [Deployment and verification](../Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
+On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. Its editable definition is `/opt/docker/dockhand/stacks/alpha_prod_01/minecraft/compose.yaml` on the hub, `docker-blue` since 2026-12-14; the world bind mount is `/opt/docker/minecraft/data` on Alpha. The final deployment succeeded through Hawser and the saved file matches the [platform reference](../Minecraft/Configuration/compose.yaml). Minecraft is excluded from automatic updates. [Deployment and verification](../Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
 
 | Item | Value |
 |---|---|
 | Dockhand | 1.0.51 (`fnsys/dockhand:v1.0.51`, pinned by digest in the hub Compose file), updated and read live on 2026-10-05 |
-| Hub | `docker-main` (CT 110, `192.168.40.35:3003`), local Docker socket |
-| Agents | Hawser Edge 0.2.50 on all six hosts, updated through the six updater helpers and read live on 2026-10-05 |
+| Hub | `docker-blue` (CT 108, `192.168.40.39:3003`), local Docker socket, since 2026-12-14 |
+| Agents | Hawser Edge on six hosts. `docker-main` runs 0.2.54 since 2026-12-14 and `docker-blue` no longer runs an agent; the other five read 0.2.50 on 2026-10-05 |
 | Environments | Seven; `app-01` and Coolify are excluded |
 | Compose projects | 42 imported definitions, counted on 2026-09-16 |
 | Private registry | `forgejo.alphasecunited.com/homelab-images/<image>:stable` |
@@ -19,8 +19,8 @@ On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. I
 
 | Host | Address | Connection | Projects at import, 2026-09-15 | Containers at import |
 |---|---|---|---:|---:|
-| docker-main | 192.168.40.35 | Local Docker socket | 10 | 15 |
-| docker-blue | 192.168.40.39 | Hawser Edge | 7 | 11 |
+| docker-main | 192.168.40.35 | Hawser Edge since 2026-12-14; local Docker socket before | 10 | 15 |
+| docker-blue | 192.168.40.39 | Local Docker socket since 2026-12-14; Hawser Edge before | 7 | 11 |
 | docker-network | 192.168.85.2 | Hawser Edge | 5 | 6 |
 | monitor-01 | 192.168.73.2 | Hawser Edge | 4 | 9 |
 | media-01 | 192.168.40.42 | Hawser Edge | 4 | 11 |
@@ -33,17 +33,25 @@ I retired the six WUD stacks on 2026-09-27 because Dockhand already handles imag
 
 ## Access and configuration
 
-On 2026-09-15 I changed the administrator username and password to my shared application login. I verified a fresh HTTPS login, administrator access, and all seven environments. Authentication remains enabled. NPM proxy host 31 forwards to `http://192.168.40.35:3003` with certificate 1, Force SSL, HTTP/2, and WebSocket upgrades. Internal DNS points the service name to NPM at `192.168.85.2`.
+On 2026-09-15 I changed the administrator username and password to my shared application login. I verified a fresh HTTPS login, administrator access, and all seven environments. Authentication remains enabled. NPM proxy host 31 forwards to `http://192.168.40.39:3003` (`192.168.40.35` until 2026-12-14) with certificate 1, Force SSL, HTTP/2, and WebSocket upgrades. Internal DNS points the service name to NPM at `192.168.85.2`.
 
-The hub runs `/opt/docker/dockhand/compose.yaml`, stores state at `/opt/docker/dockhand/data`, and uses `/opt/docker/dockhand/stacks` for new stack definitions. It mounts the local Docker socket and `/opt/docker` at the same path. The six remote hosts run `/opt/docker/hawser/compose.yaml`. Each agent initiates an authenticated connection to `wss://dockhand.alphasecunited.com/api/hawser/connect` with a host-specific token. The `.env` beside that file still holds the token, but since the cutover the deployed `compose.yaml` carries the resolved value itself; both files are root-owned at mode 0600 on all six hosts. The agents map the service name directly to `192.168.85.2` and publish no listener port. The hub reference remains pinned by digest. Hawser uses `latest` with the companion updater. I retain the [configuration references](Configuration).
+The hub runs `/opt/docker/dockhand/compose.yaml`, stores state at `/opt/docker/dockhand/data`, and uses `/opt/docker/dockhand/stacks` for new stack definitions. It mounts the local Docker socket and `/opt/docker` at the same path. The six remote hosts run `/opt/docker/hawser/compose.yaml`. Each agent initiates an authenticated connection to `wss://dockhand.alphasecunited.com/api/hawser/connect` with a host-specific token. The `.env` beside that file still holds the token, but since the cutover the deployed `compose.yaml` carries the resolved value itself; both files are root-owned at mode 0600 on all six hosts. `docker-main`'s agent, set up on 2026-12-14, has no `.env`: its token is only in `compose.yaml`, at mode 0600. The agents map the service name directly to `192.168.85.2` and publish no listener port. The hub reference remains pinned by digest. Hawser uses `latest` with the companion updater. I retain the [configuration references](Configuration).
 
 ## Existing stack files
 
-I imported all 47 Compose projects on 2026-09-15; 42 remain after removing the five Portainer projects. Dockhand now reads their editable definitions from `/opt/docker/dockhand/stacks/imported/<host>/<project>/compose.yaml` on `docker-main`. I resolved environment files into protected mode-0600 definitions, merged BookLore's override, retained absolute bind and build paths, and enabled the already-running media VPN services in the imported definition. The host directory names use underscores, such as `docker_blue`.
+I imported all 47 Compose projects on 2026-09-15; 42 remain after removing the five Portainer projects. Dockhand now reads their editable definitions from `/opt/docker/dockhand/stacks/imported/<host>/<project>/compose.yaml` on the hub, which is `docker-blue` since 2026-12-14. I resolved environment files into protected mode-0600 definitions, merged BookLore's override, retained absolute bind and build paths, and enabled the already-running media VPN services in the imported definition. The host directory names use underscores, such as `docker_blue`.
 
 I validated each normalized definition against its source with Docker Compose before adoption. Import did not deploy or restart any application. I then created, deployed, read, saved, and removed a disposable stack through Dockhand on every host. All seven tests passed. The 69 existing container IDs, start times, and running states remained unchanged during this preparation.
 
 The imported files are the source for future Dockhand stack edits. Deploying a project through Dockhand also writes its normalized definition over the project's own Compose file. The [registry and agent cutover](Documentation/Change%20Records/Registry%20and%20Agent%20Cutover%20-%202026-09-15.md) did that to eleven of the 42 on 2026-09-15: five application projects and the six Hawser projects. Those eleven are now JSON with their environment files resolved inline, at mode 0600. The other 31 still hold their original YAML at their original modes, and a UI edit does not reach them, so I must reconcile one of those before using it for a later command-line deployment. The copies tracked in this repository stay in the authored YAML form, referencing secrets rather than resolving them, so they are the readable reference and never a byte match for a rewritten host file.
+
+## Move to docker-blue - 2026-12-14
+
+On 2026-12-14 I moved the hub from `docker-main` to `docker-blue`, along with Forgejo, BookOrbit and CLI Proxy API, ahead of [Grey's move to bare-metal Ubuntu](../../Infrastructure/Compute/Galaxy/Documentation/Grey%20Server%20Bare-Metal%20Ubuntu%20Research%20-%202026-12-14.md). First I created a Hawser token for environment 1 through `POST /api/hawser/tokens`, wrote `/opt/docker/hawser/compose.yaml` on `docker-main` (mode 0600, agent name `docker-main`, the same layout as the other agents), changed environment 1 from `socket` to `hawser-edge` through `PUT /api/environments/1`, and started the agent. It connected as `docker-main`, version 0.2.54, and Dockhand listed the host's stacks through it. I also created its stopped `hawser-updater` container.
+
+I then stopped the hub, copied `/opt/docker/dockhand` to `docker-blue` with numeric ownership, changed the published address to `192.168.40.39:3003`, started it, and pointed NPM proxy host 31 at `192.168.40.39`. All seven environments reconnected within a minute. I changed environment 2 from `hawser-edge` to `socket`; its connection test returned Docker 29.9.3 and 10 containers. I deleted the `hawser` stack on environment 2 with files removed (its preview listed no named volumes), revoked the `docker-blue` token through `DELETE /api/hawser/tokens?id=1`, which now reads inactive, and removed the `hawser-updater` container, the agent images and `/opt/docker/hawser` from `docker-blue`.
+
+I removed the `forgejo`, `dockhand` and `bookorbit` stacks from environment 1 with files kept, moved the `forgejo` and `dockhand` definitions from `imported/docker_main/` to `imported/docker_blue/`, and adopted all three on environment 2. The `dockhand` definition now publishes `192.168.40.39:3003`, and I raised its image from the 1.0.48 digest it had kept since the import to the 1.0.51 digest the hub has run since 2026-10-05, so a redeploy from Dockhand no longer downgrades it. Both definitions pass `docker compose config --quiet`. `cli-proxy-api` stays unmanaged. Environment 1 now holds `immich` and `cadvisor`. [docker-main Apps Moved to docker-blue](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
 
 ## Homelab Dashboard retirement
 
@@ -56,6 +64,8 @@ On 2026-11-19 I removed the leftover `netbird` stack from `docker-network`, envi
 On 2026-10-31 I removed the stale `executor` stack from `docker-blue`, environment 2, through the stack API with files removed and volumes kept; Executor 1 had already been removed from the host. I adopted `executor-v2` and `ssh-mcp` from normalized definitions under `imported/docker_blue/`, written root-only at mode 0600 straight from `docker-blue` so their resolved secrets never left the two hosts. Both containers kept running throughout. [Executor 2 Migration](../../Archive/Platforms/Executor/Documentation/Change%20Records/Executor%202%20Migration%20-%202026-10-31.md).
 
 On 2026-12-09 I removed four stacks left by retired services through the stack API, with files removed and volumes kept: `docker-mcp-gateway`, `executor-v2` and `ssh-mcp` on `docker-blue`, and `wazuh-mcp-server` on `security-01`. Each preview listed no named volumes. [Retired MCP Leftovers Cleanup](../../Archive/Operations/Maintenance/Retired%20MCP%20Leftovers%20Cleanup%20-%202026-12-09.md).
+
+On 2026-12-14 I removed the imported `ollama` and `docusaurus` stacks from `docker-main`, environment 1, and `meshcentral` from `docker-blue`, environment 2, through the stack API with files removed and volumes kept, after taking the apps themselves off their hosts. Each delete preview listed only the stack's own folder and no named volume, and each returned `success: true`. Sure was never imported. [App Retirements](../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md).
 
 ## Portainer retirement
 
