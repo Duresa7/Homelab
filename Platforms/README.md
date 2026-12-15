@@ -13,12 +13,12 @@ This directory holds my deployed applications and services, one folder per platf
 | [Active Directory](Active%20Directory/README.md) | HQ-DC01 | The `ad.alphasecunited.com` forest on one Windows Server 2025 domain controller in IDENTITY-A, VLAN 65, since `HQ-DC02` was destroyed on 2026-12-15 |
 | [Ansible](Ansible/README.md) | ansible-01 | ansible-core 2.21.2 and Semaphore 2.19.12: SSH key identities, OS and Compose updates, exporters, host access baseline |
 | [BookLore](BookLore/README.md) | Retired 2026-09-28 | Replaced by BookOrbit; original settings data retained |
-| [BookOrbit](BookOrbit/README.md) | docker-blue | v3.1.0 with PostgreSQL 18.6; 42 books imported, TCP 6060 at the existing BookLore HTTPS address (2026-09-28) |
+| [BookOrbit](BookOrbit/README.md) | docker-main | v3.1.0 with PostgreSQL 18.6; 42 books imported, TCP 6060 at the existing BookLore HTTPS address (2026-09-28) |
 | [Caddy](Caddy/README.md) | edge-01 | Caddy 2.6.2, the public origin behind the Cloudflare Tunnel (cloudflared 2026.10.0), forwarding to Coolify |
 | [CLI Proxy API](CLI%20Proxy%20API/README.md) | docker-main | v8.1.23-homelab.2 at `https://aiproxy.alphasecunited.com` |
 | [Coolify](Coolify/README.md) | app-01, temporarily stopped 2026-10-09 | Coolify 4.4.3 with Traefik 3.7.12; installed services retained |
 | [Discord Alert Bot](Discord%20Alert%20Bot/README.md) | monitor-01 | Posts Grafana and Splunk alerts to `#bots` |
-| [Dockhand](Dockhand/README.md) | docker-blue | Dockhand 1.0.51; manages `docker-blue` through its local socket and six other hosts through Hawser agents |
+| [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages `docker-main` through its local socket and six other hosts through Hawser agents |
 | [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord`, `book-digest` and `unifi` apps, since 2026-12-09 |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |
 | [Immich](Immich/README.md) | docker-main | Immich 3.4.2, photo library with NVENC transcoding on the GTX 1080 Ti |

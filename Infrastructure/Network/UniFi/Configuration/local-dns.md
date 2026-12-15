@@ -59,7 +59,7 @@ The UniFi gateway answers these names for the LAN. Public authoritative DNS stay
 | `prometheus.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `7f58d7e8-de44-40e8-85df-5db552588ba6` | Prometheus through NPM |
 | `ts3-manager.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `fc88af5c-c1bb-4d64-a7f9-68bf1a7edf8c` | TS3 Manager through NPM |
 | `aiproxy.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `ae0c9def-f37a-40d1-b585-8646b83aefae` | CLI Proxy API on `docker-blue` through NPM |
-| `dockhand.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `02405eb4-b5c3-470e-9a9b-473152083d24` | Dockhand on `docker-blue` through NPM proxy host 31 |
+| `dockhand.alphasecunited.com` | A | `192.168.85.2` | 300 | Yes | `02405eb4-b5c3-470e-9a9b-473152083d24` | Dockhand on `docker-main` through NPM proxy host 31 |
 | `grey.alphasecunited.com` | A | `192.168.70.10` | Controller default | Yes | `b61fba3f-6d36-44cc-ac90-e1a8766e0223` | Proxmox GUI on `grey-server` |
 | `purple.alphasecunited.com` | A | `192.168.70.11` | Controller default | Yes | `1cfaef49-edf0-4728-8a78-e41745263277` | Proxmox GUI on `purple-server` |
 | `blue.alphasecunited.com` | A | `192.168.70.12` | Controller default | Yes | `cc463797-ffc8-4792-ac3d-aebc493213e5` | Proxmox GUI on `blue-server` |

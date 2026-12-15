@@ -1,17 +1,17 @@
 # Dockhand
 
 **Created:** 2026-09-15  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
-I run Dockhand on `docker-blue` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16, and it moved from `docker-main` to `docker-blue` on 2026-12-14; see [Move to docker-blue](#move-to-docker-blue---2026-12-14).
+I run Dockhand on `docker-main` at [dockhand.alphasecunited.com](https://dockhand.alphasecunited.com) to manage the Docker hosts in the lab. It replaced Dockge on 2026-09-15 and Portainer on 2026-09-16. It spent 2026-12-14 to 2026-12-15 on `docker-blue`; see [Move to docker-blue](#move-to-docker-blue---2026-12-14) and [Move back to docker-main](#move-back-to-docker-main---2026-12-15).
 
-On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. Its editable definition is `/opt/docker/dockhand/stacks/alpha_prod_01/minecraft/compose.yaml` on the hub, `docker-blue` since 2026-12-14; the world bind mount is `/opt/docker/minecraft/data` on Alpha. The final deployment succeeded through Hawser and the saved file matches the [platform reference](../Minecraft/Configuration/compose.yaml). Minecraft is excluded from automatic updates. [Deployment and verification](../Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
+On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. Its editable definition is `/opt/docker/dockhand/stacks/alpha_prod_01/minecraft/compose.yaml` on the hub, `docker-main`; the world bind mount is `/opt/docker/minecraft/data` on Alpha. The final deployment succeeded through Hawser and the saved file matches the [platform reference](../Minecraft/Configuration/compose.yaml). Minecraft is excluded from automatic updates. [Deployment and verification](../Minecraft/Documentation/Change%20Records/Deployment%20-%202026-10-09.md).
 
 | Item | Value |
 |---|---|
 | Dockhand | 1.0.51 (`fnsys/dockhand:v1.0.51`, pinned by digest in the hub Compose file), updated and read live on 2026-10-05 |
-| Hub | `docker-blue` (CT 108, `192.168.40.39:3003`), local Docker socket, since 2026-12-14 |
-| Agents | Hawser Edge on six hosts. `docker-main` runs 0.2.54 since 2026-12-14 and `docker-blue` no longer runs an agent; the other five read 0.2.50 on 2026-10-05 |
+| Hub | `docker-main` (CT 110, `192.168.40.35:3003`), local Docker socket; on `docker-blue` from 2026-12-14 to 2026-12-15 |
+| Agents | Hawser Edge on six hosts. `docker-blue` runs 0.2.54 since 2026-12-15 and `docker-main` no longer runs one; the other five read 0.2.50 on 2026-10-05 |
 | Environments | Seven; `app-01` and Coolify are excluded |
 | Compose projects | 42 imported definitions, counted on 2026-09-16 |
 | Private registry | `forgejo.alphasecunited.com/homelab-images/<image>:stable` |
@@ -19,8 +19,8 @@ On 2026-10-09 I added the `minecraft` stack to `alpha-prod-01`, environment 6. I
 
 | Host | Address | Connection | Projects at import, 2026-09-15 | Containers at import |
 |---|---|---|---:|---:|
-| docker-main | 192.168.40.35 | Hawser Edge since 2026-12-14; local Docker socket before | 10 | 15 |
-| docker-blue | 192.168.40.39 | Local Docker socket since 2026-12-14; Hawser Edge before | 7 | 11 |
+| docker-main | 192.168.40.35 | Local Docker socket; Hawser Edge from 2026-12-14 to 2026-12-15 | 10 | 15 |
+| docker-blue | 192.168.40.39 | Hawser Edge; local Docker socket from 2026-12-14 to 2026-12-15 | 7 | 11 |
 | docker-network | 192.168.85.2 | Hawser Edge | 5 | 6 |
 | monitor-01 | 192.168.73.2 | Hawser Edge | 4 | 9 |
 | media-01 | 192.168.40.42 | Hawser Edge | 4 | 11 |
@@ -33,13 +33,13 @@ I retired the six WUD stacks on 2026-09-27 because Dockhand already handles imag
 
 ## Access and configuration
 
-On 2026-09-15 I changed the administrator username and password to my shared application login. I verified a fresh HTTPS login, administrator access, and all seven environments. Authentication remains enabled. NPM proxy host 31 forwards to `http://192.168.40.39:3003` (`192.168.40.35` until 2026-12-14) with certificate 1, Force SSL, HTTP/2, and WebSocket upgrades. Internal DNS points the service name to NPM at `192.168.85.2`.
+On 2026-09-15 I changed the administrator username and password to my shared application login. I verified a fresh HTTPS login, administrator access, and all seven environments. Authentication remains enabled. NPM proxy host 31 forwards to `http://192.168.40.35:3003` (`192.168.40.39` from 2026-12-14 to 2026-12-15) with certificate 1, Force SSL, HTTP/2, and WebSocket upgrades. Internal DNS points the service name to NPM at `192.168.85.2`.
 
-The hub runs `/opt/docker/dockhand/compose.yaml`, stores state at `/opt/docker/dockhand/data`, and uses `/opt/docker/dockhand/stacks` for new stack definitions. It mounts the local Docker socket and `/opt/docker` at the same path. The six remote hosts run `/opt/docker/hawser/compose.yaml`. Each agent initiates an authenticated connection to `wss://dockhand.alphasecunited.com/api/hawser/connect` with a host-specific token. The `.env` beside that file still holds the token, but since the cutover the deployed `compose.yaml` carries the resolved value itself; both files are root-owned at mode 0600 on all six hosts. `docker-main`'s agent, set up on 2026-12-14, has no `.env`: its token is only in `compose.yaml`, at mode 0600. The agents map the service name directly to `192.168.85.2` and publish no listener port. The hub reference remains pinned by digest. Hawser uses `latest` with the companion updater. I retain the [configuration references](Configuration).
+The hub runs `/opt/docker/dockhand/compose.yaml`, stores state at `/opt/docker/dockhand/data`, and uses `/opt/docker/dockhand/stacks` for new stack definitions. It mounts the local Docker socket and `/opt/docker` at the same path. The six remote hosts run `/opt/docker/hawser/compose.yaml`. Each agent initiates an authenticated connection to `wss://dockhand.alphasecunited.com/api/hawser/connect` with a host-specific token. The `.env` beside that file still holds the token, but since the cutover the deployed `compose.yaml` carries the resolved value itself; both files are root-owned at mode 0600 on all six hosts. `docker-blue`'s agent, set up again on 2026-12-15, has no `.env`: its token is only in `compose.yaml`, at mode 0600. The agents map the service name directly to `192.168.85.2` and publish no listener port. The hub reference remains pinned by digest. Hawser uses `latest` with the companion updater. I retain the [configuration references](Configuration).
 
 ## Existing stack files
 
-I imported all 47 Compose projects on 2026-09-15; 42 remain after removing the five Portainer projects. Dockhand now reads their editable definitions from `/opt/docker/dockhand/stacks/imported/<host>/<project>/compose.yaml` on the hub, which is `docker-blue` since 2026-12-14. I resolved environment files into protected mode-0600 definitions, merged BookLore's override, retained absolute bind and build paths, and enabled the already-running media VPN services in the imported definition. The host directory names use underscores, such as `docker_blue`.
+I imported all 47 Compose projects on 2026-09-15; 42 remain after removing the five Portainer projects. Dockhand now reads their editable definitions from `/opt/docker/dockhand/stacks/imported/<host>/<project>/compose.yaml` on the hub, `docker-main`. I resolved environment files into protected mode-0600 definitions, merged BookLore's override, retained absolute bind and build paths, and enabled the already-running media VPN services in the imported definition. The host directory names use underscores, such as `docker_blue`.
 
 I validated each normalized definition against its source with Docker Compose before adoption. Import did not deploy or restart any application. I then created, deployed, read, saved, and removed a disposable stack through Dockhand on every host. All seven tests passed. The 69 existing container IDs, start times, and running states remained unchanged during this preparation.
 
@@ -52,6 +52,17 @@ On 2026-12-14 I moved the hub from `docker-main` to `docker-blue`, along with Fo
 I then stopped the hub, copied `/opt/docker/dockhand` to `docker-blue` with numeric ownership, changed the published address to `192.168.40.39:3003`, started it, and pointed NPM proxy host 31 at `192.168.40.39`. All seven environments reconnected within a minute. I changed environment 2 from `hawser-edge` to `socket`; its connection test returned Docker 29.9.3 and 10 containers. I deleted the `hawser` stack on environment 2 with files removed (its preview listed no named volumes), revoked the `docker-blue` token through `DELETE /api/hawser/tokens?id=1`, which now reads inactive, and removed the `hawser-updater` container, the agent images and `/opt/docker/hawser` from `docker-blue`.
 
 I removed the `forgejo`, `dockhand` and `bookorbit` stacks from environment 1 with files kept, moved the `forgejo` and `dockhand` definitions from `imported/docker_main/` to `imported/docker_blue/`, and adopted all three on environment 2. The `dockhand` definition now publishes `192.168.40.39:3003`, and I raised its image from the 1.0.48 digest it had kept since the import to the 1.0.51 digest the hub has run since 2026-10-05, so a redeploy from Dockhand no longer downgrades it. Both definitions pass `docker compose config --quiet`. `cli-proxy-api` stays unmanaged. Environment 1 now holds `immich` and `cadvisor`. [docker-main Apps Moved to docker-blue](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
+
+## Move back to docker-main - 2026-12-15
+
+I called off Grey's bare-metal move on 2026-12-15, so the hub went back to `docker-main` with Forgejo, BookOrbit and CLI Proxy API, reversing the 2026-12-14 steps in the opposite order:
+
+1. I created a Hawser token for environment 2 through `POST /api/hawser/tokens`, written straight into `/opt/docker/hawser/compose.yaml` on `docker-blue` without being printed. The file is `docker-main`'s agent definition with agent name `docker-blue`, root-owned at mode 0600, beside the updater script and an empty `stacks` directory. `PUT /api/environments/2` changed environment 2 to `hawser-edge`. The agent connected as `docker-blue` on 0.2.54, Dockhand listed the host's stacks through it, and I created its stopped `hawser-updater` container.
+2. I stopped the hub at 1:05:48 PM and copied `/opt/docker/dockhand` to `docker-main` with numeric ownership. All 71 files matched by SHA-256. I changed the published address to `192.168.40.35:3003` and started it at 1:06:06 PM. It answered 307 locally. I pointed NPM proxy host 31 at `192.168.40.35`, and within a minute all seven environments reported a fresh `hawserLastSeen` and listed their containers.
+3. `PUT /api/environments/1` changed `docker-main` to `socket` on `/var/run/docker.sock`. The environment test returned Docker 29.9.3 with 12 containers. I deleted the `hawser` stack on environment 1; its preview listed no named volumes and no files Dockhand could delete. `DELETE /api/hawser/tokens?id=7` revoked the `docker-main` token. I removed `/opt/docker/hawser`, both agent images and the `hawser_default` network from `docker-main`.
+4. I released the `forgejo`, `dockhand` and `bookorbit` stacks from environment 2 with files kept, moved the `forgejo` and `dockhand` definitions from `imported/docker_blue/` back to `imported/docker_main/`, changed the `dockhand` definition's address to `192.168.40.35`, and adopted all three on environment 1. Both definitions pass `docker compose config --quiet`. Environment 1 holds `dockhand`, `forgejo`, `bookorbit`, `immich` and `cadvisor`, plus the unmanaged `cli-proxy-api`; environment 2 holds `cadvisor`, `rustdesk` and its `hawser` agent.
+
+The 2026-12-14 `docker-blue` token stays listed as inactive beside the new one. [docker-blue Apps Moved Back to docker-main](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-blue%20Apps%20Moved%20Back%20to%20docker-main%20-%202026-12-15.md).
 
 ## Homelab Dashboard retirement
 

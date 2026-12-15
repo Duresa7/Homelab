@@ -1,7 +1,7 @@
 # Nginx Proxy Manager
 
 **Created:** 2026-07-11  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 
 Nginx Proxy Manager (NPM) is my internal HTTPS front door. It runs on the `docker-network` LXC and serves every internal `*.alphasecunited.com` name with one Let's Encrypt DNS-01 wildcard certificate. It has no public DNS and no WAN ingress. Public traffic goes through Caddy on `edge-01` instead; see [Access Paths](../../Architecture/Access-Paths.md).
 
@@ -29,6 +29,7 @@ Read back on 2026-09-24 unless a row says otherwise.
 
 ## Changes
 
+- 2026-12-15: I moved proxy hosts 10, 13, 26 and 31 back to `192.168.40.35` when BookOrbit, Forgejo, CLI Proxy API and Dockhand returned to `docker-main`. [docker-blue Apps Moved Back to docker-main](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-blue%20Apps%20Moved%20Back%20to%20docker-main%20-%202026-12-15.md).
 - 2026-12-14: I moved proxy hosts 10, 13, 26 and 31 to `192.168.40.39` when I moved BookOrbit, Forgejo, CLI Proxy API and Dockhand to `docker-blue`, and deleted host 32 (`appportal`) when I deleted App Portal. NPM then held 18 proxy hosts and `nginx -t` passed. [docker-main Apps Moved to docker-blue](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-main%20Apps%20Moved%20to%20docker-blue%20-%202026-12-14.md).
 - 2026-12-14: I deleted proxy hosts 36 (`sure`), 28 (`openwebui`) and 29 (`mesh`) through the API when I retired Sure, Open WebUI and MeshCentral. NPM then held 19 proxy hosts, all on certificate 1, and `nginx -t` passed. [App Retirements](../../Operations/Maintenance/App%20Retirements%20-%202026-12-14.md).
 - 2026-12-09: I deleted proxy hosts 37 (`executor.alphasecunited.com`) and 38 (`*.executor.apps.alphasecunited.com`) and certificate 2, which only host 38 used, through the API when I retired the self-hosted Executor. Certificate 1 is shared and stays. NPM then held 22 proxy hosts, none forwarding to port 4400, and `https://sure.alphasecunited.com/` still answered through NPM. [Retirement and Move to Executor Cloud](../../Archive/Platforms/Executor/Documentation/Change%20Records/Retirement%20and%20Move%20to%20Executor%20Cloud%20-%202026-12-09.md).

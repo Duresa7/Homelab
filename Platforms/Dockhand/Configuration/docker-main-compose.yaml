@@ -1,28 +1,15 @@
-name: hawser
+name: dockhand
 services:
-  hawser:
-    image: ghcr.io/finsys/hawser:latest
-    container_name: hawser
-    labels:
-      dockhand.update: "false"
+  dockhand:
+    image: fnsys/dockhand:v1.0.51@sha256:ffba7083c8d28ae7afdc3c30e89ee03d43fa6ee99c335ee25e8cfab8b767f431
+    container_name: dockhand
     restart: unless-stopped
+    ports:
+      - "192.168.40.35:3003:3000"
     environment:
-      DOCKHAND_SERVER_URL: wss://dockhand.alphasecunited.com/api/hawser/connect
-      TOKEN: ${TOKEN}
-      AGENT_NAME: docker-main
-      STACKS_DIR: /opt/docker/hawser/stacks
-    extra_hosts:
-      - "dockhand.alphasecunited.com:192.168.85.2"
+      DATA_DIR: /opt/docker/dockhand/data
+      STACKS_DIR: /opt/docker/dockhand/stacks
+      ORIGIN: https://dockhand.alphasecunited.com
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /opt/docker:/opt/docker
-
-  hawser-updater:
-    image: docker:29-cli
-    container_name: hawser-updater
-    profiles: [maintenance]
-    restart: "no"
-    entrypoint: ["/bin/sh", "/opt/docker/hawser/update-hawser.sh"]
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /opt/docker:/opt/docker:ro

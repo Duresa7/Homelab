@@ -32,16 +32,16 @@ EXPECTED_OS_HOSTS = {
 }
 EXPECTED_COMPOSE_PROJECTS = {
     "docker-main": {
+        "bookorbit": ("/opt/docker/bookorbit", ()),
         "cli-proxy-api": ("/opt/docker/cli-proxy-api", ()),
+        "dockhand": ("/opt/docker/dockhand", ()),
+        "forgejo": ("/opt/docker/forgejo", ()),
         "immich": ("/opt/docker/immich-app", ()),
     },
     "docker-network": {
         "nginx-proxy-manager": ("/opt/docker/nginx-proxy-manager", ()),
     },
     "docker-blue": {
-        "bookorbit": ("/opt/docker/bookorbit", ()),
-        "dockhand": ("/opt/docker/dockhand", ()),
-        "forgejo": ("/opt/docker/forgejo", ()),
         "rustdesk": ("/opt/docker/rustdesk", ()),
     },
     "media-01": {

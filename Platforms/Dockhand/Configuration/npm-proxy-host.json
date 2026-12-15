@@ -3,7 +3,7 @@
   "domain_names": [
     "dockhand.alphasecunited.com"
   ],
-  "forward_host": "192.168.40.39",
+  "forward_host": "192.168.40.35",
   "forward_port": 3003,
   "forward_scheme": "http",
   "certificate_id": 1,
