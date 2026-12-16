@@ -1,7 +1,7 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 
 This inventory maps the workloads on Galaxy's 17 guests since 2026-12-14: nine VMs and eight LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
@@ -148,7 +148,7 @@ Ten containers run since 2026-12-15: Immich's four, Dockhand, Forgejo, BookOrbit
 | Dockhand | v1.0.51 (`fnsys/dockhand:v1.0.51`, digest-pinned) since 2026-10-05; hub for all seven environments; `192.168.40.35:3003`; NPM host 31 |
 | Forgejo | 16.0.7 from `codeberg.org/forgejo/forgejo:16`, HTTP 3000 and SSH 222; also the private registry for the `homelab-images` custom images |
 | BookOrbit | v3.2.0 since 2026-10-05 (digest-pinned), with PostgreSQL 18; TCP 6060; library at `/data/booklore/books` on `hddpool-1` |
-| CLI Proxy API | v8.1.23-homelab.2 since 2026-12-12, my own image with my management panel compiled in, back here on 2026-12-15 after a day on `docker-blue`, with its build tree at `/opt/src/cliproxyapi-custom`; Dockhand does not manage it; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
+| CLI Proxy API | v8.1.23-homelab.3 since 2026-12-15, my own image with my management panel compiled in, built here that day after the service came back from a day on `docker-blue`, with its build tree at `/opt/src/cliproxyapi-custom`; Dockhand does not manage it; Compose under `/opt/docker/cli-proxy-api`; TCP 8317 plus five auxiliary listeners; published internally as `https://aiproxy.alphasecunited.com` |
 | cAdvisor | `ghcr.io/google/cadvisor:latest` on TCP 9101 |
 | Wazuh agent | 4.14.8-1 since 2026-10-05, held; manager ID `021`, enrolled 2026-09-06 after the old agent was found pointing at the manager's pre-migration address. [Re-enrollment record](../../../Platforms/Wazuh/Documentation/Change%20Records/docker-main%20Agent%20Re-enrollment%20-%202026-09-06.md) |
 | Host services | node_exporter on 9100 (systemd), `wazuh-agent`, `php8.2-fpm` |

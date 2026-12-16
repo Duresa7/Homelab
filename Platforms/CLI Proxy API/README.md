@@ -1,7 +1,7 @@
 # CLI Proxy API
 
 **Created:** 2026-08-10  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-16
 
 I run CLI Proxy API as a Docker Compose service on `docker-main`. It spent 2026-12-14 to 2026-12-15 on `docker-blue` while Grey was going to leave Proxmox, and came back when I called that off ([Move Back to docker-main](Documentation/Change%20Records/Move%20Back%20to%20docker-main%20-%202026-12-15.md)); it had moved to `docker-main` from `ubuntu-dev` on 2026-08-19, after its earlier move from `debian-dev` on 2026-08-13. It is available to internal clients at `https://aiproxy.alphasecunited.com`; UniFi resolves that name to Nginx Proxy Manager, and NPM forwards the request to the service's main HTTP listener.
 
@@ -13,7 +13,7 @@ I run CLI Proxy API as a Docker Compose service on `docker-main`. It spent 2026-
 | Compute | Galaxy LXC 110 `docker-main` on `grey-server`; `192.168.40.35` on Personal-A, again since 2026-12-15 |
 | Live Compose path | `/opt/docker/cli-proxy-api` |
 | Container | `cli-proxy-api` |
-| Image | `cliproxyapi-custom:v8.1.23-homelab.2` since 2026-12-12: CLIProxyAPI v8.1.23 with my panel and routing changes, built on `docker-main` from my private `CLIProxyAPI-Custom` repository and copied to `docker-blue` and back with `docker save` and `docker load` on 2026-12-14 and 2026-12-15; the layer digests match. The build tree is at `/opt/src/cliproxyapi-custom` on `docker-main`. Dockhand does not manage the stack, and the label `dockhand.update: "false"` keeps its 3:00 AM updates off the container |
+| Image | `cliproxyapi-custom:v8.1.23-homelab.3` since 2:01 PM EST on 2026-12-15: CLIProxyAPI v8.1.23 with my panel and routing changes, built on `docker-main` from my private `CLIProxyAPI-Custom` repository after the service came back from `docker-blue`. `homelab.2`, live from 2026-12-12 and the image that went to `docker-blue` and back with `docker save` and `docker load`, is still on `docker-main` for rollback. The build tree is at `/opt/src/cliproxyapi-custom` on `docker-main`. Dockhand does not manage the stack, and the label `dockhand.update: "false"` keeps its 3:00 AM updates off the container |
 | Restart policy | `unless-stopped` |
 | Main listener | HTTP on TCP 8317 |
 | Internal URL | `https://aiproxy.alphasecunited.com` |
