@@ -28,6 +28,10 @@
 /Operations/Inventory/SSH Access.md
 /Platforms/Executor/Apps/ssh-access/
 
+# CLI Proxy API stays on local disk, unpublished, from 2026-12-16. History
+# before then is already published and this rule does not retract it.
+/Platforms/CLI Proxy API/
+
 # Intentionally private platform content. The Windows Servers platform was
 # retired on 2026-07-27 and its README moved to the archive on 2026-09-06; the
 # private plan, change record, and evidence beside it stay unpublished.
