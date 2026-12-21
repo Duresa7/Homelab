@@ -36,6 +36,26 @@ policies:
     group_interval: 5m
     repeat_interval: 4h
     routes:
+      # BuildMed, added 2026-12-21. Anything labelled team=buildmed, which is
+      # every rule in buildmed-alerts.yaml and any DatasourceError one of them
+      # raises, goes to the BuildMed Discord's #devops channel and stops here,
+      # so it never reaches #bots. Homelab rules carry no team label and fall
+      # through to the routes below and the root receiver as before.
+      - receiver: buildmed-devops-discord
+        object_matchers:
+          - ["team", "=", "buildmed"]
+        group_by: [alertname]
+        group_wait: 30s
+        group_interval: 5m
+        repeat_interval: 4h
+        continue: false
+        routes:
+          # Date reminders, such as the GitHub token expiry, repeat every three
+          # days rather than every four hours.
+          - receiver: buildmed-devops-discord
+            object_matchers:
+              - ["reminder", "=", "true"]
+            repeat_interval: 72h
       # Update notices are a different rhythm. One message when a host or an
       # image first has something waiting, one when it is patched, and nothing
       # in between: repeat_interval is a year, which in practice means never.

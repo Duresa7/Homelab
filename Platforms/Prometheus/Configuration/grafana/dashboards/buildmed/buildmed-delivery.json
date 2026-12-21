@@ -1,0 +1,492 @@
+{
+  "description": "Live delivery for BuildMed/medsim-unreal from the GitHub data source: PRs landed, PR open-to-landed time, and milestone progress.",
+  "panels": [
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT COUNT(*) AS landed FROM P",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "PRs landed",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "unit": "h"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "median"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT ROUND(open_time / 3600.0, 1) AS hours FROM P",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "Median hours, PR opened to landed",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "showValue": "always"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT DATE_FORMAT(merged_at, '%m-%d') AS day, COUNT(*) AS landed FROM P GROUP BY DATE_FORMAT(merged_at, '%m-%d') ORDER BY day",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "PRs landed per day",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "showValue": "always",
+        "xTickLabelRotation": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT b.bucket, COUNT(p.number) AS prs FROM (SELECT 1 AS o, 'under 1 h' AS bucket UNION ALL SELECT 2, '1-4 h' UNION ALL SELECT 3, '4-12 h' UNION ALL SELECT 4, '12-24 h' UNION ALL SELECT 5, 'over 1 day') b LEFT JOIN P p ON (CASE WHEN p.open_time < 3600 THEN 1 WHEN p.open_time < 14400 THEN 2 WHEN p.open_time < 43200 THEN 3 WHEN p.open_time < 86400 THEN 4 ELSE 5 END) = b.o GROUP BY b.o, b.bucket ORDER BY b.o",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "How long PRs stayed open before landing",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 12
+              },
+              {
+                "color": "red",
+                "value": 24
+              }
+            ]
+          },
+          "unit": "h"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "id": 7,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "showUnfilled": true,
+        "valueMode": "text"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT CONCAT('#', number, ' ', LEFT(title, 50)) AS pr, ROUND(open_time / 3600.0, 1) AS hours FROM P ORDER BY open_time DESC LIMIT 10",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "Slowest 10 PRs (hours open)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-RdYlGr"
+          },
+          "max": 100,
+          "min": 0,
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 5,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "showUnfilled": true,
+        "valueMode": "text"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:issue is:open"
+          },
+          "owner": "BuildMed",
+          "queryType": "Issues",
+          "refId": "IO",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:issue is:closed"
+          },
+          "owner": "BuildMed",
+          "queryType": "Issues",
+          "refId": "IC",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT milestone, ROUND(100.0 * SUM(done) / COUNT(*), 0) AS pct_closed FROM (SELECT milestone, 0 AS done FROM IO UNION ALL SELECT milestone, 1 AS done FROM IC) t WHERE milestone IS NOT NULL AND milestone <> '' GROUP BY milestone HAVING SUM(1 - done) > 0 ORDER BY milestone",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "timeFrom": "2y",
+      "title": "Open milestones: closed of total issues",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "url"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Open PR",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "hours_open"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "h"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 6,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-github-datasource",
+            "uid": "buildmed-github"
+          },
+          "hide": true,
+          "options": {
+            "query": "is:merged",
+            "timeField": 2
+          },
+          "owner": "BuildMed",
+          "queryType": "Pull_Requests",
+          "refId": "P",
+          "repository": "medsim-unreal"
+        },
+        {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "SELECT merged_at AS landed, number AS pr, title, ROUND(open_time / 3600.0, 1) AS hours_open, additions, deletions, url FROM P ORDER BY merged_at DESC",
+          "refId": "B",
+          "type": "sql"
+        }
+      ],
+      "title": "PRs landed",
+      "type": "table"
+    }
+  ],
+  "refresh": "15m",
+  "schemaVersion": 39,
+  "tags": [
+    "buildmed",
+    "delivery"
+  ],
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timezone": "America/New_York",
+  "title": "Delivery",
+  "uid": "buildmed-delivery",
+  "version": 1
+}

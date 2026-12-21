@@ -1,7 +1,7 @@
 # Backups
 
 **Created:** 2026-08-05  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-21
 
 This folder holds config files I copied off a host before editing them. It exists so a host does not have to keep the copy.
 
@@ -31,6 +31,7 @@ This folder holds config files I copied off a host before editing them. It exist
 | [`media-01-sshd-60-hardening-2026-08-15.conf`](media-01-sshd-60-hardening-2026-08-15.conf) | media-01 | 2026-08-15 | [ai-agent account provisioning](../Operations/Maintenance/ai-agent%20Account%20Provisioning%20-%202026-08-15.md) |
 | [`monitor-01-docker-compose-2026-08-10.yml`](monitor-01-docker-compose-2026-08-10.yml) | monitor-01 | 2026-08-10 | [Container stopped after restart](../Platforms/Prometheus/Documentation/Troubleshooting/Container%20Remained%20Stopped%20After%20monitor-01%20Restart%20-%202026-08-10.md) |
 | [`monitor-01-docker-compose-2026-09-02.yml`](monitor-01-docker-compose-2026-09-02.yml) | monitor-01 | 2026-09-02 | [Discord alert bot deployment](../Platforms/Discord%20Alert%20Bot/Documentation/Change%20Records/Deployment%20-%202026-09-02.md) |
+| [`monitor-01-monitoring-docker-compose-2026-12-21.json`](monitor-01-monitoring-docker-compose-2026-12-21.json) | monitor-01 (`/home/dkadi/monitoring/docker-compose.yml`) | 2026-12-21 | [BuildMed Monitoring, Loki and Build Machine Exporters](../Platforms/Prometheus/Documentation/Change%20Records/BuildMed%20Monitoring%2C%20Loki%20and%20Build%20Machine%20Exporters%20-%202026-12-21.md); the rendered JSON form that replaced the versioned YAML on 2026-09-15, with both secrets redacted |
 | [`red-server-nut-ups.conf-2026-08-31`](red-server-nut-ups.conf-2026-08-31) | red-server | 2026-08-31 | [NUT driver restart loop](../Platforms/PeaNUT/Documentation/Troubleshooting/ups01%20NUT%20Driver%20Restart%20Loop%20After%20the%20UPS%20Swap%20-%202026-08-31.md) |
 | [`security-01-sshd-00-ansible-hardening-2026-08-15.conf`](security-01-sshd-00-ansible-hardening-2026-08-15.conf) | security-01 | 2026-08-15 | [Root SSH disabled](../Operations/Maintenance/Root%20SSH%20Disabled%20on%20ansible-01%20and%20security-01%20-%202026-08-15.md) |
 | [`splunk-siem-fstab-2026-08-29`](splunk-siem-fstab-2026-08-29) | splunk-siem | 2026-08-29 | [Root filesystem expansion](../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Root%20Filesystem%20Expansion%20-%202026-08-29.md) |

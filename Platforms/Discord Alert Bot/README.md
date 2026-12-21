@@ -1,9 +1,9 @@
 # Discord Alert Bot
 
 **Created:** 2026-09-02  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-21
 
-I run a small Discord bot that turns Grafana alerts and Splunk alerts into messages in the `#bots` channel, posted by the **Anubis AS** bot user. It is the only contact point Grafana has and the only place Splunk's security searches post. On 2026-09-24 Grafana's provisioning file on `monitor-01` held 24 alert rules and one contact point, the bot. Before the bot existed, every one of the 15 rules then defined evaluated into a receiver named `empty`, so nothing was delivered. Delivery was proven on 2026-09-02 with a firing and a resolved message, and the Splunk path on 2026-09-03 with a real saved search; the ids are in the records.
+I run a small Discord bot that turns Grafana alerts and Splunk alerts into messages in the `#bots` channel, posted by the **Anubis AS** bot user. It is the contact point for every homelab alert in Grafana, BuildMed's alerts having had their own since 2026-12-21, and the only place Splunk's security searches post. On 2026-09-24 Grafana's provisioning file on `monitor-01` held 24 alert rules and one contact point, the bot. Before the bot existed, every one of the 15 rules then defined evaluated into a receiver named `empty`, so nothing was delivered. Delivery was proven on 2026-09-02 with a firing and a resolved message, and the Splunk path on 2026-09-03 with a real saved search; the ids are in the records.
 
 **Owner:** Homelab infrastructure monitoring
 
@@ -26,7 +26,7 @@ I run a small Discord bot that turns Grafana alerts and Splunk alerts into messa
 | Grafana contact point and policy | [contact-points.yaml](../Prometheus/Configuration/grafana/provisioning/alerting/contact-points.yaml) |
 | Splunk senders | the nine searches carrying `action.webhook` in [unifi_insights](../Splunk/Enterprise/Configuration/unifi_insights/default/savedsearches.conf) and [wazuh_insights](../Splunk/Enterprise/Configuration/wazuh_insights/default/savedsearches.conf) |
 | Health probe | `http://alert-bot:8080/health` in the `blackbox` job of [prometheus.yml](../Prometheus/Configuration/prometheus-config/prometheus.yml) |
-| Secrets | Untracked mode-0600 `.env` beside the Compose file, holding `DISCORD_TOKEN`, `DISCORD_CHANNEL_ID` and `ALERT_BOT_SECRET`. Template at [.env.example](../Prometheus/Configuration/.env.example). Both secret values live in the password manager. |
+| Secrets | Untracked mode-0600 `.env` beside the Compose file, holding `DISCORD_TOKEN`, `DISCORD_CHANNEL_ID` and `ALERT_BOT_SECRET`. Template at [.env.example](../Prometheus/Configuration/.env.example). The bot token also lives in the password manager. The shared secret was regenerated on `monitor-01` on 2026-12-21, so any older saved copy is out of date. |
 
 The bot runs as an unprivileged user inside `python:3.13-slim` with `discord.py` 2.x and `aiohttp` 3.x. It needs no privileged Discord intents: posting requires only **Send Messages** and **Embed Links** in the channel.
 
@@ -36,7 +36,7 @@ Discord rejects a whole message when any embed field passes 1024 characters, the
 
 ## Operations
 
-To change what a message looks like, edit `Source/alert_bot.py`, copy it to the deployed path, and run `docker compose up -d --build alert-bot` from `/home/dkadi/monitoring`. Then publish the rebuilt image to Forgejo with Dockhand's push control, so the registry copy matches what runs. To rotate the shared secret, change it in the password manager and in `.env`, then recreate both `alert-bot` and `grafana`, because Grafana reads the value into its provisioning at start. To rotate the bot token, reset it in the Discord developer portal, update the password manager and `.env`, and recreate `alert-bot` alone. If `splunk-siem` ever changes address, change `SPLUNK_SOURCE_IP` in the Compose file and the UniFi policy `Allow splunk-siem to alert bot` together.
+To change what a message looks like, edit `Source/alert_bot.py`, copy it to the deployed path, and run `docker compose up -d --build alert-bot` from `/home/dkadi/monitoring`. Then publish the rebuilt image to Forgejo with Dockhand's push control, so the registry copy matches what runs. To rotate the bot token or the shared secret, follow [Change a Secret in .env](../Prometheus/Documentation/Runbook.md#change-a-secret-in-env). If `splunk-siem` ever changes address, change `SPLUNK_SOURCE_IP` in the Compose file and the UniFi policy `Allow splunk-siem to alert bot` together.
 
 The bot logs one line per posted message with the Discord message id, one warning per rejected request, and a full traceback when Discord refuses an embed. `docker logs alert-bot` is the first place to look when a message did not arrive; a `dropped grafana batch` line means the alerts in it had already been posted in that state. Grafana retries a failed webhook at every `group_interval`, so a bot fault shows up there as the same batch failing on a schedule.
 

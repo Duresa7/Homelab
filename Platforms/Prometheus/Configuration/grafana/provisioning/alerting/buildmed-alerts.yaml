@@ -1,0 +1,289 @@
+# BuildMed alert rules, deployed at
+# /home/dkadi/monitoring/grafana/provisioning/alerting/ on monitor-01.
+# Added 2026-12-21.
+#
+# Every rule here carries `team: buildmed`, which is what the notification
+# policy in contact-points.yaml matches to send it to the BuildMed Discord's
+# #devops channel instead of the homelab alert bot. A DatasourceError raised by
+# one of these rules inherits the label and goes the same way.
+#
+# buildmed-ci came from the Grafana Cloud stack's buildmed-ci group unchanged
+# except for shorter descriptions, the GitHub datasource UID and the added team label. Its two rules
+# read GitHub Actions through the buildmed-github datasource and reduce the
+# runs with SQL expressions, which Grafana 13.4 has enabled.
+#
+# build-machines watches the two Windows workstations through windows_exporter.
+# Both are shut down most nights, so a plain "target down" rule would post
+# every evening. The down rule only fires when a machine drops while its CPU
+# was above 50% in the preceding ten minutes, which is what a crash or power
+# loss mid-build looks like and an idle shutdown does not.
+#
+# credentials holds one reminder: the GitHub token expires on 2027-12-21, and
+# the rule fires 14 days before. The number in its expression is that date as a
+# Unix timestamp (midnight UTC); update it whenever the token is renewed.
+# `reminder: "true"` gives it a three-day repeat instead of four hours.
+apiVersion: 1
+groups:
+- orgId: 1
+  name: buildmed-ci
+  folder: BuildMed
+  interval: 1m
+  rules:
+  - uid: buildmed-main-red
+    title: main is red
+    condition: B
+    data:
+    - refId: A
+      queryType: Workflow_Runs
+      relativeTimeRange:
+        from: 86400
+        to: 0
+      datasourceUid: buildmed-github
+      model:
+        intervalMs: 1000
+        maxDataPoints: 43200
+        options:
+          workflow: ci.yml
+        owner: BuildMed
+        queryType: Workflow_Runs
+        refId: A
+        repository: medsim-unreal
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        expression: SELECT CAST(CASE WHEN conclusion IN ('failure', 'timed_out', 'startup_failure') THEN
+          1 ELSE 0 END AS DOUBLE) AS main_red FROM A WHERE head_branch = 'main' AND event = 'push' AND
+          status = 'completed' ORDER BY created_at DESC LIMIT 1
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: B
+        type: sql
+    noDataState: OK
+    execErrState: Error
+    for: 15m
+    annotations:
+      description: The latest CI run on a push to main failed and nothing has fixed it.
+      runbook_url: https://github.com/BuildMed/medsim-unreal/actions/workflows/ci.yml?query=branch%3Amain
+      summary: main CI has been red for 15+ minutes
+    labels:
+      project: buildmed
+      severity: high
+      team: buildmed
+    isPaused: false
+  - uid: buildmed-landing-failed
+    title: Landing CI failed
+    condition: B
+    data:
+    - refId: A
+      queryType: Workflow_Runs
+      relativeTimeRange:
+        from: 3600
+        to: 0
+      datasourceUid: buildmed-github
+      model:
+        intervalMs: 1000
+        maxDataPoints: 43200
+        options:
+          workflow: ci.yml
+        owner: BuildMed
+        queryType: Workflow_Runs
+        refId: A
+        repository: medsim-unreal
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        expression: SELECT CAST(COUNT(*) AS DOUBLE) AS failed_landings FROM A WHERE event = 'workflow_dispatch'
+          AND conclusion IN ('failure', 'timed_out', 'startup_failure')
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: B
+        type: sql
+    noDataState: OK
+    execErrState: Error
+    annotations:
+      description: The CI run for a pull request about to land failed.
+      runbook_url: https://github.com/BuildMed/medsim-unreal/actions/workflows/ci.yml?query=event%3Aworkflow_dispatch
+      summary: A landing CI run failed in the last hour
+    labels:
+      project: buildmed
+      severity: medium
+      team: buildmed
+    isPaused: false
+- orgId: 1
+  name: build-machines
+  folder: BuildMed
+  interval: 1m
+  rules:
+  - uid: buildmed-build-machine-down
+    title: Build machine went down mid-build
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: bfgnkdi47u5tsa
+      model:
+        refId: A
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        expr: 'last_over_time(max_over_time((1 - avg by (host) (rate(windows_cpu_time_seconds_total{job="windows",mode="idle"}[2m])))[10m:1m])[12h:1m])
+          > 0.5
+
+          and on (host) up{job="windows"} == 0'
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        conditions:
+        - type: query
+          query:
+            params:
+            - A
+          reducer:
+            type: last
+            params: []
+          operator:
+            type: and
+          evaluator:
+            type: gt
+            params:
+            - 0.5
+    noDataState: OK
+    execErrState: Error
+    for: 5m
+    annotations:
+      summary: '{{ $labels.host }} stopped answering while it was busy.'
+      description: windows_exporter on {{ $labels.host }} has been unreachable for 5 minutes, and its
+        CPU was above 50% in the ten minutes before it dropped. That points at a crash, a hang or lost
+        power during a build rather than a normal shutdown. The alert clears when the machine answers
+        again, or 12 hours after it dropped.
+      runbook_url: https://grafana.alphasecunited.com/d/buildmed-build-machines
+    labels:
+      project: buildmed
+      team: buildmed
+      severity: high
+    isPaused: false
+  - uid: buildmed-unreal-drive-low
+    title: Unreal drive low on space
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: bfgnkdi47u5tsa
+      model:
+        refId: A
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        expr: '100 * windows_logical_disk_free_bytes{job="windows",host="jedi-pc",volume="E:"} / windows_logical_disk_size_bytes{job="windows",host="jedi-pc",volume="E:"}
+
+          or
+
+          100 * windows_logical_disk_free_bytes{job="windows",host="andor",volume="D:"} / windows_logical_disk_size_bytes{job="windows",host="andor",volume="D:"}'
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        conditions:
+        - type: query
+          query:
+            params:
+            - A
+          reducer:
+            type: last
+            params: []
+          operator:
+            type: and
+          evaluator:
+            type: lt
+            params:
+            - 15
+    noDataState: OK
+    execErrState: Error
+    for: 15m
+    annotations:
+      summary: '{{ $labels.host }} {{ $labels.volume }} is below 15% free.'
+      description: The Unreal drive {{ $labels.volume }} on {{ $labels.host }} has had less than 15% free
+        space for 15 minutes. A package or cook can fail outright when it runs out.
+      runbook_url: https://grafana.alphasecunited.com/d/buildmed-build-machines
+    labels:
+      project: buildmed
+      team: buildmed
+      severity: medium
+    isPaused: false
+- orgId: 1
+  name: credentials
+  folder: BuildMed
+  interval: 5m
+  rules:
+  - uid: buildmed-github-token-expiry
+    title: GitHub token expires soon
+    condition: B
+    data:
+    - refId: A
+      relativeTimeRange: {from: 600, to: 0}
+      datasourceUid: bfgnkdi47u5tsa
+      model:
+        refId: A
+        editorMode: code
+        instant: true
+        range: false
+        intervalMs: 1000
+        maxDataPoints: 43200
+        expr: (vector(1829347200) - time()) / 86400
+    - refId: B
+      relativeTimeRange: {from: 0, to: 0}
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: threshold
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        conditions:
+        - type: query
+          query: {params: [A]}
+          reducer: {type: last, params: []}
+          operator: {type: and}
+          evaluator: {type: lt, params: [14]}
+    noDataState: OK
+    execErrState: Error
+    for: 0s
+    annotations:
+      summary: The GitHub token behind the BuildMed dashboards and CI alerts expires on 2027-12-21.
+      description: Renew it before then, or the CI alerts stop working. The steps are under "Renew the BuildMed GitHub token" in the Prometheus runbook of the Homelab repository.
+      runbook_url: https://github.com/settings/personal-access-tokens
+    labels:
+      project: buildmed
+      team: buildmed
+      severity: medium
+      reminder: 'true'
+    isPaused: false

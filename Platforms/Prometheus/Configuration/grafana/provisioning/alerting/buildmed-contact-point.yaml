@@ -1,0 +1,41 @@
+# BuildMed contact point, deployed at
+# /home/dkadi/monitoring/grafana/provisioning/alerting/ on monitor-01.
+# Added 2026-12-21.
+#
+# Posts to the BuildMed Discord's #devops channel through the webhook
+# "Grafana (self-hosted)". The webhook URL carries its own token, so it lives in
+# the untracked .env as BUILDMED_DISCORD_WEBHOOK and reaches this file through
+# the Grafana container's environment.
+#
+# The title and message templates came from the Grafana Cloud contact point of
+# the same name. The one change: the link label reads "Open in GitHub" only for
+# a GitHub URL and "Open dashboard" otherwise, since the build-machine rules
+# link to a Grafana dashboard.
+apiVersion: 1
+contactPoints:
+- orgId: 1
+  name: buildmed-devops-discord
+  receivers:
+  - uid: buildmed-devops-discord
+    type: discord
+    disableResolveMessage: false
+    settings:
+      message: '{{ range .Alerts }}{{ if eq .Labels.alertname "DatasourceError" }}{{ if eq .Status "resolved"
+        }}The alert rule "{{ .Labels.rulename }}" is running normally again.{{ else }}⚠️ The alert rule
+        "{{ .Labels.rulename }}" couldn''t run its query (a dashboard or alert setup problem, not a CI
+        failure).{{ end }}
+
+        {{ else if eq .Status "resolved" }}**Fixed:** {{ .Labels.alertname }} has cleared.
+
+        {{ else }}**{{ .Annotations.summary }}**
+
+        {{ .Annotations.description }}
+
+        {{ end }}{{ if .Annotations.runbook_url }}[{{ if match "github\\.com" .Annotations.runbook_url
+        }}Open in GitHub{{ else }}Open dashboard{{ end }}]({{ .Annotations.runbook_url }}){{ end }}
+
+        {{ end }}'
+      title: '{{ if eq .Status "firing" }}🔴{{ else }}✅{{ end }} BuildMed: {{ .CommonLabels.alertname }}{{
+        if eq .Status "resolved" }} (resolved){{ end }}'
+      url: $BUILDMED_DISCORD_WEBHOOK
+      use_discord_username: false

@@ -1,7 +1,7 @@
 # Prometheus TODO
 
 **Created:** 2026-07-13  
-**Last updated:** 2026-10-11
+**Last updated:** 2026-12-21
 
 Five items remain open. The 24-hour Grafana lock baseline closed on 2026-07-27 with one successful SQLite retry and zero terminal error lines. The inert Grafana WAL setting is gone from the repository, the live Compose file and the running container as of 2026-09-02. Twenty-three Grafana alert rules evaluate and route to the Discord alert bot, coloured by class, and delivery is proven in both directions for the infrastructure and updates classes.
 
