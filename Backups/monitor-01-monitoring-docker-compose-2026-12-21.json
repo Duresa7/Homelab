@@ -1,0 +1,216 @@
+{
+  "name": "monitoring",
+  "networks": {
+    "default": {
+      "name": "monitoring_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "alert-bot": {
+      "build": {
+        "context": "/home/dkadi/monitoring/alert-bot",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "container_name": "alert-bot",
+      "entrypoint": null,
+      "environment": {
+        "ALERT_BOT_SECRET": "<REDACTED_ALERT_BOT_SHARED_SECRET>",
+        "DISCORD_CHANNEL_ID": "1495962372936826991",
+        "DISCORD_TOKEN": "<REDACTED_DISCORD_BOT_TOKEN>",
+        "SPLUNK_SOURCE_IP": "192.168.72.3",
+        "TZ": "America/New_York"
+      },
+      "image": "forgejo.alphasecunited.com/homelab-images/alert-bot:stable",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "8080",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped"
+    },
+    "blackbox-exporter": {
+      "command": [
+        "--config.file=/etc/blackbox_exporter/config.yml"
+      ],
+      "container_name": "blackbox-exporter",
+      "entrypoint": null,
+      "image": "prom/blackbox-exporter:latest",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9115,
+          "published": "9115",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/dkadi/monitoring/blackbox.yml",
+          "target": "/etc/blackbox_exporter/config.yml",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "grafana": {
+      "command": null,
+      "container_name": "grafana",
+      "entrypoint": null,
+      "environment": {
+        "ALERT_BOT_SECRET": "<REDACTED_ALERT_BOT_SHARED_SECRET>",
+        "GF_DATE_FORMATS_FULL_DATE": "MMM D, YYYY h:mm:ss a",
+        "GF_DATE_FORMATS_INTERVAL_DAY": "MM/DD",
+        "GF_DATE_FORMATS_INTERVAL_HOUR": "MM/DD h:mm a",
+        "GF_DATE_FORMATS_INTERVAL_MILLISECOND": "h:mm:ss.SSS a",
+        "GF_DATE_FORMATS_INTERVAL_MINUTE": "h:mm a",
+        "GF_DATE_FORMATS_INTERVAL_MONTH": "YYYY-MM",
+        "GF_DATE_FORMATS_INTERVAL_SECOND": "h:mm:ss a",
+        "GF_DATE_FORMATS_INTERVAL_YEAR": "YYYY",
+        "GF_SERVER_DOMAIN": "grafana.alphasecunited.com",
+        "GF_SERVER_PROTOCOL": "http",
+        "GF_SERVER_ROOT_URL": "https://grafana.alphasecunited.com"
+      },
+      "image": "grafana/grafana:latest",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 3000,
+          "published": "3000",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "grafana_data",
+          "target": "/var/lib/grafana",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/home/dkadi/monitoring/grafana/provisioning",
+          "target": "/etc/grafana/provisioning",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/home/dkadi/monitoring/grafana/dashboards",
+          "target": "/etc/grafana/dashboards",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "nut-exporter": {
+      "command": null,
+      "container_name": "nut-exporter",
+      "entrypoint": null,
+      "environment": {
+        "TZ": "America/New_York"
+      },
+      "image": "hon95/prometheus-nut-exporter:latest",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9995,
+          "published": "9995",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped"
+    },
+    "prometheus": {
+      "command": [
+        "--config.file=/etc/prometheus/prometheus.yml",
+        "--storage.tsdb.path=/prometheus",
+        "--web.external-url=https://prometheus.alphasecunited.com"
+      ],
+      "container_name": "prometheus",
+      "entrypoint": null,
+      "image": "prom/prometheus:latest",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9090,
+          "published": "9090",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "always",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/dkadi/monitoring/prometheus-config",
+          "target": "/etc/prometheus",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "prometheus_data",
+          "target": "/prometheus",
+          "volume": {}
+        }
+      ]
+    },
+    "pve-exporter": {
+      "command": null,
+      "container_name": "pve-exporter",
+      "entrypoint": null,
+      "image": "prompve/prometheus-pve-exporter:latest",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9221,
+          "published": "9221",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "user": "1000:1000",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/dkadi/monitoring/pve.yml",
+          "target": "/etc/prometheus/pve.yml",
+          "bind": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "grafana_data": {
+      "name": "monitoring_grafana_data"
+    },
+    "prometheus_data": {
+      "name": "monitoring_prometheus_data"
+    }
+  }
+}

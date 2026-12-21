@@ -1,7 +1,7 @@
 # Dashboard Tooling
 
 **Created:** 2026-08-27  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-21
 
 Every dashboard under `Configuration/grafana/dashboards/` is generated. Do not hand-edit the JSON; change
 the source here and re-run the builder, or the next build overwrites the edit.
@@ -22,6 +22,7 @@ network access and nothing but the standard library.
 | `inventory.py` | The 20 hosts, what each one is, and which collectors it actually runs |
 | `uptime.py` | Service inventory, freshness checks, status bars, sampled uptime and coverage for the Uptime dashboard |
 | `build_dashboards.py` | One function per dashboard, plus `node_dashboard()` for the per-host set |
+| `build_buildmed_dashboard.py` | The BuildMed folder's Build machines board, written to `dashboards/buildmed/`; the other three boards in that folder came from Grafana Cloud and are not generated |
 
 ## Making a change
 

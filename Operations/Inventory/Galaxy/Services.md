@@ -1,7 +1,7 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-21
 
 This inventory maps the workloads on Galaxy's 17 guests since 2026-12-14: nine VMs and eight LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
@@ -88,7 +88,7 @@ All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upg
 | ubuntu-dev | VM 105 | grey-server | Ubuntu development workstation | GNOME Shell 50.1<br>Docker 29.7.2<br>VS Code 1.136.1<br>Node.js 24.19.0 via nvm<br>GitHub CLI 2.98.0<br>Wazuh agent 4.14.8<br>node_exporter 1.10.2<br>Samba (SMB2 to SMB3, TCP 445 on `lo` and `ens18`, shares `ai-agent` and `shared-folder`, Samba user `dkadi`), see [Samba](../../../Platforms/Samba/README.md)<br>Tailscale 1.104.7 (`tag:dev`, Tailscale SSH, MagicDNS) |
 | ansible-01 | LXC 100 | blue-server | Automation and node provisioning | Ansible 14.2.0 / ansible-core 2.21.2<br>Semaphore 2.19.12<br>Galaxy PXE<br>tftpd-hpa 5.2+20240610-3<br>Wazuh agent 4.14.8 |
 | docker-main | LXC 110 | grey-server | Immich and the GPU, Docker apps | Immich 3.4.2<br>Dockhand 1.0.51<br>Forgejo 16.0.7<br>BookOrbit 3.2.0<br>CLI Proxy API 8.1.23<br>Wazuh agent 4.14.8 |
-| monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.15.0<br>Grafana 13.2.3<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
+| monitor-01 | LXC 104 | blue-server | Infrastructure monitoring (`192.168.73.2`, VLAN 73) | Prometheus 3.17.0<br>Grafana 13.4.0<br>Loki 3.7.11<br>Grafana Alloy 1.23.0<br>Proxmox exporter 3.10.1<br>blackbox exporter 0.28.0<br>NUT exporter<br>Discord alert bot<br>PeaNUT 6.0.0<br>cAdvisor 0.60.6<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-network | LXC 107 | blue-server | Network access control plane | Nginx Proxy Manager 2.15.1<br>Hawser Edge 0.2.50<br>Wazuh agent 4.14.8 |
 | docker-blue | LXC 108 | red-server | Remote access | RustDesk hbbs / hbbr 1.1.16<br>Hawser Edge 0.2.54<br>Wazuh agent 4.14.8 |
 | app-01 | VM 116 | purple-server | App platform, temporarily stopped since 2026-10-09; automatic startup disabled | Installed: Coolify 4.4.3<br>Traefik 3.7.12<br>PostgreSQL 15.19 / Redis 7.4.11 / Sentinel 1.0.2<br>cAdvisor 0.60.6<br>node_exporter / Wazuh agent 4.14.8 |
@@ -163,6 +163,8 @@ Ten containers run since 2026-12-15: Immich's four, Dockhand, Forgejo, BookOrbit
 | Proxmox exporter | 3.10.1 on TCP 9221, using `pve-exporter@pve!monitor01` with `PVEAuditor` |
 | blackbox exporter | 0.28.0 on TCP 9115; probes the internal NPM names plus the alert bot's health endpoint |
 | NUT exporter | `hon95/prometheus-nut-exporter:latest` on TCP 9995; scrapes UPS-02 on grey-server; UPS-01 has had no data path since 2026-08-28 |
+| Loki and Alloy | Loki 3.7.11 with 30-day retention and Alloy 1.23.0 shipping every container's log on the host, both on the Compose network with no published port, since 2026-12-21 ([record](../../../Platforms/Prometheus/Documentation/Change%20Records/BuildMed%20Monitoring%2C%20Loki%20and%20Build%20Machine%20Exporters%20-%202026-12-21.md)) |
+| BuildMed monitoring | Folder `BuildMed` in Grafana 13.4.0 since 2026-12-21: four dashboards, five rules routed to the BuildMed Discord's `#devops`, and `windows_exporter` 0.32.2 scraped on Jedi PC and Andor ([record](../../../Platforms/Prometheus/Documentation/Change%20Records/BuildMed%20Monitoring%2C%20Loki%20and%20Build%20Machine%20Exporters%20-%202026-12-21.md)) |
 | Discord alert bot | `forgejo.alphasecunited.com/homelab-images/alert-bot:stable`, container created 2026-09-16; receives Grafana webhooks on TCP 8080 over the Compose network and posts to one Discord channel. Source in [Discord Alert Bot](../../../Platforms/Discord%20Alert%20Bot/README.md) |
 | node_exporter | Debian `prometheus-node-exporter` 1.9.0-1+b4 on TCP 9100, systemd |
 | cAdvisor | 0.60.6 on TCP 9101 |

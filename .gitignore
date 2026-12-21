@@ -965,3 +965,6 @@ admin.env
 
 # Local agent audit notes
 /.audit/
+
+# BuildMed AI-agent dashboard: private data inline. The live copy is on monitor-01.
+/Platforms/Prometheus/Configuration/grafana/dashboards/buildmed/buildmed-ai-agent.json

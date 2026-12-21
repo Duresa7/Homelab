@@ -1,0 +1,78 @@
+# Loki, single binary, deployed at
+# /home/dkadi/monitoring/loki/loki.yml on monitor-01. Added 2026-12-21.
+#
+# Reached only over the Compose network as http://loki:3100: Grafana queries it
+# there and Alloy pushes to it there. Port 3100 is not published on the host,
+# so nothing outside the monitoring stack can read or write logs.
+#
+# Sized for monitor-01 (2 GiB RAM, 20 GiB root filesystem). On 2026-12-21 the
+# host's nine containers wrote about 15 MB of raw JSON log a day between them,
+# most of it Grafana and blackbox_exporter, so 30 days compresses to a few
+# hundred megabytes at most.
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  grpc_listen_port: 9096
+  log_level: warn
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /loki
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+
+schema_config:
+  configs:
+    - from: 2026-12-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+limits_config:
+  # 30 days. The compactor below is what actually deletes expired chunks;
+  # without retention_enabled this value is only advisory.
+  retention_period: 720h
+  reject_old_samples: true
+  reject_old_samples_max_age: 168h
+  ingestion_rate_mb: 4
+  ingestion_burst_size_mb: 8
+  max_query_series: 1000
+  allow_structured_metadata: true
+  volume_enabled: true
+
+compactor:
+  working_directory: /loki/compactor
+  compaction_interval: 10m
+  retention_enabled: true
+  retention_delete_delay: 2h
+  delete_request_store: filesystem
+
+# Keep the in-process caches small; the host has 2 GiB for everything.
+query_range:
+  results_cache:
+    cache:
+      embedded_cache:
+        enabled: true
+        max_size_mb: 50
+
+chunk_store_config:
+  chunk_cache_config:
+    embedded_cache:
+      enabled: true
+      max_size_mb: 50
+
+ruler:
+  enable_api: false
+
+analytics:
+  reporting_enabled: false

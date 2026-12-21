@@ -1,0 +1,35 @@
+# Datasources for the BuildMed folder, deployed at
+# /home/dkadi/monitoring/grafana/provisioning/datasources/ on monitor-01.
+# Added 2026-12-21, when the BuildMed dashboards and CI alerts moved here from
+# the Grafana Cloud stack.
+#
+# Both plugins are installed by GF_PLUGINS_PREINSTALL_SYNC in the Compose file.
+# The UIDs are pinned because the dashboards and the buildmed-ci rules name
+# them; the Cloud UIDs (cg5foduy88ydcc, grafanacloud-infinity) were rewritten
+# to these on import.
+apiVersion: 1
+
+datasources:
+  # GitHub, for CI runs, pull requests and issues in the BuildMed org. The token
+  # is a fine-grained, read-only token (Actions, Contents, Metadata, Pull
+  # requests, Issues) held in the untracked .env and passed into the container
+  # environment; it never appears in this file.
+  - name: buildmed-github
+    uid: buildmed-github
+    type: grafana-github-datasource
+    access: proxy
+    editable: false
+    jsonData:
+      selectedAuthType: personal-access-token
+    secureJsonData:
+      accessToken: $BUILDMED_GITHUB_TOKEN
+
+  # Infinity. The AI-agent dashboard's panels carry their data inline, so this
+  # datasource makes no outbound requests and needs no credential.
+  - name: buildmed-infinity
+    uid: buildmed-infinity
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    editable: false
+    jsonData:
+      auth_method: none

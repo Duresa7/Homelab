@@ -49,6 +49,17 @@ services:
       # this file, then by Grafana into provisioning/alerting/contact-points.yaml
       # as $ALERT_BOT_SECRET. Added 2026-09-02.
       - ALERT_BOT_SECRET=${ALERT_BOT_SECRET}
+      # Plugins for the BuildMed folder, added 2026-12-21. The GitHub data
+      # source feeds the Delivery and DevOps dashboards and the buildmed-ci
+      # rules; Infinity carries the AI-agent dashboard's inline tables. Grafana
+      # installs both at startup and skips them when already present.
+      - GF_PLUGINS_PREINSTALL_SYNC=grafana-github-datasource,yesoreyeram-infinity-datasource
+      # Read-only fine-grained GitHub token for the BuildMed org, read by
+      # provisioning/datasources/buildmed.yaml as $BUILDMED_GITHUB_TOKEN.
+      - BUILDMED_GITHUB_TOKEN=${BUILDMED_GITHUB_TOKEN:-}
+      # Webhook into the BuildMed Discord's #devops channel, read by
+      # provisioning/alerting/buildmed-contact-point.yaml.
+      - BUILDMED_DISCORD_WEBHOOK=${BUILDMED_DISCORD_WEBHOOK}
     volumes:
       - grafana_data:/var/lib/grafana
       # Directory mounts, not single-file mounts, so the inode problem above
@@ -121,6 +132,44 @@ services:
     ports:
       - "8080:8080"
 
+  # Log store, added 2026-12-21. Single binary on the local filesystem with
+  # 30-day retention; see loki/loki.yml. Port 3100 is deliberately not
+  # published: Grafana and Alloy reach it as http://loki:3100 over this
+  # project's network, and nothing outside the stack has a path to it.
+  loki:
+    image: grafana/loki:latest
+    container_name: loki
+    restart: unless-stopped
+    command:
+      - -config.file=/etc/loki/loki.yml
+    volumes:
+      - ./loki:/etc/loki:ro
+      - loki_data:/loki
+    mem_limit: 512m
+
+  # Log shipper, added 2026-12-21. Tails every container on this host through
+  # the Docker socket (read-only) and pushes to Loki; see alloy/config.alloy.
+  # Its UI on 12345 is not published.
+  alloy:
+    image: grafana/alloy:latest
+    container_name: alloy
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./alloy:/etc/alloy:ro
+      - alloy_data:/var/lib/alloy/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    mem_limit: 384m
+    depends_on:
+      - loki
+
 volumes:
   prometheus_data:
   grafana_data:
+  loki_data:
+  alloy_data:

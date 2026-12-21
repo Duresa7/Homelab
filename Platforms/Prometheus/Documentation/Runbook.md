@@ -1,16 +1,17 @@
 # Prometheus Runbook
 
 **Created:** 2026-07-13  
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-21
 
 ## Health Check
 
-On `monitor-01`, the stack is healthy when the Compose project's six containers run, readiness succeeds, the configuration passes `promtool`, and both assertions exit zero. cAdvisor is not one of those six: it is an extra container belonging to the Ansible project at `/opt/docker/cadvisor`, so `docker compose ps` here won't list it. Check it with `docker ps` or through its target in the assertion. Nine containers run on the host altogether, the monitoring six plus cAdvisor, `peanut` and `hawser`; I verified all nine on 2026-09-27.
+On `monitor-01`, the stack is healthy when the Compose project's eight containers run (six until `loki` and `alloy` joined on 2026-12-21), readiness succeeds, the configuration passes `promtool`, and both assertions exit zero. cAdvisor is not one of those six: it is an extra container belonging to the Ansible project at `/opt/docker/cadvisor`, so `docker compose ps` here won't list it. Check it with `docker ps` or through its target in the assertion. Nine containers run on the host altogether, the monitoring six plus cAdvisor, `peanut` and `hawser`; I verified all nine on 2026-09-27.
 
 ```bash
 sudo docker compose -f ~/monitoring/docker-compose.yml ps
 curl -fsS http://127.0.0.1:9090/-/ready
 curl -fsS http://127.0.0.1:3000/api/health
+sudo docker exec grafana wget -qO- http://loki:3100/ready
 sudo docker exec prometheus promtool check config /etc/prometheus/prometheus.yml
 curl -fsS http://127.0.0.1:9090/api/v1/targets | python3 assert_targets.py
 python3 assert_dashboard_queries.py ~/monitoring/grafana/dashboards
@@ -74,6 +75,76 @@ panel-edit and Explore reachable so a query can be read; provisioning still refu
 The alert rules live in `Configuration/grafana/provisioning/alerting/alphasec-united-alerts.yaml`. Change the versioned file first, validate every PromQL expression against the live Prometheus API, upload the file under `~/monitoring/grafana/provisioning/alerting/`, and restart Grafana with `docker restart grafana`. Alerting provisioning is not re-read on an interval, and the authenticated `POST /api/admin/provisioning/alerting/reload` needs the Grafana administrator credential, which the host does not hold; I restarted Grafana for the 2026-09-03, 2026-09-14 and 2026-09-18 rule changes. A clean restart is not the final proof: confirm the Grafana log records `finished to provision alerting`, that all 23 rule UIDs remain present, and that no rule instance holds an evaluation error.
 
 Delivery is `contact-points.yaml` in the same directory: one webhook contact point into the `alert-bot` container and the root policy that routes to it. Its bearer secret is `$ALERT_BOT_SECRET`, which Grafana reads from its environment, which Compose reads from the untracked mode-0600 `.env` beside `docker-compose.yml`. Changing that secret means recreating both `grafana` and `alert-bot`. Do not call a delivery change complete until one throwaway rule has fired and its message has appeared in `#bots`.
+
+## BuildMed Folder
+
+The `BuildMed` folder (UID `buildmed`) has its own dashboard provider, datasources, rules and contact point, set up in [BuildMed Monitoring, Loki and Build Machine Exporters - 2026-12-21](Change%20Records/BuildMed%20Monitoring%2C%20Loki%20and%20Build%20Machine%20Exporters%20-%202026-12-21.md).
+
+- **Routing.** Any rule carrying `team: buildmed` goes to `buildmed-devops-discord`, the BuildMed Discord's `#devops` channel, and never reaches `#bots`. A new BuildMed rule needs that label; a homelab rule must not carry it.
+- **GitHub token.** `BUILDMED_GITHUB_TOKEN` in `.env` is a fine-grained, read-only token on the BuildMed org. It expires on 2027-12-21, and the rule `GitHub token expires soon` posts to `#devops` from 14 days before, repeating every three days. Renewal is [below](#renew-the-buildmed-github-token). A missing or expired token turns both `buildmed-ci` rules into `DatasourceError` alerts in `#devops`.
+- **Build machines.** Jedi PC and Andor run `windows_exporter` as an automatic service on TCP 9182, open only to `192.168.73.2` in each machine's Windows firewall and in the UniFi policy `Allow monitor-01 to build machine windows_exporter`. Regenerate their dashboard with `python3 Tools/build_buildmed_dashboard.py`.
+- **Webhook.** `BUILDMED_DISCORD_WEBHOOK` in `.env` is the `#devops` webhook `Grafana (self-hosted)`. If it is deleted or reset in Discord, put the new URL there and recreate Grafana.
+
+## Change a Secret in .env
+
+Every secret below lives in `/home/dkadi/monitoring/.env` on `monitor-01`, mode 0600. Never print that file. To see which keys it holds, mask the values: `sed 's/=.*/=<masked>/' ~/monitoring/.env`. `docker compose config` and `docker inspect` print the same secrets in full, so do not run them bare; `docker compose config -q` validates without printing.
+
+Define this helper in a `bash` session on `monitor-01`. It prompts without echo, so the value stays out of the screen, the shell history and the process list, and it changes only the named key:
+
+```bash
+cd ~/monitoring
+set_env() {
+  local v; read -rsp "$1: " v; echo
+  [ -n "$v" ] || { echo "empty, nothing changed"; return 1; }
+  ( umask 077; grep -v "^$1=" .env > .env.new; printf '%s=%s\n' "$1" "$v" >> .env.new )
+  mv .env.new .env; stat -c '%a %n' .env
+}
+```
+
+### Rotate the Discord bot token
+
+1. In the Discord developer portal, open the **Anubis AS** application, then **Bot > Reset Token**. The old token stops working at once, so the bot is silent until step 3.
+2. Save the new token in the password manager.
+3. On `monitor-01`: `set_env DISCORD_TOKEN`, paste, then `sudo docker compose up -d --no-deps alert-bot`. Grafana does not use this value.
+4. `sudo docker logs --since 2m alert-bot` must show `discord ready as Anubis AS`, and `sudo docker ps --filter name=alert-bot` must read `healthy`.
+5. In Grafana, open **Alerting > Contact points > discord-bot**, send a test, and confirm it appears in `#bots`.
+
+### Rotate the alert-bot shared secret
+
+Grafana and the bot must hold the same value, so both are recreated together.
+
+1. On `monitor-01`, generate the value straight into `.env`, so it is never shown. A password manager copy is optional, since the value can always be regenerated.
+
+   ```bash
+   cd ~/monitoring
+   ( umask 077; cp -p .env .env.rollback
+     grep -v '^ALERT_BOT_SECRET=' .env > .env.new
+     { printf 'ALERT_BOT_SECRET='; openssl rand -hex 32; } >> .env.new )
+   mv .env.new .env; stat -c '%a %n' .env
+   ```
+
+2. `sudo docker compose up -d --no-deps alert-bot grafana`.
+3. Wait for `curl -fsS http://127.0.0.1:3000/api/health` to answer and for `alert-bot` to read `healthy`.
+4. Send the same `discord-bot` contact point test and confirm it appears in `#bots`. A mismatch shows as `rejected webhook` in `sudo docker logs alert-bot`.
+5. If the test fails, restore with `mv .env.rollback .env` and repeat step 2. If it passes, `rm .env.rollback`.
+
+Last rotated on 2026-12-21.
+
+Splunk needs no change: `/splunk` checks the source address, not this secret.
+
+### Renew the BuildMed GitHub token
+
+The current token expires on 2027-12-21.
+
+1. At `https://github.com/settings/personal-access-tokens`, regenerate the token, or create a fine-grained one with BuildMed as resource owner and read-only Actions, Contents, Metadata, Pull requests and Issues. Give it no write permission.
+2. On `monitor-01`: `set_env BUILDMED_GITHUB_TOKEN`, paste, then `sudo docker compose up -d --no-deps grafana`.
+3. Check that `GET /api/datasources/uid/buildmed-github/health` returns `Data source is working`, that the DevOps dashboard fills, and that `main is red` and `Landing CI failed` evaluate without an error.
+4. In `buildmed-alerts.yaml`, set the new expiry in the `buildmed-github-token-expiry` rule: the timestamp in `expr`, from `date -u -d 2027-12-21 +%s` with the new date, and the date in the summary and the file header. Upload it and run `sudo docker restart grafana`.
+5. Update the expiry date in this runbook, and delete the old token in GitHub if it was not regenerated in place.
+
+## Logs
+
+Loki keeps 30 days of every container's output on `monitor-01`, shipped by Alloy. Query it in Grafana's Explore with the `loki` datasource, for example `{container="grafana"} |= "error"`. Neither container publishes a port; from the host, reach Loki through another container, as in the health check above. `sudo du -sh /var/lib/docker/volumes/monitoring_loki_data` shows its disk use, which was 2.9 MB on the first day.
 
 ## Silence Alerts for Planned Downtime
 

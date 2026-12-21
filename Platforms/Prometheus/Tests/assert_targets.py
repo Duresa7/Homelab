@@ -62,6 +62,13 @@ EXPECTED_TARGETS = {
     # NUT, UPS-02 on grey-server. UPS-01 left monitoring on 2026-08-31 after
     # its disconnected data cable made the exporter target permanently down.
     "http://nut-exporter:9995/nut?target=192.168.70.10%3A3493": ("nut", "grey-server"),
+    # windows_exporter on the BuildMed build machines, added 2026-12-21. Both are
+    # workstations that are shut down most nights, so down here is often routine.
+    "http://192.168.50.241:9182/metrics": ("windows", "jedi-pc"),
+    "http://192.168.50.102:9182/metrics": ("windows", "andor"),
+    # Loki and Alloy self-metrics over the Compose network, added 2026-12-21.
+    "http://loki:3100/metrics": ("loki", "monitor-01"),
+    "http://alloy:12345/metrics": ("alloy", "monitor-01"),
 }
 
 # The internal service names probed through NPM, plus the alert bot. Host label is absent; the

@@ -161,6 +161,40 @@ scrape_configs:
       - target_label: __address__
         replacement: blackbox-exporter:9115
 
+  # --------------------------------------------------------------- windows
+  # windows_exporter 0.32.2 on the two BuildMed build machines, added
+  # 2026-12-21. Both sit in Secure (VLAN 50): the UniFi policy "Allow
+  # monitor-01 to build machine windows_exporter" opens TCP 9182 from
+  # 192.168.73.2 only, and each machine's Windows firewall rule
+  # "windows_exporter 9182 from monitor-01" admits only that address too.
+  # Both are workstations that are shut down most nights, so `up` here going
+  # to 0 is routine; the BuildMed alert only fires when one drops while busy.
+  # `unreal_drive` names the volume that holds the Unreal work tree.
+  - job_name: windows
+    static_configs:
+      - targets: ["192.168.50.241:9182"]
+        labels: {host: jedi-pc, role: build-machine, unreal_drive: "E:"}
+      - targets: ["192.168.50.102:9182"]
+        labels: {host: andor, role: build-machine, unreal_drive: "D:"}
+    # The gpu collector also reports memory per process. Engine time is kept,
+    # since GPU utilisation is computed from it; the per-process memory series
+    # churn with every short-lived process and nothing reads them.
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: windows_gpu_process_.*
+        action: drop
+
+  # ------------------------------------------------------------------ logs
+  # Loki and Alloy self-metrics over the Compose network, added 2026-12-21.
+  - job_name: loki
+    static_configs:
+      - targets: ["loki:3100"]
+        labels: {host: monitor-01, role: monitoring}
+  - job_name: alloy
+    static_configs:
+      - targets: ["alloy:12345"]
+        labels: {host: monitor-01, role: monitoring}
+
   # ------------------------------------------------------------ prometheus
   # Self-scrape, so target health, scrape duration and TSDB growth are queryable
   # from the dashboard rather than only from the Prometheus UI.

@@ -1,0 +1,16 @@
+# Loki datasource, deployed at
+# /home/dkadi/monitoring/grafana/provisioning/datasources/ on monitor-01.
+# Added 2026-12-21. Loki is reached over the Compose network only; it has no
+# published port. Alloy on the same host ships every container's logs to it.
+apiVersion: 1
+
+datasources:
+  - name: loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    isDefault: false
+    editable: false
+    jsonData:
+      maxLines: 1000
