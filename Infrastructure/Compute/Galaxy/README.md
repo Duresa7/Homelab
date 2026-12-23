@@ -1,9 +1,9 @@
 # Galaxy Proxmox Cluster
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-23
 
-Galaxy is my five-node Proxmox VE 9.2.11 cluster. It runs 13 VMs, six LXCs and three templates on node-local storage, with no shared storage and no HA resources. This folder owns the bridges, the two-link Corosync setup, the storage references, the Datacenter firewall, and the cluster's change and troubleshooting records.
+Galaxy is my five-node Proxmox VE 9.3.1 cluster. It holds seven VMs and eight LXCs on node-local storage, with no shared storage and no HA resources. This folder owns the bridges, the two-link Corosync setup, the storage references, the Datacenter firewall, and the cluster's change and troubleshooting records.
 
 ![Galaxy cluster: five Proxmox nodes on MGMT-A and Cluster-Net, with per-node storage and guests](../../../Assets/Diagrams/galaxy-cluster.svg)
 
@@ -34,6 +34,7 @@ UniFi owns the VLAN, zone, switch-port and gateway policy records under [Infrast
 
 | Date | Record |
 | --- | --- |
+| 2026-12-23 | [PVE 9.3.1 Update and Node Reboots](Documentation/Change%20Records/PVE%209.3.1%20Update%20and%20Node%20Reboots%20-%202026-12-23.md) |
 | 2026-12-14 | [Guest Retirements](Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md) |
 | 2026-11-15 | [VS Code Tunnel Repair on ubuntu-dev and Andor-ParrotOS-PC](Documentation/Change%20Records/VS%20Code%20Tunnel%20Repair%20on%20ubuntu-dev%20and%20Andor-ParrotOS-PC%20-%202026-11-15.md) |
 | 2026-11-11 | [e2b-01 Provisioning](../../../Archive/Infrastructure/Compute/Galaxy/Documentation/Change%20Records/e2b-01%20Provisioning%20-%202026-11-11.md) |

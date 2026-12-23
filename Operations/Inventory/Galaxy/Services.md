@@ -1,13 +1,17 @@
 # Galaxy Services
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-23
 
 This inventory maps the workloads on Galaxy's 17 guests since 2026-12-14: nine VMs and eight LXCs. I read the versions below from the running services on 2026-09-24 and 2026-09-25, through SSH Manager, from each service's version endpoint, its OCI image label, or its package manager. On 2026-09-24 Prometheus scraped 57 targets across seven jobs with all 57 up, the Wazuh manager listed 15 remote agents with all 15 active, and six Docker hosts ran a Hawser Edge agent for Dockhand. A version marked with an earlier date is the last reading I have.
 
 I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%20Repairs%20-%202026-10-07.md): docker-main and security-01 serve upstream node_exporter 1.9.0 with their distro units masked; the unused NUT monitors on Red and Grey are masked, and Grey still serves UPS-02 telemetry.
 
 ## Recent changes
+
+- 2026-12-23: I replaced the patched NVIDIA 580.159.03 driver with stock 580.196.11 on `grey-server` and in `docker-main`, and fixed the boot unit. `docker-main` then started by itself after a Grey reboot with Immich's GPU encoding and machine learning working. [NVIDIA 580.196.11 and Boot Fix](../../../Platforms/Immich/Documentation/Change%20Records/NVIDIA%20580.196.11%20and%20Boot%20Fix%20-%202026-12-23.md).
+
+- 2026-12-23: I upgraded all five Proxmox nodes to PVE 9.3.1 and rebooted each onto kernel `7.0.14-36-pve`, shutting down running guests cleanly before each node upgraded. `docker-main` was offline after Grey's reboot until `nvidia-smi` created the missing NVIDIA device nodes; all ten containers and GPU passthrough recovered. [PVE 9.3.1 node reboots](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/PVE%209.3.1%20Update%20and%20Node%20Reboots%20-%202026-12-23.md).
 
 - 2026-12-15: I destroyed `HQ-DC02` and `HQ-MGT01` after backing both up; Windows Admin Center, the Azure Arc agent, the Action1 Deployer and the Entra Cloud Sync agent went with `HQ-MGT01`. [HQ-DC02 and HQ-MGT01 Retirement](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md).
 - 2026-12-15: I trimmed Splunk on `splunk-siem` (own retention cut, the broken flow feed removed, Enterprise Security disabled), then moved the VM to Red and shut it down. [Splunk record](../../../Platforms/Splunk/Enterprise/Documentation/Change%20Records/Retention%20Cut%2C%20Flow%20Feed%20Removed%20and%20Enterprise%20Security%20Disabled%20-%202026-12-15.md).
@@ -70,15 +74,15 @@ I verified the October 7 [service repairs](../../Maintenance/Service%20Failure%2
 
 ## Cluster State
 
-All five nodes report `pve-manager/9.2.21` after the 2026-10-05 node package upgrade, keep their lowercase `.galaxy` FQDN, and quorum holds at five votes. The [2026-10-07 package updates](../../Maintenance/OS%20Package%20Updates%20-%202026-10-07.md) installed kernel `7.0.14-22-pve` on every node except Green. Purple booted it during the 2026-10-15 [NIC outage recovery](../../../Security/Incidents/Galaxy/Purple%20Server%20NIC%20Transmit%20Hang%20-%202026-10-14.md), and Red during the [offload reboot check](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/nic0%20Offloads%20Disabled%20on%20Purple,%20Green%20and%20Red%20-%202026-10-15.md#after-reboot-verification) the same morning. Blue still runs `7.0.14-20-pve` from the [2026-10-06 reboots](../../Maintenance/Fleet%20Reboots%20-%202026-10-06.md), and `grey-server` still runs `7.0.14-8-pve`. [Fleet update](../../Maintenance/Fleet%20Update%20-%202026-10-05.md).
+All five nodes report `pve-manager/9.3.1` on kernel `7.0.14-36-pve` after the [2026-12-23 PVE 9.3.1 update](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/PVE%209.3.1%20Update%20and%20Node%20Reboots%20-%202026-12-23.md), keep their lowercase `.galaxy` FQDN, and hold quorum at five of five votes.
 
-| Node | FQDN | PVE | Running kernel (2026-10-15) | Newest installed kernel (2026-10-15) |
+| Node | FQDN | PVE | Running kernel (2026-12-23) | Newest installed kernel (2026-12-23) |
 | --- | --- | --- | --- | --- |
-| grey-server | `grey-server.galaxy` | 9.2.21 | `7.0.14-8-pve` | `7.0.14-22-pve` |
-| purple-server | `purple-server.galaxy` | 9.2.21 | `7.0.14-22-pve` | `7.0.14-22-pve` |
-| blue-server | `blue-server.galaxy` | 9.2.21 | `7.0.14-20-pve` | `7.0.14-22-pve` |
-| red-server | `red-server.galaxy` | 9.2.21 | `7.0.14-22-pve` | `7.0.14-22-pve` |
-| green-server | `green-server.galaxy` | 9.2.21 | `7.0.14-20-pve` | `7.0.14-20-pve` |
+| grey-server | `grey-server.galaxy` | 9.3.1 | `7.0.14-36-pve` | `7.0.14-36-pve` |
+| purple-server | `purple-server.galaxy` | 9.3.1 | `7.0.14-36-pve` | `7.0.14-36-pve` |
+| blue-server | `blue-server.galaxy` | 9.3.1 | `7.0.14-36-pve` | `7.0.14-36-pve` |
+| red-server | `red-server.galaxy` | 9.3.1 | `7.0.14-36-pve` | `7.0.14-36-pve` |
+| green-server | `green-server.galaxy` | 9.3.1 | `7.0.14-36-pve` | `7.0.14-36-pve` |
 
 ## Guest Workloads
 

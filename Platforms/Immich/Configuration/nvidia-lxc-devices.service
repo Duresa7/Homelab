@@ -10,6 +10,8 @@ ExecStart=/sbin/modprobe nvidia
 ExecStart=/sbin/modprobe nvidia-modeset
 ExecStart=/sbin/modprobe nvidia-uvm
 ExecStart=/usr/bin/nvidia-modprobe -c 0 -u -m
+# nvidia-modprobe -u creates only the UVM nodes; nvidia-smi creates nvidia0, nvidiactl and nvidia-caps
+ExecStart=/usr/bin/nvidia-smi
 RemainAfterExit=yes
 
 [Install]

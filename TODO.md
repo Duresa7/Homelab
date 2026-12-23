@@ -1,7 +1,7 @@
 # Homelab TODO
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-23
 
 This file is my central backlog and index. It holds active priorities plus links to system backlogs; implementation steps stay in the owning system's TODO. I keep closed work in [Completed Work](COMPLETED.md).
 
@@ -23,8 +23,6 @@ This file is my central backlog and index. It holds active priorities plus links
 - [ ] **Put `green-server` on a UPS.** Since 2026-11-11 it runs `HQ-DC01`, which holds every FSMO role, and `security-01`, and it is the one node of Grey, Green and Red with no battery behind it; `UPS-02` read 19% load on 2026-08-31. Also decide `onboot` for both guests and whether `HQ-DC02` runs permanently. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Moves%20to%20Green%20and%20Red%20-%202026-11-11.md#open-items).
 
 - [ ] **Finish the `win11-dev` leftovers.** Forget its client in the UniFi UI to drop the `192.168.40.117` reservation; delete or repoint `WINDOWS_RUNNER` on `Duresa7/app-portal` and remove the offline `windows-x64-1` runner. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/win11-dev%20Removal%20-%202026-11-11.md#open-items).
-
-- [ ] **Install `proxmox-default-headers` on `grey-server`.** Kernel packages arrive without headers, so DKMS doesn't build the GTX 1080 Ti driver, and `docker-main` won't start after the next kernel reboot. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/PVE%209.2.26%20Update%20and%20Node%20Reboots%20-%202026-11-06.md#open-items).
 
 - [x] **Sign in the agent clients on ubuntu-dev to Executor 2.** Both Claude Code profiles, all three Codex profiles, Copilot CLI and Antigravity signed in on 2026-10-31, and I connected my other two PCs myself. [Clients](Platforms/Executor/README.md#clients).
 

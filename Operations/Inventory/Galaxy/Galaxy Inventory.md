@@ -1,11 +1,13 @@
 # Galaxy Inventory
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-23
 
 This index points to the living records that hold Galaxy's current state. On 2026-11-11 the cluster held five nodes, 13 VMs, six LXCs and three templates; 13 guests were running and `kali-pen`, `hermes-01`, `app-01`, `HQ-DC02`, `HQ-MGT01` and `HQ-WS001` were stopped. Since 2026-11-11 `green-server` holds `HQ-DC01` and `security-01`, and `red-server` holds `hermes-01` beside `media-01`. `grey-server` gained VM 113 `e2b-01` the same evening; I destroyed it on 2026-11-17, which left 12 VMs, and added VM 114 `docker-admin` on 2026-11-19, which made 13. On 2026-12-14 I destroyed `kali-pen`, `docker-admin`, `HQ-WS001` and `hermes-01`, which leaves nine VMs beside eight LXCs and the three templates. No guest is an HA resource and there is no shared storage.
 
 ## Recent changes
+
+- 2026-12-23: I upgraded all five nodes from PVE 9.2.26 to PVE 9.3.1 and rebooted each onto kernel `7.0.14-36-pve`, Grey last, after shutting down running guests cleanly. `docker-main` failed to auto-start on Grey because `nvidia-lxc-devices.service` did not create `/dev/nvidia0`, `/dev/nvidiactl` or `/dev/nvidia-caps/nvidia-cap{1,2}`; running `nvidia-smi` created the nodes and CT 110 came back with GPU access and all ten containers healthy. The boot unit was fixed the same evening with [NVIDIA 580.196.11](../../../Platforms/Immich/Documentation/Change%20Records/NVIDIA%20580.196.11%20and%20Boot%20Fix%20-%202026-12-23.md). `red-server` reset at 4:56 PM while I was working on the network and power, and `splunk-siem` is off on purpose for now. [PVE 9.3.1 node reboots](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/PVE%209.3.1%20Update%20and%20Node%20Reboots%20-%202026-12-23.md).
 
 - 2026-12-15: I set VM 105 `ubuntu-dev` on Grey to 22 GiB and 8 vCPUs and restarted it from Grey to apply them. [ubuntu-dev 22 GiB and 8 vCPU](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/ubuntu-dev%2022%20GiB%20and%208%20vCPU%20-%202026-12-15.md).
 - 2026-12-14: I destroyed VM 102 `kali-pen`, VM 114 `docker-admin` and VM 310 `HQ-WS001` on Grey and VM 112 `hermes-01` on Red, with every volume. Galaxy holds nine VMs. [Guest Retirements](../../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md).

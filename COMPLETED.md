@@ -1,12 +1,13 @@
 # Completed Work
 
 **Created:** 2026-08-09  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-23
 
 This is my public history of work closed from [TODO.md](TODO.md): one line per item, newest first, with a link to the record that holds the detail. Active priorities, scheduled work, and system backlogs stay in that file.
 
 ## Completed
 
+- [x] 2026-12-23: [NVIDIA 580.196.11 and boot fix](Platforms/Immich/Documentation/Change%20Records/NVIDIA%20580.196.11%20and%20Boot%20Fix%20-%202026-12-23.md). `proxmox-default-headers` installed on `grey-server`, the patched GTX 1080 Ti driver replaced with NVIDIA's stock build, and `docker-main` confirmed starting by itself after a reboot.
 - [x] 2026-12-15: [docker-blue apps moved back to docker-main](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/docker-blue%20Apps%20Moved%20Back%20to%20docker-main%20-%202026-12-15.md). With Grey staying on Proxmox, BookOrbit, Forgejo, Dockhand and [CLI Proxy API](Platforms/CLI%20Proxy%20API/Documentation/Change%20Records/Move%20Back%20to%20docker-main%20-%202026-12-15.md) returned to `docker-main`; Dockhand reaches `docker-blue` through a Hawser agent again.
 - [x] 2026-12-15: Grey bare-metal Ubuntu migration cancelled before install day. Grey stays a Proxmox node with `ubuntu-dev` and `docker-main`; the guest and app retirements, and the Splunk trim made along the way stand, and I deleted the Jedi PC backups while keeping the `jedi-backups` storage ([plan](Infrastructure/Compute/Galaxy/Documentation/Grey%20Server%20Bare-Metal%20Ubuntu%20Research%20-%202026-12-14.md), [backup record](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md#migration-cancelled)).
 - [x] 2026-12-15: [HQ-DC02 and HQ-MGT01 retired](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/HQ-DC02%20and%20HQ-MGT01%20Retirement%20-%202026-12-15.md). Both backed up to `jedi-backups` and destroyed; their UniFi DNS record, three firewall policies and Identity addresses removed; Windows Admin Center and Azure Arc archived. The Active Directory side was left as it was.
