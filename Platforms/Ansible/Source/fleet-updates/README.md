@@ -1,7 +1,7 @@
 # Fleet Updates
 
 **Created:** 2026-07-20  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-19
 
 I run two playbooks from `ansible-01` to keep the Linux fleet current. `os-update.yml` patches packages through apt or dnf, and `docker-compose-update.yml` pulls new images and recreates the compose stacks. Both use the same `ansible` account, the same key, and the same inventory style as `ssh-key-automation` next door.
 
@@ -52,7 +52,7 @@ Each stack is pinned by `project_name` taken from `docker compose ls`, not from 
 
 ## Floating image tags are the intended policy
 
-Most managed projects track floating tags rather than fixed versions, and that's deliberate. Taking the newest image is the reason this play exists. On docker-main, Immich follows `release`, and CLI Proxy API runs my locally built image with `pull_policy: never`, so a fleet run only restarts it on the image already there. Nginx Proxy Manager on docker-network has been pinned to 2.15.1 since the 2026-09-25 incident, so a fleet run reconciles it without moving it. On monitor-01, Prometheus, Grafana, the Proxmox exporter, blackbox exporter, NUT exporter, and PeaNUT also run `:latest`. Stateful dependencies keep the application-supported references in their live Compose files: Immich's Valkey and PostgreSQL follow the Compose file attached to the current Immich release. BookOrbit, Dockhand and Ollama are pinned by digest, so a fleet run only moves them when I change the pin.
+Most managed projects track floating tags rather than fixed versions, and that's deliberate. Taking the newest image is the reason this play exists. On docker-main, Immich follows `v4` through `IMMICH_VERSION` in its `.env`, and CLI Proxy API runs my locally built image with `pull_policy: never`, so a fleet run only restarts it on the image already there. Nginx Proxy Manager on docker-network has been pinned to 2.15.1 since the 2026-09-25 incident, so a fleet run reconciles it without moving it. On monitor-01, Prometheus, Grafana, the Proxmox exporter, blackbox exporter, NUT exporter, and PeaNUT also run `:latest`. Stateful dependencies keep the application-supported references in their live Compose files: Immich's Valkey and PostgreSQL follow the Compose file attached to the current Immich release. BookOrbit, Dockhand and Ollama are pinned by digest, so a fleet run only moves them when I change the pin.
 
 Be clear about what that buys and costs. A scheduled run can land a new major release without me reading its notes first, including on the monitoring stack that watches the rest of the fleet. The `--wait` behavior and the `ps --all` assertion are what catch it: a project whose containers don't come back running and healthy fails the play loudly instead of leaving a half-started stack. What they can't catch is an image that starts cleanly and behaves differently, such as a Grafana major that changes how a datasource or dashboard resolves.
 

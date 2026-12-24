@@ -1,7 +1,7 @@
 # Platforms
 
 **Created:** 2026-07-09  
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-19
 
 This directory holds my deployed applications and services, one folder per platform. Versions are the live readback of 2026-09-24 and 2026-09-25 unless the row says otherwise. Retired platforms are in the [Archive](../Archive/README.md).
 
@@ -21,7 +21,7 @@ This directory holds my deployed applications and services, one folder per platf
 | [Dockhand](Dockhand/README.md) | docker-main | Dockhand 1.0.51; manages `docker-main` through its local socket and six other hosts through Hawser agents |
 | [Executor](Executor/README.md) | Executor Cloud | The `executor` CLI on `ubuntu-dev`, signed in to Executor Cloud with the `cloudflare`, `discord`, `book-digest` and `unifi` apps, since 2026-12-09 |
 | [Galaxy PXE](Galaxy%20PXE/README.md) | ansible-01 | Bare-metal provisioning for Galaxy Proxmox nodes |
-| [Immich](Immich/README.md) | docker-main | Immich 3.4.2, photo library with NVENC transcoding on the GTX 1080 Ti |
+| [Immich](Immich/README.md) | docker-main | Immich 4.0.0, photo library with NVENC transcoding on the GTX 1080 Ti |
 | [Media Stack](Media%20Stack/README.md) | media-01 | Jellyfin 12.2.0, Seerr 3.5.0, Sonarr, Radarr, Prowlarr, FlareSolverr and qBittorrent behind Gluetun |
 | [Microsoft Intune](Microsoft%20Intune/README.md) | Cloud | Device management for the `alphasecunited.com` tenant |
 | [Minecraft](Minecraft/README.md) | alpha-prod-01 | Vanilla Java Edition 26.3 through Dockhand; TCP 25565 on the LAN and `minecraft.alphasecunited.com` through the retained Playit tunnel |
