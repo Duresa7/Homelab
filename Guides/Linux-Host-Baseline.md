@@ -1,7 +1,7 @@
 # Linux Host Baseline Walkthrough
 
 **Created:** 2026-07-20  
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-24
 
 ## What This Guide Covers
 
@@ -19,7 +19,7 @@ CT 107 `docker-network` is the reference host I copy key files from.
 
 - Hypervisor console access.
 - A hostname, address, gateway, DNS server, and time zone.
-- The five admin device public keys: `<JEDI_PC_PUBLIC_KEY>`, `<MACBOOK_AIR_PUBLIC_KEY>`, `<ANDOR_PUBLIC_KEY>`, `<UBUNTU_DEV_PUBLIC_KEY>` and `<TITUS_PUBLIC_KEY>`.
+- The six admin device public keys: `<JEDI_PC_PUBLIC_KEY>`, `<MACBOOK_AIR_PUBLIC_KEY>`, `<ANDOR_PUBLIC_KEY>`, `<UBUNTU_DEV_PUBLIC_KEY>`, `<TITUS_PUBLIC_KEY>` and `<ROOKIE_PUBLIC_KEY>`.
 - A password for root, kept for the console only.
 
 ## How the Pieces Fit Together
@@ -66,13 +66,14 @@ ssh-ed25519 <MACBOOK_AIR_PUBLIC_KEY> mac-air3-dkadi
 ssh-ed25519 <ANDOR_PUBLIC_KEY> andor
 ssh-ed25519 <UBUNTU_DEV_PUBLIC_KEY> ai-agent@ubuntu-dev
 ssh-ed25519 <TITUS_PUBLIC_KEY> titus-macbook-air
+ssh-ed25519 <ROOKIE_PUBLIC_KEY> rookie
 ```
 
-`jedi-pc` is Jedi PC, `mac-air3-dkadi` is the MacBook Air M3, `andor` is Andor, `ai-agent@ubuntu-dev` is the `ai-agent` account on `ubuntu-dev`, and `titus-macbook-air` is the Titus MacBook Air. A key my password manager generates has no comment, so I add the device name by hand when I paste it in. Every Linux host carries the same file, which makes a stray key easy to spot with `ssh-keygen -lf`.
+`jedi-pc` is Jedi PC, `mac-air3-dkadi` is the MacBook Air M3, `andor` is Andor, `ai-agent@ubuntu-dev` is the `ai-agent` account on `ubuntu-dev`, `titus-macbook-air` is the Titus MacBook Air, and `rookie` is Rookie, my MSI laptop. A key my password manager generates has no comment, so I add the device name by hand when I paste it in. Every Linux host carries the same file, which makes a stray key easy to spot with `ssh-keygen -lf`.
 
 Set `/home/dkadi/.ssh` to `0700`, the file to `0600`, and both to `dkadi` ownership. `sshd` refuses a key file that other accounts can write to, and it says so only in its own log.
 
-Jedi PC holds its private key in my password manager's SSH agent, not in a file, so a login from it works from my desktop session with the password manager unlocked and fails from a remote session on that PC, which cannot reach the agent. The Titus MacBook Air's key was made in the password manager too. Andor and `ubuntu-dev` keep theirs as files. I test new hosts from `ubuntu-dev`.
+Jedi PC holds its private key in my password manager's SSH agent, not in a file, so a login from it works from my desktop session with the password manager unlocked and fails from a remote session on that PC, which cannot reach the agent. The Titus MacBook Air's key was made in the password manager too. Andor, `ubuntu-dev` and Rookie keep theirs as files. I test new hosts from `ubuntu-dev`.
 
 ### Step 4: Disable Password and Root SSH
 

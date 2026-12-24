@@ -14,7 +14,7 @@ Specifications and power for my physical equipment: five Galaxy nodes, my workst
 | [Andor](Workstations/Andor.md) | Windows 11 Pro admin desktop since 2026-11-25, on Secure, VLAN 50, with Jedi PC's access; a workgroup machine, not a domain member. It ran Parrot Security as Andor-ParrotOS-PC from 2026-10-11, on ObiPC's hardware, and is tracked as a separate machine from ObiPC |
 | [Titus MacBook Air](Workstations/Titus%20MacBook%20Air.md) | Apple M1 Mac on Secure, VLAN 50, a tagged tailnet device that runs a T3 Code server; key-only SSH and passwordless sudo since 2026-12-09 |
 | [MacBook Air M3](Workstations/MacBook%20Air%20M3.md) | My daily laptop on Secure, VLAN 50, at 192.168.50.22; key-only SSH, passwordless sudo, Tailscale and the Executor CLI since 2026-12-10 |
-| [Rookie](Workstations/Rookie.md) | MSI Pulse GL66 laptop running Windows 11 Pro on Secure, VLAN 50, at 192.168.50.200; SSH with my admin keys since 2026-12-24, renamed from AHMED-MSI-GL66 the same day |
+| [Rookie](Workstations/Rookie.md) | MSI Pulse GL66 laptop running Windows 11 Pro on Secure, VLAN 50, at 192.168.50.200; an admin device with Andor's access since 2026-12-24, renamed from AHMED-MSI-GL66 the same day |
 | [Power equipment](Power.md) | UPS models, inventory identifiers, connected loads and NUT monitoring |
 
 ## Dated records

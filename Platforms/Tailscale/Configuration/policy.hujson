@@ -8,31 +8,34 @@
     "tag:dev": ["autogroup:admin"],
     "tag:router": ["autogroup:admin"],
     "tag:andor": ["autogroup:admin"],
-    "tag:titus": ["autogroup:admin"]
+    "tag:titus": ["autogroup:admin"],
+    "tag:rookie": ["autogroup:admin"]
   },
   "grants": [
     // my own devices reach each other (Jedi PC -> aperture)
     {"src": ["autogroup:member"], "dst": ["autogroup:self"], "ip": ["*"]},
-    // my devices reach the servers, ubuntu-dev, Andor, Titus and the subnet routers
-    {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:andor", "tag:titus", "tag:router"], "ip": ["*"]},
+    // my devices reach the servers, ubuntu-dev, Andor, Titus, Rookie and the subnet routers
+    {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:andor", "tag:titus", "tag:rookie", "tag:router"], "ip": ["*"]},
     // my devices reach the routed LAN: UniFi gear and DNS, and NPM for the web apps
     {"src": ["autogroup:member"], "dst": ["192.168.1.0/24", "192.168.85.2/32"], "ip": ["*"]},
-    // ubuntu-dev, Andor and Titus reach the servers and the routers on SSH only. Andor is shared
+    // ubuntu-dev, Andor, Titus and Rookie reach the servers and the routers on SSH only. Andor is shared
     // with a standard local account; a Windows Firewall rule on Andor blocks that account
     // from the tailnet, since Tailscale only sees the machine
-    {"src": ["tag:dev", "tag:andor", "tag:titus"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]},
-    // ubuntu-dev reaches the T3 Code server on Andor and Titus, directly and through tailscale serve
-    {"src": ["tag:dev"], "dst": ["tag:andor", "tag:titus"], "ip": ["tcp:3773", "tcp:443"]},
-    // Andor links to the T3 Code server on Titus
-    {"src": ["tag:andor"], "dst": ["tag:titus"], "ip": ["tcp:3773", "tcp:443"]},
-    // ubuntu-dev and Andor reach Titus's own OpenSSH (key-only); the macOS app cannot run Tailscale SSH
-    {"src": ["tag:dev", "tag:andor"], "dst": ["tag:titus"], "ip": ["tcp:22"]},
+    {"src": ["tag:dev", "tag:andor", "tag:titus", "tag:rookie"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]},
+    // ubuntu-dev reaches Andor, Titus and Rookie on TCP 3773 and 443, directly and through tailscale serve
+    {"src": ["tag:dev"], "dst": ["tag:andor", "tag:titus", "tag:rookie"], "ip": ["tcp:3773", "tcp:443"]},
+    // Andor and Rookie reach Titus on the same two ports
+    {"src": ["tag:andor", "tag:rookie"], "dst": ["tag:titus"], "ip": ["tcp:3773", "tcp:443"]},
+    // Andor and Titus reach Rookie on the same two ports
+    {"src": ["tag:andor", "tag:titus"], "dst": ["tag:rookie"], "ip": ["tcp:3773", "tcp:443"]},
+    // ubuntu-dev, Andor and Rookie reach Titus's own OpenSSH (key-only); the macOS app cannot run Tailscale SSH
+    {"src": ["tag:dev", "tag:andor", "tag:rookie"], "dst": ["tag:titus"], "ip": ["tcp:22"]},
     // ubuntu-dev reaches my MacBook Air M3's own OpenSSH (key-only) away from home too
     {"src": ["tag:dev"], "dst": ["dkadi-mb-air3"], "ip": ["tcp:22"]}
   ],
   "ssh": [
     {"action": "accept", "src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:router"], "users": ["root", "autogroup:nonroot"]},
-    {"action": "accept", "src": ["tag:dev", "tag:andor", "tag:titus"], "dst": ["tag:server", "tag:router"], "users": ["root", "autogroup:nonroot"]}
+    {"action": "accept", "src": ["tag:dev", "tag:andor", "tag:titus", "tag:rookie"], "dst": ["tag:server", "tag:router"], "users": ["root", "autogroup:nonroot"]}
   ],
   "autoApprovers": {
     "routes": {
@@ -48,6 +51,10 @@
     {"src": "tag:titus", "accept": ["tag:server:22", "tag:router:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "tag:andor:3773", "192.168.1.1:443", "192.168.85.2:443"]},
     {"src": "tag:dev", "accept": ["dkadi-mb-air3:22"], "deny": ["dkadi-mb-air3:3773", "dkadi-mb-air3:443", "dkadi-mb-air3:5900"]},
     {"src": "tag:andor", "deny": ["dkadi-mb-air3:22"]},
-    {"src": "tag:titus", "deny": ["dkadi-mb-air3:22"]}
+    {"src": "tag:titus", "deny": ["dkadi-mb-air3:22"]},
+    {"src": "tag:dev", "accept": ["tag:rookie:3773", "tag:rookie:443"], "deny": ["tag:rookie:22", "tag:rookie:3389"]},
+    {"src": "tag:andor", "accept": ["tag:rookie:3773", "tag:rookie:443"], "deny": ["tag:rookie:22", "tag:rookie:3389"]},
+    {"src": "tag:titus", "accept": ["tag:rookie:3773", "tag:rookie:443"], "deny": ["tag:rookie:22", "tag:rookie:3389"]},
+    {"src": "tag:rookie", "accept": ["tag:server:22", "tag:router:22", "tag:titus:3773", "tag:titus:443", "tag:titus:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "tag:andor:22", "tag:andor:3773", "dkadi-mb-air3:22", "192.168.1.1:443", "192.168.85.2:443"]}
   ]
 }

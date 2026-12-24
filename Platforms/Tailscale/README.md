@@ -1,7 +1,7 @@
 # Tailscale
 
 **Created:** 2026-11-26  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-24
 
 Tailscale is my remote-access overlay. Devices join one tailnet, the hosted coordination server hands each one keys, its peer list and the policy, and traffic then runs device to device over WireGuard, falling back to Tailscale's DERP relays only when no direct path exists. I use it for Tailscale SSH: from any of my devices I type `ssh root@grey-server` and the policy file, not an SSH key, decides whether the login is allowed. Two subnet routers carry the gear that cannot run Tailscale.
 
@@ -17,7 +17,7 @@ Since 2026-11-26 every running Linux server I meant to include is on it. The Uni
 | Split DNS | `alphasecunited.com` to 192.168.1.1, the UniFi gateway |
 | Subnet routes | `192.168.1.0/24` and `192.168.85.2/32`, from both routers, auto-approved, SNAT on |
 | Management | The admin console, or the Tailscale app on my Executor Cloud organization, which wraps the Tailscale API (devices, keys, policy, DNS) |
-| HTTPS | On since 2026-11-30, for `tailscale serve` on Andor only: `https://andor.<REDACTED_TAILNET>.ts.net` proxies to the T3 Code server on `127.0.0.1:3773`, reachable only inside the tailnet. Every certificate puts the machine's full name, tailnet name included, in the public Certificate Transparency logs, so I issue one only where I need it |
+| HTTPS | On since 2026-11-30, for `tailscale serve` on Andor: `https://andor.<REDACTED_TAILNET>.ts.net` proxies to the T3 Code server on `127.0.0.1:3773`, reachable only inside the tailnet. Rookie has a certificate too since 2026-12-24, for `https://rookie.<REDACTED_TAILNET>.ts.net`, also tailnet-only. Every certificate puts the machine's full name, tailnet name included, in the public Certificate Transparency logs, so I issue one only where I need it |
 | Tailnet Lock | Off, by decision for now |
 | Auth keys | Every rollout join key was single-use or revoked. One older key remains: `Executor MCP`, created 2026-11-19 with the Executor app's OAuth client, reusable, untagged, not pre-approved, expiring 2027-02-17 |
 
@@ -49,6 +49,7 @@ Read from the API on 2026-11-26.
 | Andor | Windows 11 admin desktop, shared, up only while I am signed in | `tag:andor` | 100.91.148.97 | 192.168.50.102 |
 | Titus | MacBook Air M1, `Tailscale.app` 1.106.4, joined 2026-12-09 | `tag:titus` | 100.116.207.71 | 192.168.50.135 |
 | dkadi-mb-air3 | [MacBook Air M3](../../Infrastructure/Hardware/Workstations/MacBook%20Air%20M3.md), my daily laptop, `Tailscale.app` 1.106.4, joined 2026-12-10, key expiry on (expires 2027-06-08) | mine | 100.107.51.31 | 192.168.50.22 |
+| Rookie | [MSI laptop](../../Infrastructure/Hardware/Workstations/Rookie.md), Windows 11, 1.106.6, joined 2026-12-24, up only while I am signed in | `tag:rookie` | 100.99.134.15 | 192.168.50.200 |
 
 Tagged machines have key expiry disabled, which Tailscale sets for them. `app-01` is not on the tailnet yet because it was powered off. `docker-admin` left with `tailscale logout` when I destroyed it on 2026-12-14, and `hermes-01` was destroyed the same day without ever joining ([Guest Retirements](../../Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md)). `edge-01`, the AD servers and the household networks stay off on purpose. I add the Pixel myself, with key expiry on because it travels. The MacBook Air M3 joined that way on 2026-12-10, signed in from its own app as one of my devices, and the API reports `keyExpiryDisabled: false`. Andor joined on 2026-11-30 as `tag:andor`, not as one of my devices, because a second local account uses it: [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md).
 
@@ -58,11 +59,13 @@ Tagged machines have key expiry disabled, which Tailscale sets for them. `app-01
 |---|---|---|---|
 | My devices (`autogroup:member`) | each other (`autogroup:self`) | n/a | n/a |
 | My devices | `tag:server`, `tag:dev`, `tag:router`, every port | `root`, any non-root user | `accept` |
-| My devices | `tag:andor`, every port | n/a, Windows has no Tailscale SSH server | n/a |
+| My devices | `tag:andor` and `tag:rookie`, every port | n/a, Windows has no Tailscale SSH server | n/a |
 | My devices | `192.168.1.0/24` and `192.168.85.2/32` through a router | n/a | n/a |
-| ubuntu-dev (`tag:dev`) and Andor (`tag:andor`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
+| ubuntu-dev (`tag:dev`), Andor (`tag:andor`) and Rookie (`tag:rookie`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
 | ubuntu-dev | `tag:andor` on TCP 3773 and 443 only, the T3 Code server there, directly and through `tailscale serve` | n/a | n/a |
 | ubuntu-dev and Andor | `tag:titus` on TCP 3773 and 443 (T3 Code) and TCP 22 (its own OpenSSH, key-only) | n/a | n/a |
+| Rookie | `tag:titus` on TCP 3773, 443 and 22 (its own OpenSSH, key-only) | n/a | n/a |
+| ubuntu-dev, Andor and Titus | `tag:rookie` on TCP 3773 and 443 only | n/a | n/a |
 | Titus (`tag:titus`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
 | ubuntu-dev | the MacBook Air M3, through the `hosts` alias `dkadi-mb-air3` = 100.107.51.31, on TCP 22 only: its own OpenSSH, key-only | n/a | n/a |
 
@@ -82,6 +85,7 @@ Tailscale SSH answers only on each host's 100.x address. OpenSSH, its keys, ssh-
 | ubuntu-dev | `--ssh --accept-dns=true --accept-routes=false` |
 | Routers | `--advertise-routes=192.168.1.0/24,192.168.85.2/32 --ssh --accept-dns=false --accept-routes=false` |
 | Andor | `--advertise-tags=tag:andor --hostname=andor --accept-routes=false`, unattended off |
+| Rookie | `--advertise-tags=tag:rookie --hostname=rookie --accept-routes=false`, unattended off |
 | MacBook Air M3 | Signed in from `Tailscale.app`; **Use Tailscale subnets** on (`RouteAll: true`) because it travels; DNS on (`CorpDNS: true`); no Tailscale SSH server, which the macOS app cannot run |
 
 Route acceptance stays off on every Linux host so a machine on the LAN keeps its own subnet off the tailnet. On Windows the client uses subnet routes by default. Jedi PC and Andor are always at home, so **Use Tailscale subnets** is off on both: by hand on Jedi PC, and on Andor through the `UseTailscaleSubnets` machine policy. Since 2026-12-01 Andor is on the tailnet only while I am signed in to Windows as `dures`. The tray app starts from my own Startup folder, the other account is denied read and execute on `C:\Program Files\Tailscale`, and machine policies keep the client's settings out of reach: [Andor Client Limited to My Account](Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). The full policy list is in [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#rejoined-as-a-tagged-machine).
