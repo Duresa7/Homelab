@@ -7,6 +7,8 @@ This file is my central backlog and index. It holds active priorities plus links
 
 ## Inbox
 
+- [ ] **Build Home Assistant and the Surface wall display.** HAOS VM on `green-server` on IoT (20), and the Surface Pro rebuilt with Ubuntu Frame and `linux-surface` as a kiosk on Trusted (10). [Plan](Platforms/Home%20Assistant/Documentation/Change%20Plans/HAOS%20and%20Surface%20Kiosk%20Deployment.md).
+
 - [ ] **Finish the 2026-12-14 app retirements.** Remove the Mesh Agent from the MacBook Air M3, the Surface Pro and ObiPC, and point Handy's post-processing away from the retired Ollama endpoint. [Open items](Operations/Maintenance/App%20Retirements%20-%202026-12-14.md#open-items).
 
 - [ ] **Finish the 2026-12-14 guest retirements.** Forget the UniFi clients and fixed IPs for `docker-admin`, `hermes-01`, `HQ-WS001` and `kali-pen`; confirm `docker-admin` left the Tailscale machine list; remove the Horus AS bot from Discord and revoke the API keys Hermes Agent used. [Open items](Infrastructure/Compute/Galaxy/Documentation/Change%20Records/Guest%20Retirements%20-%202026-12-14.md#open-items).
