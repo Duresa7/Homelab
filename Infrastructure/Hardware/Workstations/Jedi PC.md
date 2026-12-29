@@ -1,7 +1,7 @@
 # Jedi PC
 
 **Created:** 2026-07-08  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-29
 
 Jedi PC is my Windows 11 Pro administration workstation. It has a 16-core Ryzen 9 9950X3D, 32 GB of DDR5, an RTX 5070 Ti, two 2 TB NVMe drives, and a 2.5 Gbps Ethernet adapter.
 
@@ -85,6 +85,8 @@ Both drives passed a SMART short self-test on 2026-07-24. Raw captures, wear, an
 ### Backup share
 
 Since 2026-12-15 `F:\Proxmox Backups` is shared as `ProxmoxBackups`, with Full access for `Jedi-PC\dures` alone, and Galaxy uses it as the Proxmox backup storage `jedi-backups`. The inbound Windows Firewall rule `SMB from Proxmox nodes` allows TCP 445 on the Private profile from `192.168.70.10-192.168.70.14` only; the built-in `File and Printer Sharing (SMB-In)` rule is enabled only for the Public profile, and this PC's Ethernet is Private. The UniFi policy `Allow Proxmox Nodes to Jedi PC SMB` carries the same path through the gateway. The power plan never sleeps on AC, and a backup fails if the PC is off. The share is empty: I deleted all five backups and the home copy later on 2026-12-15, after calling off Grey's bare-metal move, and F: then read 2,218,076,037,120 bytes free. [Pre-Migration Backups to Jedi PC](../../Compute/Galaxy/Documentation/Change%20Records/Pre-Migration%20Backups%20to%20Jedi%20PC%20-%202026-12-15.md).
+
+Since 2026-12-29 `F:\Andor Backup` is shared as `AndorBackup`, with Change access for the local account `andor-backup`, which exists only for this share, and Full access for `Jedi-PC\dures`. It holds the 181.58 GiB image of Andor and its recovery ISO, and F: had 1,683.9 GiB free afterwards. `F:\Andor SSH Keys` holds the SSH files from Andor's Windows install, readable only by `Jedi-PC\dures`, Administrators and SYSTEM. [Andor Full Image Backup to Jedi PC](../Documentation/Change%20Records/Andor%20Full%20Image%20Backup%20to%20Jedi%20PC%20-%202026-12-29.md).
 
 ## Network
 

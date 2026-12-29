@@ -1,7 +1,7 @@
 # Tailscale
 
 **Created:** 2026-11-26  
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-29
 
 Tailscale is my remote-access overlay. Devices join one tailnet, the hosted coordination server hands each one keys, its peer list and the policy, and traffic then runs device to device over WireGuard, falling back to Tailscale's DERP relays only when no direct path exists. I use it for Tailscale SSH: from any of my devices I type `ssh root@grey-server` and the policy file, not an SSH key, decides whether the login is allowed. Two subnet routers carry the gear that cannot run Tailscale.
 
@@ -46,7 +46,7 @@ Read from the API on 2026-11-26.
 | splunk-siem | VM 109, Rocky 10.2 | `tag:server` | 100.73.24.74 | 192.168.72.3 |
 | ts-router-01 | CT 103 on blue-server | `tag:router` | 100.76.15.116 | 192.168.85.3 |
 | ts-router-02 | CT 106 on red-server | `tag:router` | 100.86.169.78 | 192.168.85.4 |
-| Andor | Windows 11 admin desktop, shared, up only while I am signed in | `tag:andor` | 100.91.148.97 | 192.168.50.102 |
+| Andor | Admin desktop, T3 OS, 1.106.6, rejoined 2026-12-29, up from boot ([record](../../Infrastructure/Hardware/Documentation/Change%20Records/Andor%20T3%20OS%20Install%20-%202026-12-29.md#tailscale)) | `tag:andor` | 100.91.148.97 | 192.168.50.102 |
 | Titus | MacBook Air M1, `Tailscale.app` 1.106.4, joined 2026-12-09 | `tag:titus` | 100.116.207.71 | 192.168.50.135 |
 | dkadi-mb-air3 | [MacBook Air M3](../../Infrastructure/Hardware/Workstations/MacBook%20Air%20M3.md), my daily laptop, `Tailscale.app` 1.106.4, joined 2026-12-10, key expiry on (expires 2027-06-08) | mine | 100.107.51.31 | 192.168.50.22 |
 | Rookie | [MSI laptop](../../Infrastructure/Hardware/Workstations/Rookie.md), Windows 11, 1.106.6, joined 2026-12-24, up only while I am signed in | `tag:rookie` | 100.99.134.15 | 192.168.50.200 |
@@ -59,17 +59,17 @@ Tagged machines have key expiry disabled, which Tailscale sets for them. `app-01
 |---|---|---|---|
 | My devices (`autogroup:member`) | each other (`autogroup:self`) | n/a | n/a |
 | My devices | `tag:server`, `tag:dev`, `tag:router`, every port | `root`, any non-root user | `accept` |
-| My devices | `tag:andor` and `tag:rookie`, every port | n/a, Windows has no Tailscale SSH server | n/a |
+| My devices | `tag:andor` and `tag:rookie`, every port | n/a, Tailscale SSH is off on Andor, and Windows has no server for it | n/a |
 | My devices | `192.168.1.0/24` and `192.168.85.2/32` through a router | n/a | n/a |
 | ubuntu-dev (`tag:dev`), Andor (`tag:andor`) and Rookie (`tag:rookie`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
-| ubuntu-dev | `tag:andor` on TCP 3773 and 443 only, the T3 Code server there, directly and through `tailscale serve` | n/a | n/a |
+| ubuntu-dev and Titus | `tag:andor` on TCP 3773 and 443, the T3 Code server there, directly and through `tailscale serve`, and TCP 22, its own OpenSSH, key-only | n/a | n/a |
 | ubuntu-dev and Andor | `tag:titus` on TCP 3773 and 443 (T3 Code) and TCP 22 (its own OpenSSH, key-only) | n/a | n/a |
 | Rookie | `tag:titus` on TCP 3773, 443 and 22 (its own OpenSSH, key-only) | n/a | n/a |
 | ubuntu-dev, Andor and Titus | `tag:rookie` on TCP 3773 and 443 only | n/a | n/a |
 | Titus (`tag:titus`) | `tag:server` and `tag:router` on TCP 22 only | `root`, any non-root user | `accept` |
 | ubuntu-dev | the MacBook Air M3, through the `hosts` alias `dkadi-mb-air3` = 100.107.51.31, on TCP 22 only: its own OpenSSH, key-only | n/a | n/a |
 
-Since 2026-11-30 Andor has the same reach as ubuntu-dev. Tailscale only knows the machine, and a second, standard local account uses Andor, so a Windows Firewall rule on Andor, `Tailnet-Block-Standard-Account`, blocks that account's outbound connections to `100.64.0.0/10` and `fd7a:115c:a1e0::/48`. The account is not an administrator, so it cannot remove the rule. [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#same-reach-as-ubuntu-dev) has the test.
+Since 2026-11-30 Andor has the same reach as ubuntu-dev. Since 2026-12-29 it runs T3 OS with one login account, `dkadi`, and the agents there run as that account, so they have this reach too. Under Windows a second, standard local account used Andor, and the firewall rule `Tailnet-Block-Standard-Account` kept it off the tailnet; that rule went with Windows. [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#same-reach-as-ubuntu-dev) has the test.
 
 Every SSH rule is `accept`, with no browser re-check. ubuntu-dev runs my agents, and an agent cannot answer a `check` prompt; for my own devices I chose `accept` as well. With key expiry off on Jedi PC, nothing on the tailnet side re-confirms that machine. Jedi PC stays my own device rather than a tagged one, and takes no inbound SSH from `tag:dev`. The MacBook Air M3 is also my own device, but it leaves home, so since 2026-12-10 `tag:dev` reaches its OpenSSH on TCP 22 and nothing else. A grant cannot name one untagged device by tag, so the policy names its address in `hosts`; if the M3 is ever removed and re-added, its address changes and the alias has to follow. The policy's tests accept `dkadi-mb-air3:22` from `tag:dev`, deny its ports 3773, 443 and 5900, and deny port 22 from `tag:andor` and `tag:titus`. From `ubuntu-dev`, `ssh dkadi@100.107.51.31` logged in with the same ED25519 host key as the LAN address, `SHA256:x7qFRbPpUePRLPpnpx8g4BE+N6Jy8UrqHbDqEAuwHYI`, and port 3773 timed out.
 
@@ -84,11 +84,11 @@ Tailscale SSH answers only on each host's 100.x address. OpenSSH, its keys, ssh-
 | Servers | `--ssh --accept-dns=false --accept-routes=false` |
 | ubuntu-dev | `--ssh --accept-dns=true --accept-routes=false` |
 | Routers | `--advertise-routes=192.168.1.0/24,192.168.85.2/32 --ssh --accept-dns=false --accept-routes=false` |
-| Andor | `--advertise-tags=tag:andor --hostname=andor --accept-routes=false`, unattended off |
+| Andor | `--advertise-tags=tag:andor --hostname=andor --accept-routes=false --accept-dns=true --operator=dkadi` |
 | Rookie | `--advertise-tags=tag:rookie --hostname=rookie --accept-routes=false`, unattended off |
 | MacBook Air M3 | Signed in from `Tailscale.app`; **Use Tailscale subnets** on (`RouteAll: true`) because it travels; DNS on (`CorpDNS: true`); no Tailscale SSH server, which the macOS app cannot run |
 
-Route acceptance stays off on every Linux host so a machine on the LAN keeps its own subnet off the tailnet. On Windows the client uses subnet routes by default. Jedi PC and Andor are always at home, so **Use Tailscale subnets** is off on both: by hand on Jedi PC, and on Andor through the `UseTailscaleSubnets` machine policy. Since 2026-12-01 Andor is on the tailnet only while I am signed in to Windows as `dures`. The tray app starts from my own Startup folder, the other account is denied read and execute on `C:\Program Files\Tailscale`, and machine policies keep the client's settings out of reach: [Andor Client Limited to My Account](Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). The full policy list is in [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#rejoined-as-a-tagged-machine).
+Route acceptance stays off on every Linux host so a machine on the LAN keeps its own subnet off the tailnet. On Windows the client uses subnet routes by default. Jedi PC and Andor are always at home, so subnet routes are off on both: by hand on Jedi PC, and through `--accept-routes=false` on Andor. From 2026-12-01 until Windows was replaced on 2026-12-29, Andor was on the tailnet only while I was signed in to Windows as `dures`. The tray app started from my own Startup folder, the other account was denied read and execute on `C:\Program Files\Tailscale`, and machine policies kept the client's settings out of reach: [Andor Client Limited to My Account](Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). The full policy list is in [Andor Client Install](Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md#rejoined-as-a-tagged-machine).
 
 LXCs need `/dev/net/tun`. `media-01` already had it as `dev1`. `ansible-01`, `monitor-01`, `docker-network`, `docker-blue` and both routers have it as `dev0`, and `docker-main` as `dev7`, because `dev0` to `dev6` there are the GTX 1080 Ti.
 

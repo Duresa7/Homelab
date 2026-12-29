@@ -1,13 +1,31 @@
 # Andor
 
 **Created:** 2026-10-11  
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-29
 
 Andor-ParrotOS-PC is my Parrot Security desktop for security work, on Secure, VLAN 50. It has the same admin access as Jedi PC. It runs on the same physical hardware as [ObiPC](ObiPC.md): an 8-core Ryzen 7 7700X, 32 GB of DDR5, an RTX 3070, a 1 TB and a 500 GB NVMe drive, and a 2.5 Gbps Ethernet adapter. On 2026-10-11 I removed ObiPC's Windows 11 install and installed Parrot Security 7.4. This is temporary. I treat Andor-ParrotOS-PC and ObiPC as two separate machines, and ObiPC's records stay as they are. I read everything below from the machine over SSH that evening.
 
-## Windows 11 Pro since 2026-11-25
+## T3 OS since 2026-12-29
 
-On 2026-11-25 I replaced Parrot with Windows 11 Pro. The machine is now named `Andor`, and so is its UniFi client; this page was `Andor-ParrotOS-PC.md` until then. It stays my admin workstation on Secure, VLAN 50, at `192.168.50.102`, the same address, because the Ethernet adapter did not change. It is a workgroup machine, not joined to `ad.alphasecunited.com`, and it does not replace ObiPC in the directory: the `OBIPC` computer object, its LAPS password and its records stay as they are.
+On 2026-12-29 I replaced Windows 11 Pro with T3 OS, on the Samsung drive: [Andor T3 OS Install](../Documentation/Change%20Records/Andor%20T3%20OS%20Install%20-%202026-12-29.md).
+
+| Property | Value |
+|---|---|
+| Name | `andor` |
+| OS | T3 OS 0.0.8 (alpha), on Ubuntu 26.04.1 LTS, kernel 7.3.0-23 |
+| Account | `dkadi`, with passwordless sudo |
+| Network | Secure, VLAN 50, DHCP on `eno1`, `192.168.50.102` |
+| SSH | Key-only. Same ED25519 host key as under Windows, `SHA256:t0Jn4fwGcRWoW4pPhKrip1uyZyiHx5KbJtomxe/UNLY`. Accepts `ai-agent@ubuntu-dev`, `jedi-pc`, `mac-air3-dkadi`, `titus-macbook-air` and `rookie` |
+| Its own key | `~/.ssh/id_ed25519`, carried over from Windows |
+| T3 Code | Nightly channel, port 3773 on the LAN with a pairing code for each device, and T3 Connect |
+| Samsung SSD 980 1TB | 1 GiB EFI, 2 GiB `/boot`, LVM: 100 GiB `/`, 32 GiB swap, 128 GiB `/var/lib/t3`, 668.5 GiB `/home` |
+| Crucial P310 500GB | The old Windows `D:`, ReFS, not mounted |
+| Graphics | RTX 3070 on NVIDIA driver 620.85.02, open kernel modules, from Ubuntu's packages |
+| Tailscale | `tag:andor`, `100.91.148.97`, up from boot with nobody signed in; T3 Code also at `https://andor.<REDACTED_TAILNET>.ts.net` |
+
+## Windows 11 Pro, 2026-11-25 to 2026-12-29
+
+On 2026-11-25 I replaced Parrot with Windows 11 Pro. The machine was named `Andor` from then on, and so is its UniFi client; this page was `Andor-ParrotOS-PC.md` until then. It stayed my admin workstation on Secure, VLAN 50, at `192.168.50.102`, the same address, because the Ethernet adapter did not change. It was a workgroup machine, not joined to `ad.alphasecunited.com`, and it did not replace ObiPC in the directory: the `OBIPC` computer object, its LAPS password and its records stay as they are.
 
 | Property | Value |
 |---|---|
@@ -17,6 +35,8 @@ On 2026-11-25 I replaced Parrot with Windows 11 Pro. The machine is now named `A
 | SSH | Windows OpenSSH (`OpenSSH_for_Windows_9.5`), ED25519 host key `SHA256:t0Jn4fwGcRWoW4pPhKrip1uyZyiHx5KbJtomxe/UNLY`. `administrators_authorized_keys` holds `ssh-mcp@docker-blue`, `ai-agent@ubuntu-dev`, `jedi-pc` and `mac-air3-dkadi` |
 | ssh-mcp | Profile `andor`: [Andor Profile Moved to Windows](../../../Archive/Platforms/SSH%20MCP/Documentation/Change%20Records/Andor%20Profile%20Moved%20to%20Windows%20-%202026-11-25.md) |
 | Tailscale | 1.104.7 since 2026-11-30, tagged `tag:andor`, `100.91.148.97`. Since 2026-12-01 it is up only while `dures` is signed in, and the standard account cannot see or start the client: [Andor Client Limited to My Account](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Limited%20to%20My%20Account%20-%202026-12-01.md). Same tailnet reach as ubuntu-dev, SSH to the servers and routers; the firewall rule `Tailnet-Block-Standard-Account` keeps the second, standard local account off the tailnet: [Andor Client Install](../../../Platforms/Tailscale/Documentation/Change%20Records/Andor%20Client%20Install%20-%202026-11-30.md) |
+
+On 2026-12-29 I wrote a full image of this Windows install to Jedi PC's F: drive, ahead of replacing the operating system: [Andor Full Image Backup to Jedi PC](../Documentation/Change%20Records/Andor%20Full%20Image%20Backup%20to%20Jedi%20PC%20-%202026-12-29.md). The restore steps are in that record.
 
 Before the reinstall I copied the files worth keeping from Parrot to `ubuntu-dev` and put the `andor-parrotos-pc` SSH key pair, the GPG key and two API credentials in my password manager. The rest of this page describes the Parrot install as it stood until 2026-11-25. The hardware rows still hold; the operating system, driver, desktop, SSH and tunnel rows do not.
 

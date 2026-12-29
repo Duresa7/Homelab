@@ -1,7 +1,7 @@
 # Titus MacBook Air
 
 **Created:** 2026-12-09  
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-29
 
 Titus MacBook Air is a new Mac of mine on Secure, VLAN 50, and one of my five admin devices, with the same access as Jedi PC and `ubuntu-dev`. On 2026-12-09 I set up SSH into it with the same four admin keys as every Linux host, turned off password login, gave `dkadi` passwordless sudo, and installed its own key everywhere the other admin keys go.
 
@@ -47,6 +47,12 @@ Its public key is the `Titus` SSH key item in my password manager. It had no com
 HQ-DC02 and HQ-MGT01 were off, so they never got the key; both were destroyed on 2026-12-15.
 
 I have not tested a login from Titus itself: its private key is in my password manager, which only the Mac can use. The first login from Titus to each host also asks to accept that host's key.
+
+## SSH from Titus to Andor
+
+On 2026-12-29, after [Andor moved to T3 OS](../Documentation/Change%20Records/Andor%20T3%20OS%20Install%20-%202026-12-29.md), I added `Host andor` to `~/.ssh/config`, with `192.168.50.102` and user `dkadi`, and pinned Andor's ED25519 host key in `~/.ssh/known_hosts`.
+
+The first login was refused. The password manager's SSH agent offered only the `GitHub` key, because the `Titus` item is in another vault. I appended an `[[ssh-keys]]` entry for that one item to `agent.toml`, as I did on the [MacBook Air M3](MacBook%20Air%20M3.md#keys-and-agents-on-the-m3). `ssh-add -l` now lists `GitHub` and `Titus`, and the second one's fingerprint is the one Andor accepts. `ssh andor` on Titus then logged in.
 
 ## Still to do
 

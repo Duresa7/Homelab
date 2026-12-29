@@ -18,12 +18,14 @@
     {"src": ["autogroup:member"], "dst": ["tag:server", "tag:dev", "tag:andor", "tag:titus", "tag:rookie", "tag:router"], "ip": ["*"]},
     // my devices reach the routed LAN: UniFi gear and DNS, and NPM for the web apps
     {"src": ["autogroup:member"], "dst": ["192.168.1.0/24", "192.168.85.2/32"], "ip": ["*"]},
-    // ubuntu-dev, Andor, Titus and Rookie reach the servers and the routers on SSH only. Andor is shared
-    // with a standard local account; a Windows Firewall rule on Andor blocks that account
-    // from the tailnet, since Tailscale only sees the machine
+    // ubuntu-dev, Andor, Titus and Rookie reach the servers and the routers on SSH only
     {"src": ["tag:dev", "tag:andor", "tag:titus", "tag:rookie"], "dst": ["tag:server", "tag:router"], "ip": ["tcp:22"]},
     // ubuntu-dev reaches Andor, Titus and Rookie on TCP 3773 and 443, directly and through tailscale serve
     {"src": ["tag:dev"], "dst": ["tag:andor", "tag:titus", "tag:rookie"], "ip": ["tcp:3773", "tcp:443"]},
+    // Titus reaches Andor on the same two ports
+    {"src": ["tag:titus"], "dst": ["tag:andor"], "ip": ["tcp:3773", "tcp:443"]},
+    // ubuntu-dev and Titus reach Andor's own OpenSSH (key-only)
+    {"src": ["tag:dev", "tag:titus"], "dst": ["tag:andor"], "ip": ["tcp:22"]},
     // Andor and Rookie reach Titus on the same two ports
     {"src": ["tag:andor", "tag:rookie"], "dst": ["tag:titus"], "ip": ["tcp:3773", "tcp:443"]},
     // Andor and Titus reach Rookie on the same two ports
@@ -44,11 +46,11 @@
     }
   },
   "tests": [
-    {"src": "tag:dev", "accept": ["tag:andor:3773", "tag:andor:443"], "deny": ["tag:andor:22", "tag:andor:3389"]},
+    {"src": "tag:dev", "accept": ["tag:andor:3773", "tag:andor:443", "tag:andor:22"], "deny": ["tag:andor:3389", "tag:andor:5999"]},
     {"src": "tag:andor", "accept": ["tag:server:22", "tag:router:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "192.168.1.1:443", "192.168.85.2:443"]},
     {"src": "tag:dev", "accept": ["tag:titus:3773", "tag:titus:443", "tag:titus:22"], "deny": ["tag:titus:3389"]},
     {"src": "tag:andor", "accept": ["tag:titus:3773", "tag:titus:443", "tag:titus:22"], "deny": ["tag:titus:3389"]},
-    {"src": "tag:titus", "accept": ["tag:server:22", "tag:router:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "tag:andor:3773", "192.168.1.1:443", "192.168.85.2:443"]},
+    {"src": "tag:titus", "accept": ["tag:server:22", "tag:router:22", "tag:andor:3773", "tag:andor:443", "tag:andor:22"], "deny": ["tag:server:443", "tag:dev:22", "tag:dev:3773", "tag:andor:5999", "192.168.1.1:443", "192.168.85.2:443"]},
     {"src": "tag:dev", "accept": ["dkadi-mb-air3:22"], "deny": ["dkadi-mb-air3:3773", "dkadi-mb-air3:443", "dkadi-mb-air3:5900"]},
     {"src": "tag:andor", "deny": ["dkadi-mb-air3:22"]},
     {"src": "tag:titus", "deny": ["dkadi-mb-air3:22"]},
